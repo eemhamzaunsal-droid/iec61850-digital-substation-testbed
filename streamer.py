@@ -28,8 +28,10 @@ def ts():
     return datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')
 
 LINUX_1_IP = os.getenv("LINUX_1_IP_VLAN10") or config.get("LINUX_1_IP_VLAN10", config.get("LINUX_1_IP", "10.10.10.211"))
+LINUX_3_IP = os.getenv("LINUX_3_IP_VLAN30") or config.get("LINUX_3_IP_VLAN30", "10.10.30.213")
 UDP_PORT = int(os.getenv("UDP_PORT")) if os.getenv("UDP_PORT") else config["UDP_PORT"]
 CONTROL_PORT = int(os.getenv("CONTROL_PORT")) if os.getenv("CONTROL_PORT") else config["CONTROL_PORT"]
+BCU_SYNC_PORT = int(os.getenv("BCU_SYNC_PORT", "5008"))
 
 def breaker_control_listener(net):
     control_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -95,13 +97,28 @@ def keyboard_listener(net):
                 net.load.at[load1_idx, "q_mvar"] = -3.9
                 # Kesiciyi kapat
                 net.switch.at[f1_idx, "closed"] = True
+                # Breaker IED'yi (IED3_BCU) yeni kapali durumla senkronize et
+                try:
+                    sync_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                    sync_sock.sendto(b"SYNC_CLOSED", (LINUX_3_IP, BCU_SYNC_PORT))
+                    sync_sock.close()
+                except Exception as sync_e:
+                    print(f"[SYNC UYARI] Breaker IED'ye senkron gonderilemedi: {sync_e}")
                 print("\n==================================================")
-                print(f"[{ts()}] [KOMUT UYGULANDI] -> 3: SİSTEM SIFIRLANDI.")
+                print(f"[{ts()}] [KOMUT UYGULANDI] -> 3: SİSTEM SIFIRLANDI (CB1 KAPALI senkronize edildi).")
                 print("==================================================\n")
         except Exception as e:
             print(f"Klavye komut hatası: {e}")
 
 def main_simulation_loop():
+    random.seed(42)
+    np.random.seed(42)
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "scada_plot_timeseries.csv")
+    os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+    if not os.path.exists(csv_path):
+        with open(csv_path, "w", encoding="utf-8") as cf:
+            cf.write("timestamp,sim_mode,cb1_closed,i_f1_A,i_3_4_A,v_b3_kV,v_b4_kV,p_f1_MW,q_f1_Mvar\n")
+
     net = create_digital_substation_net()
     
     # Standart başlangıç yük değerini ayarlayalım
@@ -139,8 +156,6 @@ def main_simulation_loop():
             if not solver_failed:
                 # --- DOSYAYA OTOMATIK YAZDIRMA ---
                 try:
-                    import datetime
-                    import os
                     log_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "guc_akisi_raporu.txt")
                     with open(log_path, "w") as f:
                         f.write("=== IEEE 14-BUS ANLIK GUC AKISI RAPORU ===\n")
@@ -217,7 +232,9 @@ def main_simulation_loop():
             sock.sendto(json.dumps(data_sv).encode('utf-8'), (LINUX_1_IP, UDP_PORT))
             
             # 2. Web Dashbord Güncelle
+            ts_hms = t_sv.split(" ")[1][:12]
             update_state({
+                "timestamp": ts_hms,
                 "v_hv": v_hv, "i_hv": i_hv, "i_lv": i_lv, "v_mv": v_mv, "i_f1": i_f1, "i_f2": i_f2,
                 "v_b3": v_b3, "v_b4": v_b4, "i_3_4": i_3_4,
                 "p_f1": p_f1, "q_f1": q_f1, "p_f2": p_f2, "q_f2": q_f2,
@@ -225,6 +242,11 @@ def main_simulation_loop():
                 "cos_phi_f1": cos_phi_f1, "cos_phi_f2": cos_phi_f2,
                 "breakers": {"F1": brk_f1}
             })
+            try:
+                with open(csv_path, "a", encoding="utf-8") as cf:
+                    cf.write(f"{t_sv},{sim_mode},{1 if cb1_closed else 0},{i_f1:.3f},{i_3_4:.3f},{v_b3/1000.0:.6f},{v_b4/1000.0:.6f},{p_f1:.3f},{q_f1:.3f}\n")
+            except Exception:
+                pass
             
             # 3. Temiz Terminal Çıktısı
             print(f"[{t_sv}] >> [{sim_mode}] F1_I: {i_f1:.1f}A | F1_P: {p_f1:.1f} MW | F1_CB: {brk_f1}")

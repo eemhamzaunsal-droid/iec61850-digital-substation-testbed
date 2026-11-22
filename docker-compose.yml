@@ -185,31 +185,10 @@ services:
       - LINUX_1_IP_VLAN10=${LINUX_1_IP_VLAN30}
       - UDP_PORT=${UDP_PORT}
       - CONTROL_PORT=${CONTROL_PORT}
-
-  # ─────────────────────────────────────────────────────────────
-  # GOOSE Attacker (siber saldiri modulu) — yalnizca izole testbed
-  #   eth0 → VLAN10 (Process Bus)    MAC: 02:42:09:10:00:01
-  #   Varsayilan olarak BASLAMAZ; "attack" profili ile calisir:
-  #     docker compose --profile attack run --rm goose_attacker
-  # ─────────────────────────────────────────────────────────────
-  goose_attacker:
-    build: .
-    container_name: goose_attacker
-    entrypoint: >
-      sh -c "
-        ip link set eth0 address 02:42:09:10:00:01 &&
-        exec ./goose_attacker -i eth0 -m ${ATTACK_MODE:-trip} -c ${ATTACK_COUNT:-0} -p ${ATTACK_PERIOD_MS:-50}
-      "
-    cap_add:
-      - NET_ADMIN
-      - NET_RAW
-    networks:
-      process_bus_net:
-        ipv4_address: ${LINUX_ATTACKER_IP_VLAN10}
     volumes:
       - ./logs:/app/logs
-    profiles:
-      - attack
+      - ./templates:/app/templates
+      - ./streamer.py:/app/streamer.py
 
 networks:
   process_bus_net:

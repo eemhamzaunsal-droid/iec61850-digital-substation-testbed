@@ -104,98 +104,98 @@ static void print_sld(void) {
 
     /* ------------------------------------------------------------------ */
     printf("╔══════════════════════════════════════════════════════════════╗\n");
-    printf("║     SCADA — DİJİTAL TRAFO MERKEZİ KONTROL MERKEZİ          ║\n");
+    printf("║     SCADA — DIGITAL SUBSTATION CONTROL CENTER               ║\n");
     printf("║  %s  ║\n", ts);
     printf("╠══════════════════════════════════════════════════════════════╣\n");
 
-    /* Aktif alarmlar */
+    /* Active alarms */
     if (data.prot_trip) {
-        printf("║  %s!!! KRİTİK ALARM: PROTECTION IED TRIP AKTİF !!!%s           ║\n", BRED, RST);
+        printf("║  %s!!! CRITICAL ALARM: PROTECTION IED TRIP ACTIVE !!!%s        ║\n", BRED, RST);
     }
     if (data.bfp_active) {
-        printf("║  %s!!! BFP DEVREDE: KESİCİ AÇILMADI — GENİŞLETİLMİŞ TRIP !!!%s ║\n", BRED, RST);
+        printf("║  %s!!! BFP ACTIVE: BREAKER FAILED TO OPEN - EXTENDED TRIP !!!%s║\n", BRED, RST);
     }
     if (!data.bcu_conn || !data.prot_conn) {
-        printf("║  %s!!! IED BAĞLANTISI KESİLDİ — İLETİŞİM HATASI !!!%s          ║\n", BRED, RST);
+        printf("║  %s!!! IED CONNECTION LOST - COMMUNICATION FAILURE !!!%s       ║\n", BRED, RST);
     }
     if (!data.prot_trip && !data.bfp_active && data.bcu_conn && data.prot_conn) {
-        printf("║  %s✓ Sistem normal çalışıyor — Alarm yok.%s                     ║\n", BGRN, RST);
+        printf("║  %s✓ System operating normally - No active alarms.%s            ║\n", BGRN, RST);
     }
 
     printf("╠══════════════════════════════════════════════════════════════╣\n");
 
     /* ------------------------------------------------------------------ */
-    /* TEK HAT ŞEMASİ                                                      */
+    /* SINGLE LINE DIAGRAM                                                */
     /* ------------------------------------------------------------------ */
     printf("║                                                              ║\n");
-    printf("║   ŞEBEKE                                                     ║\n");
+    printf("║   GRID                                                       ║\n");
     printf("║     │                                                        ║\n");
-    printf("║   [TRAFO]                                                    ║\n");
+    printf("║   [XFMR]                                                     ║\n");
     printf("║     │                                                        ║\n");
-    printf("║     │  ANA BARA (MV)                                         ║\n");
+    printf("║     │  MAIN BUS (MV)                                         ║\n");
     printf("║  ───┴──────────────────────────                              ║\n");
     printf("║     │                                                        ║\n");
-    printf("║  [CB1 / Feeder_1]  %s%-8s%s  %s%-8s%s            ║\n",
+    printf("║  [CB1 / Feeder_1]  %s%-8s%s  %s%-10s%s          ║\n",
            data.bcu_conn ? (data.cb1_pos ? BGRN : BRED) : YEL,
-           data.bcu_conn ? (data.cb1_pos ? "■ KAPALI" : "○ AÇIK  ") : "? BAĞSIZ",
+           data.bcu_conn ? (data.cb1_pos ? "■ CLOSED" : "○ OPEN  ") : "? OFFLINE",
            RST,
            data.cb1_interlock ? BYEL : "",
-           data.cb1_interlock ? "[KİLİTLİ]" : "",
+           data.cb1_interlock ? "[LOCKED]" : "",
            RST);
     printf("║     │                                                        ║\n");
     printf("║   [LOAD 1]                                                   ║\n");
     printf("║                                                              ║\n");
 
     /* ------------------------------------------------------------------ */
-    /* ÖLÇÜM DEĞERLERİ                                                     */
+    /* MEASUREMENTS                                                       */
     /* ------------------------------------------------------------------ */
     printf("╠══════════════════════════════════════════════════════════════╣\n");
-    printf("║  PROTECTION IED — CT1 / Feeder_1 Ölçümleri                  ║\n");
-    printf("║  Bağlantı: %s%-8s%s                                           ║\n",
+    printf("║  PROTECTION IED — CT1 / Feeder_1 Measurements                ║\n");
+    printf("║  Connection  : %s%-10s%s                                    ║\n",
            data.prot_conn ? BGRN : BRED,
-           data.prot_conn ? "BAĞLI   " : "KESİLDİ",
+           data.prot_conn ? "CONNECTED " : "LOST      ",
            RST);
-    printf("║  CT1 Akım  : %s%.2f A%s                                         ║\n",
+    printf("║  CT1 Current : %s%.2f A%s                                         ║\n",
            data.ct1_amp > 300.0f ? BRED : (data.ct1_amp > 200.0f ? BYEL : BGRN),
            data.ct1_amp, RST);
-    printf("║  Trip Durumu: %s%-12s%s                                   ║\n",
+    printf("║  Trip Status : %s%-12s%s                                   ║\n",
            data.prot_trip ? BRED : BGRN,
            data.prot_trip ? "!! TRIP !!" : "NORMAL",
            RST);
-    printf("║  BFP Durumu : %s%-12s%s                                   ║\n",
+    printf("║  BFP Status  : %s%-12s%s                                   ║\n",
            data.bfp_active ? BRED : BGRN,
-           data.bfp_active ? "DEVREDE" : "PASIF",
+           data.bfp_active ? "ACTIVE" : "PASSIVE",
            RST);
-    printf("║  Arıza Sayısı: %d                                            ║\n",
+    printf("║  Fault Count : %d                                            ║\n",
            data.fault_count);
 
     /* ------------------------------------------------------------------ */
-    /* BREAKER IED — CB1 DETAYI                                            */
+    /* BREAKER IED — CB1 DETAILS                                          */
     /* ------------------------------------------------------------------ */
     printf("╠══════════════════════════════════════════════════════════════╣\n");
-    printf("║  BREAKER IED — CB1 Durum Bilgisi                             ║\n");
-    printf("║  Bağlantı    : %s%-8s%s                                      ║\n",
+    printf("║  BREAKER IED — CB1 Status Information                        ║\n");
+    printf("║  Connection  : %s%-10s%s                                    ║\n",
            data.bcu_conn ? BGRN : BRED,
-           data.bcu_conn ? "BAĞLI   " : "KESİLDİ",
+           data.bcu_conn ? "CONNECTED " : "LOST      ",
            RST);
-    printf("║  CB1 Pozisyon: %s%-10s%s                                    ║\n",
+    printf("║  CB1 Position: %s%-10s%s                                    ║\n",
            data.bcu_conn ? (data.cb1_pos ? BGRN : BRED) : YEL,
-           data.bcu_conn ? (data.cb1_pos ? "■ KAPALI  " : "○ AÇIK    ") : "? BİLİNMİYOR",
+           data.bcu_conn ? (data.cb1_pos ? "■ CLOSED  " : "○ OPEN    ") : "? UNKNOWN ",
            RST);
-    printf("║  Kilitleme   : %s%-10s%s                                    ║\n",
+    printf("║  Interlock   : %s%-10s%s                                    ║\n",
            data.cb1_interlock ? BYEL : BGRN,
-           data.cb1_interlock ? "BLOKE     " : "SERBEST   ",
+           data.cb1_interlock ? "BLOCKED   " : "CLEAR     ",
            RST);
-    printf("║  Op. Sayısı  : %d                                            ║\n",
+    printf("║  Op. Counter : %d                                            ║\n",
            data.cb1_op_count);
 
     /* ------------------------------------------------------------------ */
-    /* KOMUT MENÜSÜ                                                         */
+    /* OPERATOR COMMANDS                                                  */
     /* ------------------------------------------------------------------ */
     printf("╠══════════════════════════════════════════════════════════════╣\n");
-    printf("║  OPERATÖR KOMUTLARI (Station Bus — MMS Write):               ║\n");
-    printf("║   [O] + ENTER → CB1 Aç (MMS → Breaker IED → VLAN30 → CB1)  ║\n");
-    printf("║   [C] + ENTER → CB1 Kapat                                   ║\n");
+    printf("║  OPERATOR COMMANDS (Station Bus — MMS Write):                ║\n");
+    printf("║   [O] + ENTER -> Open CB1 (MMS -> Breaker IED -> VLAN30)     ║\n");
+    printf("║   [C] + ENTER -> Close CB1                                   ║\n");
     printf("╚══════════════════════════════════════════════════════════════╝\n");
 }
 
@@ -223,16 +223,16 @@ static void *input_handler(void *arg) {
                     "IED3_BCU/LD1/XCBR1.Pos.stVal",
                     IEC61850_FC_SP, val);
                 MmsValue_delete(val);
-                printf("\n[SCADA] CB1 AC komutu gonderildi (MMS → IED3_BCU)\n");
+                printf("\n[SCADA] CB1 OPEN command sent (MMS -> IED3_BCU)\n");
                 if (err != IED_ERROR_OK)
-                    printf("[SCADA] UYARI: Yazma hatasi (err=%d)\n", err);
+                    printf("[SCADA] WARNING: Write error (err=%d)\n", err);
                 IedConnection_close(con);
             } else {
-                printf("\n[SCADA] HATA: Breaker IED'ye baglanamadi!\n");
+                printf("\n[SCADA] ERROR: Could not connect to Breaker IED!\n");
             }
 
         } else if (cmd == 'C' || cmd == 'c') {
-            /* CB1 Kapat — Breaker IED'ye MMS Write (VLAN20) */
+            /* Close CB1 — MMS Write to Breaker IED (VLAN20) */
             log_event("SCADA", "Manual Command: CB1 Close");
             IedConnection_connect(con, &err, BCU_IP, 102);
             if (err == IED_ERROR_OK) {
@@ -241,12 +241,12 @@ static void *input_handler(void *arg) {
                     "IED3_BCU/LD1/XCBR1.Pos.stVal",
                     IEC61850_FC_SP, val);
                 MmsValue_delete(val);
-                printf("\n[SCADA] CB1 KAPAT komutu gonderildi (MMS → IED3_BCU)\n");
+                printf("\n[SCADA] CB1 CLOSE command sent (MMS -> IED3_BCU)\n");
                 if (err != IED_ERROR_OK)
-                    printf("[SCADA] UYARI: Yazma hatasi (err=%d)\n", err);
+                    printf("[SCADA] WARNING: Write error (err=%d)\n", err);
                 IedConnection_close(con);
             } else {
-                printf("\n[SCADA] HATA: Breaker IED'ye baglanamadi!\n");
+                printf("\n[SCADA] ERROR: Could not connect to Breaker IED!\n");
             }
         }
 
@@ -286,8 +286,8 @@ static void poll_ieds(void) {
             if (err == IED_ERROR_OK && pos) {
                 bool new_pos = MmsValue_getBoolean(pos);
                 if (new_pos != data.last_cb1_pos) {
-                    log_event("BCU", new_pos ? "CB1: KAPANDI (CLOSED)"
-                                             : "CB1: ACILDI (OPEN)");
+                    log_event("BCU", new_pos ? "CB1: CLOSED"
+                                             : "CB1: OPEN");
                     data.last_cb1_pos = new_pos;
                 }
                 data.cb1_pos = new_pos;
@@ -347,7 +347,7 @@ static void poll_ieds(void) {
                 if (err == IED_ERROR_OK && bfp) {
                     bool new_bfp = MmsValue_getBoolean(bfp);
                     if (new_bfp && !data.last_bfp)
-                        log_event("PROT", "CRITICAL ALARM: BFP DEVREYE GIRDI");
+                        log_event("PROT", "CRITICAL ALARM: BFP TRIGGERED");
                     data.last_bfp   = new_bfp;
                     data.bfp_active = new_bfp;
                     MmsValue_delete(bfp);
@@ -393,10 +393,10 @@ int main(void) {
     PROT_IP = getenv("PROT_IP") ? getenv("PROT_IP") : "10.10.20.212";
     BCU_IP  = getenv("BCU_IP")  ? getenv("BCU_IP")  : "10.10.20.213";
 
-    printf("SCADA başlatılıyor...\n");
+    printf("SCADA starting...\n");
     printf("  Protection IED : %s\n", PROT_IP);
     printf("  Breaker IED    : %s\n\n", BCU_IP);
-    printf("  [O] + ENTER = CB1 Aç  |  [C] + ENTER = CB1 Kapat\n\n");
+    printf("  [O] + ENTER = Open CB1  |  [C] + ENTER = Close CB1\n\n");
 
     log_event("SCADA", "System Started");
     poll_ieds();

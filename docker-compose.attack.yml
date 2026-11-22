@@ -1,0 +1,25 @@
+version: '3.3'
+
+# GOOSE saldiri modulu (eski docker-compose v1 'profiles' desteklemedigi icin ayri dosya).
+# Calistirma: docker-compose -f docker-compose.yml -f docker-compose.attack.yml run --rm goose_attacker
+
+services:
+  # GOOSE Attacker (siber saldiri modulu) — yalnizca izole testbed
+  #   eth0 → VLAN10 (Process Bus)    MAC: 02:42:09:10:00:01
+  # ─────────────────────────────────────────────────────────────
+  goose_attacker:
+    build: .
+    container_name: goose_attacker
+    entrypoint: >
+      sh -c "
+        ip link set eth0 address 02:42:09:10:00:01 &&
+        exec ./goose_attacker -i eth0 -m ${ATTACK_MODE:-trip} -c ${ATTACK_COUNT:-0} -p ${ATTACK_PERIOD_MS:-50}
+      "
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      process_bus_net:
+        ipv4_address: ${LINUX_ATTACKER_IP_VLAN10}
+    volumes:
+      - ./logs:/app/logs

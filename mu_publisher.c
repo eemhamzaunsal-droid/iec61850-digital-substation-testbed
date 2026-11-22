@@ -97,7 +97,7 @@ static void setup_mms_server(void) {
 
     iedServer = IedServer_create(model);
     IedServer_start(iedServer, 102);
-    printf("[MMS] MU_1 MMS Server baslatildi (Port:102)\n");
+    printf("[MMS] MU_1 MMS Server started (Port:102)\n");
 }
 
 /* -------------------------------------------------------------------------
@@ -123,11 +123,11 @@ int main(int argc, char **argv) {
     int udp_port = DEFAULT_UDP_PORT;
     if (argc > 3) udp_port = atoi(argv[3]);
 
-    printf("\n=== MU_1 (Merging Unit) Baslatiliyor ===\n");
-    printf("  Process Bus (SV yayin) : %s (VLAN10)\n", iface_pb);
-    printf("  Sim Net    (CT1 alim)  : %s (VLAN30)\n", iface_sim);
-    printf("  CT1 UDP Port           : %d\n", udp_port);
-    printf("  SV AppID               : 0x%04X\n\n", SV_APPID);
+    printf("\n=== MU_1 (Merging Unit) Starting ===\n");
+    printf("  Process Bus (SV publish): %s (VLAN10)\n", iface_pb);
+    printf("  Sim Net    (CT1 receive): %s (VLAN30)\n", iface_sim);
+    printf("  CT1 UDP Port            : %d\n", udp_port);
+    printf("  SV AppID                : 0x%04X\n\n", SV_APPID);
 
     /* ------------------------------------------------------------------ */
     /* 1. SV PUBLISHER — VLAN10 (eth0)                                    */
@@ -143,7 +143,7 @@ int main(int argc, char **argv) {
     SVPublisher_ASDU_addFLOAT64(asdu);  /* Offset 40: i_f2  */
 
     SVPublisher_setupComplete(svPublisher);
-    printf("[SV]  Publisher hazir — Arayuz: %s | ASDU: %s\n", iface_pb, SV_ID);
+    printf("[SV]  Publisher ready - Interface: %s | ASDU: %s\n", iface_pb, SV_ID);
 
     /* ------------------------------------------------------------------ */
     /* 2. MMS SERVER                                                       */
@@ -151,20 +151,18 @@ int main(int argc, char **argv) {
     setup_mms_server();
 
     /* ------------------------------------------------------------------ */
-    /* 3. UDP ALIM SOKETİ — VLAN30 (eth1) üzerinden CT1 verisi            */
+    /* 3. UDP RECEIVE SOCKET — CT1 data over VLAN30 (eth1)                */
     /* ------------------------------------------------------------------ */
     int sockfd;
     struct sockaddr_in servaddr;
     char buffer[BUFFER_SIZE];
 
     if ((sockfd = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
-        perror("Socket olusturulamadi");
+        perror("Socket creation failed");
         return EXIT_FAILURE;
     }
 
-    /* UDP soketi tum arayuzleri dinler (INADDR_ANY).
-     * streamer.py MU'nun eth1 IP'sine (VLAN30) gonderir,
-     * bu nedenle SO_BINDTODEVICE'a gerek yoktur. */
+    /* UDP socket listens on all interfaces (INADDR_ANY). */
 
     memset(&servaddr, 0, sizeof(servaddr));
     servaddr.sin_family      = AF_INET;
@@ -172,14 +170,14 @@ int main(int argc, char **argv) {
     servaddr.sin_port        = htons(udp_port);
 
     if (bind(sockfd, (const struct sockaddr *)&servaddr, sizeof(servaddr)) < 0) {
-        perror("Bind basarisiz");
+        perror("Bind failed");
         close(sockfd);
         return EXIT_FAILURE;
     }
 
-    printf("[UDP] CT1 alim soketi hazir — Port:%d Arayuz:%s\n\n",
+    printf("[UDP] CT1 receive socket ready - Port:%d Interface:%s\n\n",
            udp_port, iface_sim);
-    printf("=== MU_1 AKTIF — CT1/Feeder_1 SV Akisi Basladi ===\n\n");
+    printf("=== MU_1 ACTIVE - CT1/Feeder_1 SV Stream Started ===\n\n");
 
     /* ------------------------------------------------------------------ */
     /* 4. ANA DÖNGÜ — CT1 al → SV yayınla                                 */

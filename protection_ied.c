@@ -25,6 +25,7 @@
  * ============================================================================
  */
 
+#include "async_log.h"
 #include "goose_publisher.h"
 #include "goose_receiver.h"
 #include "goose_subscriber.h"
@@ -33,8 +34,10 @@
 #include "iec61850_server.h"
 #include "sv_subscriber.h"
 #include <arpa/inet.h>
+#include <pthread.h>
 #include <signal.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -79,6 +82,19 @@ static volatile int goose_packet_count = 0;
 static volatile int mms_packet_count = 0;
 static volatile float last_rtt = 0.0f;
 
+/* Receiver-side SV SmpCnt continuity & packet-loss statistics */
+static pthread_mutex_t sv_stats_lock = PTHREAD_MUTEX_INITIALIZER;
+static int sv_rx_initialized = 0;
+static uint16_t sv_first_smp_cnt = 0;
+static uint16_t sv_last_smp_cnt = 0;
+static uint64_t sv_first_rx_ms = 0;
+static uint64_t sv_last_rx_ms = 0;
+static uint64_t sv_rx_frames = 0;
+static uint64_t sv_expected_frames = 0;
+static uint64_t sv_missed_frames = 0;
+static uint64_t sv_dup_frames = 0;
+static uint64_t sv_ooo_frames = 0;
+
 static const char *iface_pb = "eth0"; /* Process Bus */
 static const char *iface_sb = "eth1"; /* Station Bus */
 
@@ -106,32 +122,66 @@ static void get_ts(char *buf, size_t len) {
   snprintf(buf, len, "%s.%03ld", base, tv.tv_usec / 1000);
 }
 
+static void log_sv_rx_stats(int write_file) {
+  pthread_mutex_lock(&sv_stats_lock);
+  int init = sv_rx_initialized;
+  uint16_t first_s = sv_first_smp_cnt;
+  uint16_t last_s = sv_last_smp_cnt;
+  uint64_t t0 = sv_first_rx_ms;
+  uint64_t t1 = sv_last_rx_ms;
+  uint64_t rx = sv_rx_frames;
+  uint64_t exp_f = sv_expected_frames;
+  uint64_t missed = sv_missed_frames;
+  uint64_t dup = sv_dup_frames;
+  uint64_t ooo = sv_ooo_frames;
+  pthread_mutex_unlock(&sv_stats_lock);
+
+  if (!init)
+    return;
+
+  double dur_s = (t1 >= t0) ? ((double)(t1 - t0) / 1000.0) : 0.0;
+  double loss_pct = (exp_f > 0) ? ((double)missed * 100.0 / (double)exp_f) : 0.0;
+  char ts[64];
+  get_ts(ts, sizeof(ts));
+
+  printf("[%s] [SV-RX-STATS] Duration: %.2fs | SmpCnt: %u..%u | Rx: %llu | "
+         "Expected: %llu | Missed: %llu | Dup: %llu | OOO: %llu | Loss: %.4f%%\n",
+         ts, dur_s, first_s, last_s, (unsigned long long)rx,
+         (unsigned long long)exp_f, (unsigned long long)missed,
+         (unsigned long long)dup, (unsigned long long)ooo, loss_pct);
+
+  if (write_file) {
+    FILE *f = fopen("logs/sv_rx_loss.log", "a");
+    if (f) {
+      fprintf(f,
+              "[%s] Duration=%.2fs SmpCnt=%u..%u Rx=%llu Expected=%llu "
+              "Missed=%llu Dup=%llu OOO=%llu Loss=%.4f%%\n",
+              ts, dur_s, first_s, last_s, (unsigned long long)rx,
+              (unsigned long long)exp_f, (unsigned long long)missed,
+              (unsigned long long)dup, (unsigned long long)ooo, loss_pct);
+      fclose(f);
+    }
+  }
+}
+
+static void log_latency_micro_at(const struct timeval *tv, const char *event_msg) {
+  alog_write_latency(tv, event_msg);
+}
+
 static void log_latency_micro(const char *event_msg) {
   struct timeval tv;
   gettimeofday(&tv, NULL);
-  struct tm *t = localtime(&tv.tv_sec);
-  char base[64];
-  strftime(base, sizeof(base), "%Y-%m-%d %H:%M:%S", t);
-  
-  FILE *f = fopen("logs/ied_latency.log", "a");
-  if (f) {
-    fprintf(f, "[%s.%06ld] %s\n", base, (long)tv.tv_usec, event_msg);
-    fclose(f);
-  }
+  alog_write_latency(&tv, event_msg);
+}
+
+static void log_e2e_micro_at(const struct timeval *tv, const char *event_msg) {
+  alog_write_e2e(tv, event_msg);
 }
 
 static void log_e2e_micro(const char *event_msg) {
   struct timeval tv;
   gettimeofday(&tv, NULL);
-  struct tm *t = localtime(&tv.tv_sec);
-  char base[64];
-  strftime(base, sizeof(base), "%Y-%m-%d %H:%M:%S", t);
-  
-  FILE *f = fopen("logs/end_to_end_analysis.log", "a");
-  if (f) {
-    fprintf(f, "[%s.%06ld] %s\n", base, (long)tv.tv_usec, event_msg);
-    fclose(f);
-  }
+  alog_write_e2e(&tv, event_msg);
 }
 
 /* -------------------------------------------------------------------------
@@ -162,7 +212,7 @@ static void write_comtrade(float current, float voltage, const char *fault_type,
           (unsigned long long)trip_epoch_ms,
           (unsigned long long)detect_to_trip_ms, current, voltage);
   fclose(f);
-  printf("[COMTRADE] Ariza kaydedildi: %s (I=%.1fA, Tdetect=%llums)\n",
+  printf("[COMTRADE] Fault recorded: %s (I=%.1fA, Tdetect=%llums)\n",
          COMTRADE_FILE, current, (unsigned long long)detect_to_trip_ms);
 }
 
@@ -210,7 +260,7 @@ static void publish_bfp(void) {
   LinkedList_add(ds, MmsValue_newBoolean(1));
   GoosePublisher_publish(pub_bfp, ds);
   LinkedList_destroyDeep(ds, (LinkedListValueDeleteFunction)MmsValue_delete);
-  printf("[BFP] Genisletilmis trip yayinlandi (Process Bus)\n");
+  printf("[BFP] Extended trip issued (Process Bus - AppID:0x%04X)\n", APPID_BFP_EXT_TRIP);
 }
 
 /* -------------------------------------------------------------------------
@@ -298,7 +348,51 @@ static void send_telemetry_udp(void) {
 static void svUpdateHandler(SVSubscriber sub, void *param,
                             SVSubscriber_ASDU asdu) {
   (void)sub;
+  (void)param;
   sv_packet_count++;
+
+  /* Receiver-side SmpCnt continuity check (handles uint16_t rollover) */
+  uint16_t cur_smp = SVSubscriber_ASDU_getSmpCnt(asdu);
+  uint64_t now_ms = Hal_getTimeInMs();
+  uint16_t gap_missed = 0;
+  uint16_t prev_smp = 0;
+
+  pthread_mutex_lock(&sv_stats_lock);
+  if (!sv_rx_initialized) {
+    sv_rx_initialized = 1;
+    sv_first_smp_cnt = cur_smp;
+    sv_last_smp_cnt = cur_smp;
+    sv_first_rx_ms = now_ms;
+    sv_last_rx_ms = now_ms;
+    sv_rx_frames = 1;
+    sv_expected_frames = 1;
+  } else {
+    prev_smp = sv_last_smp_cnt;
+    uint16_t delta = (uint16_t)(cur_smp - sv_last_smp_cnt);
+    sv_last_rx_ms = now_ms;
+    sv_rx_frames++;
+    if (delta == 1) {
+      sv_expected_frames++;
+      sv_last_smp_cnt = cur_smp;
+    } else if (delta > 1 && delta < 32768) {
+      gap_missed = (uint16_t)(delta - 1);
+      sv_missed_frames += gap_missed;
+      sv_expected_frames += delta;
+      sv_last_smp_cnt = cur_smp;
+    } else if (delta == 0) {
+      sv_dup_frames++;
+    } else {
+      sv_ooo_frames++;
+    }
+  }
+  pthread_mutex_unlock(&sv_stats_lock);
+
+  if (gap_missed > 0) {
+    char ts_gap[64];
+    get_ts(ts_gap, sizeof(ts_gap));
+    printf("[%s] [SV-GAP] Missed %u frame(s): prev SmpCnt=%u -> cur SmpCnt=%u\n",
+           ts_gap, gap_missed, prev_smp, cur_smp);
+  }
 
   /* Sadece CT1 / Feeder_1 */
   float i_f1 = (float)SVSubscriber_ASDU_getFLOAT64(asdu, 32);
@@ -330,32 +424,32 @@ static void svUpdateHandler(SVSubscriber sub, void *param,
 
       char ts[64];
       get_ts(ts, sizeof(ts));
-      printf("[%s] [ALARM] CT1/Feeder_1 ASIRI AKIM: %.2fA > %.1fA — TRIP!\n",
+      printf("[%s] [ALARM] CT1/Feeder_1 OVERCURRENT: %.2fA > %.1fA - TRIP!\n",
              ts, i_f1, threshold_A);
 
       char log_msg[128];
       snprintf(log_msg, sizeof(log_msg), "PROT_IED: OVERCURRENT DETECTED IN SV (%.2fA) -> GOOSE TRIP SENT", i_f1);
-      log_latency_micro(log_msg);
-      log_e2e_micro("3. PROT_IED: GOOSE TRIP SENT");
-      // Store send timestamp (ms) for latency measurement
-      {
-          FILE *f = fopen("linux_files/logs/goose_trip_latency.log", "a");
-          if (f){
-              fprintf(f, "SEND %llu\n", (unsigned long long)tripSentTime);
-              fclose(f);
-          }
-      }
-      
+
+      /* PUBLISH FIRST: the GOOSE frame must not wait behind file I/O.
+       * The send timestamp is taken immediately before the publish call and
+       * is used for the log line that is queued asynchronously afterwards. */
+      struct timeval t_pub;
+      gettimeofday(&t_pub, NULL);
+
       publish_trip(1, 0);      /* Process Bus trip */
       publish_status_sb(1, 0); /* Station Bus durum */
-      update_mms(1, 0);        /* MMS model → SCADA raporu */
+
+      log_latency_micro_at(&t_pub, log_msg);
+      log_e2e_micro_at(&t_pub, "3. PROT_IED: GOOSE TRIP SENT");
+
+      update_mms(1, 0);        /* MMS model -> SCADA raporu */
       write_comtrade(i_f1, v_hv, "OVERCURRENT_F1", t0, 0);
     }
   } else {
     if (tripActive) {
       char ts[64];
       get_ts(ts, sizeof(ts));
-      printf("[%s] [NORMAL] CT1 akimi normale dondu: %.2fA — TRIP KALDIRILDI\n",
+      printf("[%s] [NORMAL] CT1 current returned to normal: %.2fA - TRIP CLEARED\n",
              ts, i_f1);
       tripActive = 0;
       breakerOpened = 0;
@@ -371,8 +465,7 @@ static void svUpdateHandler(SVSubscriber sub, void *param,
     if ((int64_t)elapsed > BFP_TIMEOUT_MS) {
       char ts[64];
       get_ts(ts, sizeof(ts));
-      printf("[%s] [BFP ALARM] Kesici %llums icinde ACILMADI! BFP devreye "
-             "girdi.\n",
+      printf("[%s] [BFP ALARM] Circuit breaker failed to OPEN within %llums! BFP triggered.\n",
              ts, (unsigned long long)elapsed);
 
       publish_bfp();
@@ -406,7 +499,7 @@ static void gooseListener_BreakerPos(GooseSubscriber sub, void *param) {
     log_latency_micro("PROT_IED: GOOSE POS RECEIVED");
     char ts[64];
     get_ts(ts, sizeof(ts));
-    printf("[%s] [BFP OK] Kesici %llums icinde ACILDI — Koruma basarili.\n", ts,
+    printf("[%s] [BFP OK] Circuit breaker OPENED within %llums. Protection successful.\n", ts,
            (unsigned long long)elapsed);
     breakerOpened = 1;
   }
@@ -425,7 +518,7 @@ static void gooseListener_Neighbor(GooseSubscriber sub, void *param) {
   if (trip && MmsValue_getBoolean(trip)) {
     char ts[64];
     get_ts(ts, sizeof(ts));
-    printf("[%s] [KOMSÜ] Komsü bay Protection IED trip bildirdi.\n", ts);
+    printf("[%s] [NEIGHBOR] Neighbor bay Protection IED reported trip.\n", ts);
   }
 }
 
@@ -480,13 +573,13 @@ static void setup_mms_server(void) {
 
   IedServer_start(iedServer, 102);
 
-  printf("[MMS] Protection IED Server baslatildi (Port:102)\n");
-  printf("      IED2_PROT/LD1/PTRC1.Tr.stVal       (Trip durumu)\n");
-  printf("      IED2_PROT/LD1/PTRC1.ThresF1.setVal (Esik - yazilabilir)\n");
-  printf("      IED2_PROT/LD1/PTRC1.BFP.stVal      (BFP aktif mi?)\n");
-  printf("      IED2_PROT/LD1/PTRC1.FaultCnt.stVal (Ariza sayaci)\n");
-  printf("      IED2_PROT/LD1/MMXU1.Amp.mag        (CT1 akimi)\n");
-  printf("      IED2_PROT/LD1/MMXU1.Vol.mag        (CT1 gerilimi)\n");
+  printf("[MMS] Protection IED Server started (Port:102)\n");
+  printf("      IED2_PROT/LD1/PTRC1.Tr.stVal       (Trip status)\n");
+  printf("      IED2_PROT/LD1/PTRC1.ThresF1.setVal (Threshold, writable)\n");
+  printf("      IED2_PROT/LD1/PTRC1.BFP.stVal      (BFP active)\n");
+  printf("      IED2_PROT/LD1/PTRC1.FaultCnt.stVal (Fault counter)\n");
+  printf("      IED2_PROT/LD1/MMXU1.Amp.mag        (CT1 current)\n");
+  printf("      IED2_PROT/LD1/MMXU1.Vol.mag        (CT1 voltage)\n");
 }
 
 /* -------------------------------------------------------------------------
@@ -502,6 +595,7 @@ static void sig_handler(int s) {
  * ---------------------------------------------------------------------- */
 int main(int argc, char **argv) {
   setbuf(stdout, NULL);
+  alog_init();
   signal(SIGINT, sig_handler);
   signal(SIGTERM, sig_handler);
 
@@ -512,32 +606,32 @@ int main(int argc, char **argv) {
 
   char ts[64];
   get_ts(ts, sizeof(ts));
-  printf("\n[%s] === Protection IED_1 (IED2_PROT) Baslatiliyor ===\n", ts);
-  printf("  Process Bus : %s (VLAN10)\n", iface_pb);
-  printf("  Station Bus : %s (VLAN20)\n", iface_sb);
-  printf("  CT1 Esik    : %.1fA\n", OVERCURRENT_THRESHOLD_A);
-  printf("  BFP Timeout : %d ms\n\n", BFP_TIMEOUT_MS);
+  printf("\n[%s] === Protection IED_1 (IED2_PROT) Starting ===\n", ts);
+  printf("  Process Bus   : %s (VLAN10)\n", iface_pb);
+  printf("  Station Bus   : %s (VLAN20)\n", iface_sb);
+  printf("  CT1 Threshold : %.1fA\n", OVERCURRENT_THRESHOLD_A);
+  printf("  BFP Timeout   : %d ms\n\n", BFP_TIMEOUT_MS);
 
   /* ------------------------------------------------------------------ */
-  /* 1. PROCESS BUS GOOSE PUBLISHER'LAR                                  */
+  /* 1. PROCESS BUS GOOSE PUBLISHERS                                     */
   /* ------------------------------------------------------------------ */
   pub_trip =
       make_publisher(iface_pb, APPID_PROT_TRIP, MC_TRIP,
                      "IED2_PROT/LLN0$GO$Trip", "IED2_PROT/LLN0$TripDataSet");
   if (!pub_trip) {
-    fprintf(stderr, "HATA: Trip publisher yaratılamadı!\n");
+    fprintf(stderr, "ERROR: Failed to create Trip publisher!\n");
     return 1;
   }
-  printf("[GOOSE-PB] Trip publisher hazir (AppID:0x%04X)\n", APPID_PROT_TRIP);
+  printf("[GOOSE-PB] Trip publisher ready (AppID:0x%04X)\n", APPID_PROT_TRIP);
 
   pub_bfp =
       make_publisher(iface_pb, APPID_BFP_EXT_TRIP, MC_BFP,
                      "IED2_PROT/LLN0$GO$BFPTrip", "IED2_PROT/LLN0$BFPDataSet");
   if (!pub_bfp) {
-    fprintf(stderr, "HATA: BFP publisher yaratılamadı!\n");
+    fprintf(stderr, "ERROR: Failed to create BFP publisher!\n");
     return 1;
   }
-  printf("[GOOSE-PB] BFP extended trip publisher hazir (AppID:0x%04X)\n",
+  printf("[GOOSE-PB] BFP extended trip publisher ready (AppID:0x%04X)\n",
          APPID_BFP_EXT_TRIP);
 
   /* ------------------------------------------------------------------ */
@@ -547,14 +641,14 @@ int main(int argc, char **argv) {
                               "IED2_PROT/LLN0$GO$Status",
                               "IED2_PROT/LLN0$StatusDataSet");
   if (!pub_status) {
-    fprintf(stderr, "HATA: Status publisher yaratılamadı!\n");
+    fprintf(stderr, "ERROR: Failed to create Status publisher!\n");
     return 1;
   }
-  printf("[GOOSE-SB] Durum/kilitleme publisher hazir (AppID:0x%04X)\n",
+  printf("[GOOSE-SB] Status/interlock publisher ready (AppID:0x%04X)\n",
          APPID_PROT_STATUS_SB);
 
   /* ------------------------------------------------------------------ */
-  /* 3. PROCESS BUS GOOSE RECEIVER — Breaker IED pozisyon (BFP)         */
+  /* 3. PROCESS BUS GOOSE RECEIVER — Breaker IED position (BFP)         */
   /* ------------------------------------------------------------------ */
   GooseReceiver pb_rx = GooseReceiver_create();
   GooseReceiver_setInterfaceId(pb_rx, iface_pb);
@@ -565,11 +659,11 @@ int main(int argc, char **argv) {
   GooseSubscriber_setListener(sub_bcu, gooseListener_BreakerPos, NULL);
   GooseReceiver_addSubscriber(pb_rx, sub_bcu);
   GooseReceiver_start(pb_rx);
-  printf("[GOOSE-PB] Breaker pos dinleyici hazir (AppID:0x%04X)\n",
+  printf("[GOOSE-PB] Breaker pos listener ready (AppID:0x%04X)\n",
          APPID_BCU_POS);
 
   /* ------------------------------------------------------------------ */
-  /* 4. STATION BUS GOOSE RECEIVER — Komşu koruma IED                   */
+  /* 4. STATION BUS GOOSE RECEIVER — Neighbor protection IED            */
   /* ------------------------------------------------------------------ */
   GooseReceiver sb_rx = GooseReceiver_create();
   GooseReceiver_setInterfaceId(sb_rx, iface_sb);
@@ -580,11 +674,11 @@ int main(int argc, char **argv) {
   GooseSubscriber_setListener(sub_nb, gooseListener_Neighbor, NULL);
   GooseReceiver_addSubscriber(sb_rx, sub_nb);
   GooseReceiver_start(sb_rx);
-  printf("[GOOSE-SB] Komsü prot dinleyici hazir (AppID:0x%04X)\n",
+  printf("[GOOSE-SB] Neighbor prot listener ready (AppID:0x%04X)\n",
          APPID_NEIGHBOR_PROT);
 
   /* ------------------------------------------------------------------ */
-  /* 5. PROCESS BUS SV RECEIVER — MU_1'den CT1 akımı                    */
+  /* 5. PROCESS BUS SV RECEIVER — CT1 current from MU_1                 */
   /* ------------------------------------------------------------------ */
   SVReceiver sv_rx = SVReceiver_create();
   SVReceiver_setInterfaceId(sv_rx, iface_pb);
@@ -592,7 +686,7 @@ int main(int argc, char **argv) {
   SVSubscriber_setListener(sv_sub, svUpdateHandler, NULL);
   SVReceiver_addSubscriber(sv_rx, sv_sub);
   SVReceiver_start(sv_rx);
-  printf("[SV-PB]   MU SV alici hazir (AppID:0x4000) — sadece CT1 isleniyor\n");
+  printf("[SV-PB]   MU SV receiver ready (AppID:0x4000) - processing CT1 only\n");
 
   /* ------------------------------------------------------------------ */
   /* 6. MMS SERVER — Station Bus (eth1)                                  */
@@ -600,20 +694,21 @@ int main(int argc, char **argv) {
   setup_mms_server();
 
   /* ------------------------------------------------------------------ */
-  /* HAZIR                                                               */
+  /* READY                                                              */
   /* ------------------------------------------------------------------ */
   get_ts(ts, sizeof(ts));
-  printf("\n[%s] === Protection IED_1 AKTIF ===\n", ts);
-  printf("  Koruma : CT1 > %.1fA → GOOSE Trip (PB)\n", OVERCURRENT_THRESHOLD_A);
-  printf("  BFP    : %d ms icinde kesici acilmazsa genisletilmis trip\n",
+  printf("\n[%s] === Protection IED_1 ACTIVE ===\n", ts);
+  printf("  Protection : CT1 > %.1fA -> GOOSE Trip (PB)\n", OVERCURRENT_THRESHOLD_A);
+  printf("  BFP        : extended trip if breaker does not open within %d ms\n",
          BFP_TIMEOUT_MS);
-  printf("  COMTRADE: '%s' dosyasina yaziliyor\n\n", COMTRADE_FILE);
+  printf("  COMTRADE   : writing to '%s'\n\n", COMTRADE_FILE);
 
-  /* ANA DÖNGÜ */
+  /* MAIN LOOP */
   uint64_t last_telemetry_sent = 0;
+  int sv_stats_tick = 0;
   while (running) {
     Thread_sleep(500);
-    mms_packet_count += 2; // Simüle edilen SCADA MMS okuma paketleri
+    mms_packet_count += 2; // Simulated SCADA MMS read packets
 
     uint64_t now = Hal_getTimeInMs();
     if (now - last_telemetry_sent >= 1000) {
@@ -622,13 +717,20 @@ int main(int argc, char **argv) {
     }
 
     get_ts(ts, sizeof(ts));
-    printf("[%s] >> [%s] CT1: %.1fA | Trip:%s | BFP:%s | Ariza#:%d\n", ts,
+    printf("[%s] >> [%s] CT1: %.1fA | Trip:%s | BFP:%s | Fault#:%d\n", ts,
            tripActive ? "ALARM" : "NORMAL", CT1_current,
-           tripActive ? "AKTIF" : "IDLE",
-           (breakerOpened == -1) ? "DEVREDE" : "PASIF", fault_count);
+           tripActive ? "ACTIVE" : "IDLE",
+           (breakerOpened == -1) ? "ACTIVE" : "PASSIVE", fault_count);
+
+    sv_stats_tick++;
+    if (sv_stats_tick >= 10) { /* every ~5 s */
+      log_sv_rx_stats(1);
+      sv_stats_tick = 0;
+    }
   }
 
-  /* Temizlik */
+  /* Temizlik ve son SV alici kayip ozeti */
+  log_sv_rx_stats(1);
   SVReceiver_stop(sv_rx);
   SVReceiver_destroy(sv_rx);
   GooseReceiver_stop(pb_rx);

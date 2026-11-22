@@ -20,11 +20,11 @@ attacker: goose_attacker
 mu_publisher: mu_publisher.c
 	$(CC) $(CFLAGS) mu_publisher.c -o mu_publisher $(LDFLAGS)
 
-protection_ied: protection_ied.c
-	$(CC) $(CFLAGS) protection_ied.c -o protection_ied $(LDFLAGS)
+protection_ied: protection_ied.c async_log.c async_log.h
+	$(CC) $(CFLAGS) protection_ied.c async_log.c -o protection_ied $(LDFLAGS)
 
-breaker_ied: breaker_ied.c
-	$(CC) $(CFLAGS) breaker_ied.c -o breaker_ied $(LDFLAGS)
+breaker_ied: breaker_ied.c async_log.c async_log.h
+	$(CC) $(CFLAGS) breaker_ied.c async_log.c -o breaker_ied $(LDFLAGS)
 
 control_ied: control_ied.c
 	$(CC) $(CFLAGS) control_ied.c -o control_ied $(LDFLAGS)

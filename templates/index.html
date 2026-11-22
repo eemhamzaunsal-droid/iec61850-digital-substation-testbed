@@ -270,39 +270,39 @@
         body.academic-mode .card-header { border-bottom: 1px solid #000; }
 
         .card-title {
-            font-size: 0.95em;
-            font-weight: 500;
+            font-size: 12pt;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
             color: var(--text-muted);
         }
-        body.academic-mode .card-title { color: #000; font-weight: bold; }
+        body.academic-mode .card-title { color: #000; font-weight: bold; font-size: 12pt; }
 
         .card-value {
             font-family: var(--font-mono);
-            font-size: 1.3em;
+            font-size: 13pt;
             font-weight: 600;
             color: var(--accent-green);
             text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
         }
-        body.academic-mode .card-value { color: #000; text-shadow: none; font-weight: normal; }
+        body.academic-mode .card-value { color: #000; text-shadow: none; font-weight: bold; font-size: 12pt; }
 
         .chart-box {
             position: relative;
-            height: 220px;
+            height: 290px;
             width: 100%;
         }
-        body.academic-mode .chart-box { height: 180px; }
+        body.academic-mode .chart-box { height: 265px; }
 
         .breaker-chart-box {
             position: relative;
-            height: 45px;
+            height: 68px;
             width: 100%;
             border-top: 1px dashed var(--border);
             padding-top: 5px;
             margin-top: 5px;
         }
-        body.academic-mode .breaker-chart-box { border-top: 1px dashed #000; height: 35px; }
+        body.academic-mode .breaker-chart-box { border-top: 1px dashed #000; height: 60px; }
 
         /* IED Detail Grid */
         .detail-grid {
@@ -400,7 +400,7 @@
                 <div class="card">
                     <div class="card-header">
                         <span class="card-title">3. Bus 3 Voltage</span>
-                        <span class="card-value" id="val_v_b3">0.0 V</span>
+                        <span class="card-value" id="val_v_b3">0.000 kV</span>
                     </div>
                     <div class="chart-box">
                         <canvas id="chart_v_b3"></canvas>
@@ -414,7 +414,7 @@
                 <div class="card">
                     <div class="card-header">
                         <span class="card-title">4. Bus 4 Voltage</span>
-                        <span class="card-value" id="val_v_b4">0.0 V</span>
+                        <span class="card-value" id="val_v_b4">0.000 kV</span>
                     </div>
                     <div class="chart-box">
                         <canvas id="chart_v_b4"></canvas>
@@ -602,34 +602,37 @@
             const isDark = !academicMode;
             chartsList.forEach(cObj => {
                 const chart = cObj.chart;
-                chart.options.scales.x.grid.color = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.1)';
-                chart.options.scales.y.grid.color = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.1)';
-                chart.options.scales.x.ticks.color = isDark ? '#888' : '#000';
-                chart.options.scales.y.ticks.color = isDark ? '#888' : '#000';
+                chart.options.scales.x.grid.color = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.18)';
+                chart.options.scales.y.grid.color = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.18)';
+                chart.options.scales.x.ticks.color = isDark ? '#e2e8f0' : '#000000';
+                chart.options.scales.y.ticks.color = isDark ? '#e2e8f0' : '#000000';
                 
                 chart.options.scales.x.ticks.font = {
                     family: academicMode ? 'Times New Roman' : 'Outfit',
-                    size: academicMode ? 11 : 9
+                    size: 16,
+                    weight: academicMode ? 'bold' : '500'
                 };
                 chart.options.scales.y.ticks.font = {
                     family: academicMode ? 'Times New Roman' : 'Outfit',
-                    size: academicMode ? 12 : 9
+                    size: 16,
+                    weight: academicMode ? 'bold' : '500'
                 };
 
                 if (chart.options.scales.x.title) {
-                    chart.options.scales.x.title.color = isDark ? '#888' : '#000';
+                    chart.options.scales.x.title.color = isDark ? '#e2e8f0' : '#000000';
                     chart.options.scales.x.title.font = {
                         family: academicMode ? 'Times New Roman' : 'Outfit',
-                        size: academicMode ? 12 : 10,
-                        weight: academicMode ? 'bold' : 'normal'
+                        size: 16,
+                        weight: 'bold'
                     };
                 }
 
                 if (chart.options.plugins.legend) {
-                    chart.options.plugins.legend.labels.color = isDark ? '#fff' : '#000';
+                    chart.options.plugins.legend.labels.color = isDark ? '#ffffff' : '#000000';
                     chart.options.plugins.legend.labels.font = {
                         family: academicMode ? 'Times New Roman' : 'Outfit',
-                        size: academicMode ? 11 : 10
+                        size: 16,
+                        weight: academicMode ? 'bold' : '500'
                     };
                 }
 
@@ -671,31 +674,65 @@
                 type: 'line',
                 data: { labels: [], datasets: datasets },
                 options: {
+                    devicePixelRatio: Math.max(window.devicePixelRatio || 1, 3),
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: datasetsConfig.length > 0 } },
+                    plugins: {
+                        legend: {
+                            display: datasetsConfig.length > 0,
+                            labels: {
+                                color: '#ffffff',
+                                font: { size: 16, family: 'Outfit', weight: '500' }
+                            }
+                        }
+                    },
                     scales: {
                         x: {
                             display: !stepped,
                             title: {
                                 display: !stepped,
-                                text: 'Time (s)',
-                                color: '#888',
-                                font: { size: 10, family: 'Outfit' }
+                                text: 'Timestamp (HH:MM:SS.mmm)',
+                                color: '#e2e8f0',
+                                font: { size: 16, family: 'Outfit', weight: 'bold' }
                             },
-                            grid: { color: 'rgba(255,255,255,0.05)' },
-                            ticks: { font: { size: 9 }, color: '#888', maxTicksLimit: 8, maxRotation: 0 }
+                            grid: { color: 'rgba(255,255,255,0.08)' },
+                            ticks: {
+                                font: { size: 16, family: 'Outfit', weight: '500' },
+                                color: '#e2e8f0',
+                                maxTicksLimit: 9,
+                                minRotation: 90,
+                                maxRotation: 90
+                            }
                         },
-                        y: { 
-                            grid: { color: 'rgba(255,255,255,0.05)' },
-                            ticks: { font: { size: 9 }, color: '#888' }
+                        y: stepped ? {
+                            min: 0,
+                            max: 1,
+                            grid: { color: 'rgba(255,255,255,0.08)' },
+                            afterBuildTicks: axis => {
+                                axis.ticks = [{ value: 0 }, { value: 1 }];
+                            },
+                            ticks: {
+                                stepSize: 1,
+                                autoSkip: false,
+                                font: { size: 16, family: 'Outfit', weight: '500' },
+                                color: '#e2e8f0',
+                                callback: v => (v === 0 || v === 1) ? String(v) : ''
+                            }
+                        } : { 
+                            grid: { color: 'rgba(255,255,255,0.08)' },
+                            ticks: {
+                                font: { size: 16, family: 'Outfit', weight: '500' },
+                                color: '#e2e8f0'
+                            }
                         }
                     }
                 }
             });
 
             // English number format on y-axis ticks and tooltips
-            chart.options.scales.y.ticks.callback = v => formatNumberEnUS(v);
+            if (!stepped) {
+                chart.options.scales.y.ticks.callback = v => formatNumberEnUS(v);
+            }
             chart.options.plugins.tooltip = { callbacks: { label: ctx => {
                 const v = ctx.parsed.y;
                 const l = ctx.dataset.label || '';
@@ -719,10 +756,12 @@
         const c_i_3_4 = initChart('chart_i_3_4', [{ label: "Bus 3 -> 4 Current (A)", scadaColor: "#00ff88", academicColor: "#000000" }]);
         const c_brk_3_4 = initChart('chart_brk_3_4', brkConfig, true);
 
-        const c_v_b3 = initChart('chart_v_b3', [{ label: "Bus 3 Voltage (V)", scadaColor: "#00d2ff", academicColor: "#000000" }]);
+        const c_v_b3 = initChart('chart_v_b3', [{ label: "Bus 3 Voltage (kV)", scadaColor: "#00d2ff", academicColor: "#000000" }]);
+        c_v_b3.options.scales.y.ticks.callback = v => Number(v).toFixed(4);
         const c_brk_b3 = initChart('chart_brk_b3', brkConfig, true);
 
-        const c_v_b4 = initChart('chart_v_b4', [{ label: "Bus 4 Voltage (V)", scadaColor: "#ff4757", academicColor: "#000000" }]);
+        const c_v_b4 = initChart('chart_v_b4', [{ label: "Bus 4 Voltage (kV)", scadaColor: "#ff4757", academicColor: "#000000" }]);
+        c_v_b4.options.scales.y.ticks.callback = v => Number(v).toFixed(3);
         const c_brk_b4 = initChart('chart_brk_b4', brkConfig, true);
 
         const c_pq_f1 = initChart('chart_pq_f1', [
@@ -781,17 +820,28 @@
             return (status === "CLOSED" || status === "KAPALI") ? 1 : 0;
         }
 
+        function formatTimeHMSms(d) {
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            const ss = String(d.getSeconds()).padStart(2, '0');
+            const ms = String(d.getMilliseconds()).padStart(3, '0');
+            return `${hh}:${mm}:${ss}.${ms}`;
+        }
+
         // WebSocket Data Receiver
         socket.on('update', function(data) {
             if (isFrozen) return;
 
-            const timeLabel = ((Date.now() - startTime) / 1000).toFixed(1) + "s";
+            const timeLabel = data.timestamp || formatTimeHMSms(new Date());
+
+            const v_b3_kv = data.v_b3 > 1000 ? data.v_b3 / 1000.0 : data.v_b3;
+            const v_b4_kv = data.v_b4 > 1000 ? data.v_b4 / 1000.0 : data.v_b4;
 
             // Update numerical values in cards
             document.getElementById('val_i_f1').innerText = `${data.i_f1.toFixed(1)} A`;
             document.getElementById('val_i_3_4').innerText = `${data.i_3_4.toFixed(1)} A`;
-            document.getElementById('val_v_b3').innerText = `${data.v_b3.toFixed(0)} V`;
-            document.getElementById('val_v_b4').innerText = `${data.v_b4.toFixed(0)} V`;
+            document.getElementById('val_v_b3').innerText = `${v_b3_kv.toFixed(3)} kV`;
+            document.getElementById('val_v_b4').innerText = `${v_b4_kv.toFixed(3)} kV`;
             document.getElementById('val_pq_f1').innerText = `P: ${data.p_f1.toFixed(2)} MW | Q: ${data.q_f1.toFixed(2)} MVar`;
             document.getElementById('val_pq_f2').innerText = `P: ${data.p_f2.toFixed(2)} MW | Q: ${data.q_f2.toFixed(2)} MVar`;
             document.getElementById('val_rtt').innerText = `${data.rtt.toFixed(2)} ms`;
@@ -809,10 +859,10 @@
             pushData(c_i_3_4, [data.i_3_4], timeLabel);
             pushData(c_brk_3_4, brkData, timeLabel);
 
-            pushData(c_v_b3, [data.v_b3], timeLabel);
+            pushData(c_v_b3, [v_b3_kv], timeLabel);
             pushData(c_brk_b3, brkData, timeLabel);
 
-            pushData(c_v_b4, [data.v_b4], timeLabel);
+            pushData(c_v_b4, [v_b4_kv], timeLabel);
             pushData(c_brk_b4, brkData, timeLabel);
 
             pushData(c_pq_f1, [data.p_f1, data.q_f1], timeLabel);

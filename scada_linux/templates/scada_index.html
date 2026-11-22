@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Substation SCADA System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #121212; color: #e0e0e0; margin: 0; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+        .status-dot { height: 10px; width: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+        .online { background-color: #4caf50; box-shadow: 0 0 8px #4caf50; }
+        .offline { background-color: #f44336; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: #1e1e1e; border-radius: 8px; padding: 20px; border: 1px solid #333; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); border-color: #555; }
+        .card h3 { margin-top: 0; color: #bb86fc; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        
+        .data-point { display: flex; justify-content: space-between; margin: 10px 0; font-size: 0.9em; }
+        .value { font-weight: bold; color: #03dac6; }
+
+        .log-container { margin-top: 30px; background: #1e1e1e; border-radius: 8px; padding: 20px; border: 1px solid #333; max-height: 300px; overflow-y: auto; }
+        .log-entry { font-family: monospace; font-size: 0.85em; border-bottom: 1px solid #222; padding: 5px 0; display: flex; }
+        .log-time { color: #888; width: 200px; }
+        .log-source { color: #bb86fc; width: 80px; font-weight: bold; }
+        .log-type { width: 120px; }
+        .log-msg { color: #ddd; }
+
+        .alarm { color: #f44336; font-weight: bold; animation: blink 1s infinite; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚡ Central Substation SCADA</h1>
+        <div>System Status: <span id="sys-status" class="status-dot online"></span> ONLINE</div>
+    </div>
+
+    <div class="grid" id="ied-grid">
+        <!-- IED Cards will be injected here -->
+        <div class="card" id="card-MU">
+            <h3>Merging Unit (MU)</h3>
+            <div id="MU-status">Status: Checking...</div>
+            <div class="data-point"><span>Sample Count:</span> <span class="value" id="MU-smpCnt">-</span></div>
+        </div>
+
+        <div class="card" id="card-PROT">
+            <h3>Protection IED</h3>
+            <div id="PROT-status">Status: Checking...</div>
+            <div class="data-point"><span>Trip F1:</span> <span class="value" id="PROT-tripF1">-</span></div>
+            <div class="data-point"><span>Trip F2:</span> <span class="value" id="PROT-tripF2">-</span></div>
+            <div class="data-point"><span>Trip Main:</span> <span class="value" id="PROT-tripMain">-</span></div>
+        </div>
+
+        <div class="card" id="card-BCU">
+            <h3>Breaker Controller (BCU)</h3>
+            <div id="BCU-status">Status: Checking...</div>
+            <div class="data-point"><span>Fider 1:</span> <span class="value" id="BCU-f1">-</span></div>
+            <div class="data-point"><span>Fider 2:</span> <span class="value" id="BCU-f2">-</span></div>
+            <div class="data-point"><span>Main:</span> <span class="value" id="BCU-main">-</span></div>
+        </div>
+    </div>
+
+    <div class="log-container">
+        <h3>📜 Event Historian</h3>
+        <div id="log-list">
+            <!-- Logs will appear here -->
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+
+        socket.on('telemetry_update', (machines) => {
+            for (const [id, info] of Object.entries(machines)) {
+                const statusEl = document.getElementById(`${id}-status`);
+                if (statusEl) {
+                    const dotClass = info.status === 'ONLINE' ? 'online' : 'offline';
+                    statusEl.innerHTML = `Status: <span class="status-dot ${dotClass}"></span> ${info.status}`;
+                }
+
+                if (info.status === 'ONLINE' && info.details) {
+                    for (const [key, val] of Object.entries(info.details)) {
+                        const valEl = document.getElementById(`${id}-${key}`);
+                        if (valEl) {
+                            if (typeof val === 'number' && (key.startsWith('trip') || key === 'f1' || key === 'f2' || key === 'main')) {
+                                valEl.innerText = val === 1 ? 'ACTİVE' : 'IDLE';
+                                if (val === 1 && key.startsWith('trip')) valEl.className = 'value alarm';
+                                else valEl.className = 'value';
+                            } else {
+                                valEl.innerText = val;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        socket.on('new_log', (log) => {
+            const logList = document.getElementById('log-list');
+            const div = document.createElement('div');
+            div.className = 'log-entry';
+            div.innerHTML = `
+                <span class="log-time">[${log.time}]</span>
+                <span class="log-source">${log.source}</span>
+                <span class="log-type">${log.type}</span>
+                <span class="log-msg">${JSON.stringify(log.details)}</span>
+            `;
+            logList.insertBefore(div, logList.firstChild);
+        });
+
+        // Initial log load
+        fetch('/logs').then(r => r.json()).then(logs => {
+            const logList = document.getElementById('log-list');
+            logs.forEach(log => {
+                const div = document.createElement('div');
+                div.className = 'log-entry';
+                div.innerHTML = `
+                    <span class="log-time">[${log[1]}]</span>
+                    <span class="log-source">${log[2]}</span>
+                    <span class="log-type">${log[3]}</span>
+                    <span class="log-msg">${log[4]}</span>
+                `;
+                logList.appendChild(div);
+            });
+        });
+    </script>
+</body>
+</html>

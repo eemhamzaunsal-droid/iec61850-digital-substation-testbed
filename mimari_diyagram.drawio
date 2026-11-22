@@ -1,0 +1,75 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="sys_arch_docker" name="Docker_Siber_Fiziksel_Mimari">
+    <mxGraphModel dx="1363" dy="797" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="vlan20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d4edda;strokeColor=#28a745;align=center;verticalAlign=middle;opacity=90;" value="&lt;b&gt;VLAN 20 (Station Bus) - 10.10.20.0/24&lt;/b&gt;&lt;br&gt;IEC 61850 MMS &amp; Yatay GOOSE" vertex="1">
+          <mxGeometry height="40" width="1000" x="50" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;opacity=90;" value="&lt;b&gt;VLAN 10 (Process Bus) - 10.10.10.0/24&lt;/b&gt;&lt;br&gt;IEC 61850 SV &amp; Trip GOOSE" vertex="1">
+          <mxGeometry height="40" width="1000" x="50" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;verticalAlign=middle;opacity=90;" value="&lt;b&gt;VLAN 30 (Simulation Network) - 10.10.30.0/24&lt;/b&gt;&lt;br&gt;UDP Sensör Verisi &amp; Açma Komutları" vertex="1">
+          <mxGeometry height="40" width="1000" x="50" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="scada" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;spacingTop=5;opacity=90;" value="&lt;b&gt;SCADA Monitor (Docker)&lt;/b&gt;&lt;br&gt;scada_monitor.c&lt;hr&gt;&lt;i&gt;eth0: VLAN 20&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="450" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;spacingTop=5;opacity=90;" value="&lt;b&gt;Control IED (Docker)&lt;/b&gt;&lt;br&gt;control_ied.c&lt;hr&gt;&lt;i&gt;eth1: VLAN 20&lt;/i&gt;&lt;br&gt;&lt;i&gt;eth0: VLAN 10&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="150" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="prot" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;spacingTop=5;opacity=90;" value="&lt;b&gt;Protection IED (Docker)&lt;/b&gt;&lt;br&gt;protection_ied.c&lt;hr&gt;&lt;i&gt;eth1: VLAN 20&lt;/i&gt;&lt;br&gt;&lt;i&gt;eth0: VLAN 10&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="450" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="bcu" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;spacingTop=5;opacity=90;" value="&lt;b&gt;BCU IED (Docker)&lt;/b&gt;&lt;br&gt;breaker_ied.c&lt;hr&gt;&lt;i&gt;eth1: VLAN 20&lt;/i&gt;&lt;br&gt;&lt;i&gt;eth0: VLAN 10&lt;/i&gt;&lt;br&gt;&lt;i&gt;eth2: VLAN 30&lt;/i&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="750" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="mu" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;spacingTop=5;opacity=90;" value="&lt;b&gt;Merging Unit (Docker)&lt;/b&gt;&lt;br&gt;mu_publisher.c&lt;hr&gt;&lt;i&gt;eth0: VLAN 10&lt;/i&gt;&lt;br&gt;&lt;i&gt;eth1: VLAN 30&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="150" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="sim" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;spacingTop=5;opacity=90;" value="&lt;b&gt;Güç Sistemi Simülatörü (Docker)&lt;/b&gt;&lt;br&gt;streamer.py (Pandapower)&lt;hr&gt;&lt;i&gt;eth0: VLAN 30&lt;/i&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="450" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="e_scada_v20" edge="1" parent="1" source="scada" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_v20" edge="1" parent="1" source="ctrl" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_v10" edge="1" parent="1" source="ctrl" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_prot_v20" edge="1" parent="1" source="prot" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_prot_v10" edge="1" parent="1" source="prot" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bcu_v20" edge="1" parent="1" source="bcu" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bcu_v10" edge="1" parent="1" source="bcu" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bcu_v30" edge="1" parent="1" source="bcu" style="endArrow=none;html=1;strokeWidth=2;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.88;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;opacity=90;rounded=0;" target="vlan30">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="500" />
+            </Array>
+            <mxPoint x="930" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mu_v10" edge="1" parent="1" source="mu" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mu_v30" edge="1" parent="1" source="mu" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sim_v30" edge="1" parent="1" source="sim" style="endArrow=none;html=1;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;opacity=90;rounded=0;" target="vlan30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

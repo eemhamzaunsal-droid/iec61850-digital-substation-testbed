@@ -123,8 +123,8 @@ static void send_breaker_cmd_goose(int new_state) {
     if (!pub_cmd) return;
 
     char ts[64]; get_ts(ts, sizeof(ts));
-    printf("[%s] [GOOSE-PB] Breaker IED'ye komut: %s (AppID:0x%04X)\n",
-           ts, new_state ? "KAPAT" : "AC", APPID_CTRL_CMD);
+    printf("[%s] [GOOSE-PB] Command to Breaker IED: %s (AppID:0x%04X)\n",
+           ts, new_state ? "CLOSE" : "OPEN", APPID_CTRL_CMD);
 
     LinkedList ds = LinkedList_create();
     LinkedList_add(ds, MmsValue_newBoolean(new_state));
@@ -144,36 +144,36 @@ static void send_interlock_query(int request_close) {
     LinkedList_destroyDeep(ds, (LinkedListValueDeleteFunction)MmsValue_delete);
 
     char ts[64]; get_ts(ts, sizeof(ts));
-    printf("[%s] [GOOSE-SB] Kilitleme sorgusu yayinlandi (AppID:0x%04X)\n",
+    printf("[%s] [GOOSE-SB] Interlock query published (AppID:0x%04X)\n",
            ts, APPID_CTRL_INTERLOCK);
 }
 
 /* -------------------------------------------------------------------------
- * KESİCİ KOMUTUNU İŞLE — kilitleme kontrolü ile
+ * PROCESS BREAKER COMMAND — with interlock check
  * ---------------------------------------------------------------------- */
 static void process_breaker_command(int new_state, const char *source) {
     char ts[64]; get_ts(ts, sizeof(ts));
 
-    /* Kilitleme kontrolü */
+    /* Interlock check */
     if (new_state == 1 && !interlock_clear) {
-        printf("[%s] [KİLİTLEME] KAPAT komutu BLOKE — kilitleme aktif. (Kaynak:%s)\n",
+        printf("[%s] [INTERLOCK] CLOSE command BLOCKED - interlock active. (Source:%s)\n",
                ts, source);
         return;
     }
 
-    /* KAPATMA öncesi kilitleme sorgusu gönder */
+    /* Send interlock query before CLOSE */
     if (new_state == 1) {
         send_interlock_query(1);
-        Thread_sleep(50); /* Yanıt için kısa bekleme */
+        Thread_sleep(50); /* Brief wait for reply */
         if (!interlock_clear) {
-            printf("[%s] [KİLİTLEME] Kilitleme sorgusu BLOKE döndürdü.\n", ts);
+            printf("[%s] [INTERLOCK] Interlock query returned BLOCKED.\n", ts);
             return;
         }
     }
 
     breaker_state = new_state;
-    printf("[%s] [CTRL] Kesici komutu isleniyor: %s (Kaynak:%s)\n",
-           ts, new_state ? "KAPAT" : "AC", source);
+    printf("[%s] [CTRL] Processing breaker command: %s (Source:%s)\n",
+           ts, new_state ? "CLOSE" : "OPEN", source);
 
     /* Process Bus'a GOOSE komutu gönder */
     send_breaker_cmd_goose(new_state);
@@ -222,7 +222,7 @@ static void gooseListener_ProtTrip(GooseSubscriber sub, void *param) {
         }
         char ts[64]; get_ts(ts, sizeof(ts));
         printf("[%s] [GOOSE-PB] Protection IED Trip: %s\n",
-               ts, prot_trip ? "AKTIF" : "KALDIRILDI");
+               ts, prot_trip ? "ACTIVE" : "CLEARED");
         update_mms();
     }
 }
@@ -244,8 +244,8 @@ static void gooseListener_BreakerPos(GooseSubscriber sub, void *param) {
             log_latency_micro("CTRL_IED: GOOSE POS RECEIVED (OPENED)");
         }
         char ts[64]; get_ts(ts, sizeof(ts));
-        printf("[%s] [GOOSE-PB] Breaker IED pozisyon guncellendi: %s\n",
-               ts, breaker_state ? "KAPALI" : "ACIK");
+        printf("[%s] [GOOSE-PB] Breaker IED position updated: %s\n",
+               ts, breaker_state ? "CLOSED" : "OPEN");
         update_mms();
     }
 }
@@ -265,8 +265,8 @@ static void gooseListener_NeighborReply(GooseSubscriber sub, void *param) {
 
     if (prev != interlock_clear) {
         char ts[64]; get_ts(ts, sizeof(ts));
-        printf("[%s] [KİLİTLEME] Komsü bay kilitleme: %s\n",
-               ts, interlock_clear ? "SERBEST" : "BLOKE");
+        printf("[%s] [INTERLOCK] Neighbor bay interlock: %s\n",
+               ts, interlock_clear ? "CLEAR" : "BLOCKED");
         update_mms();
     }
 }
@@ -277,7 +277,7 @@ static void gooseListener_NeighborReply(GooseSubscriber sub, void *param) {
 static void *mms_client_thread(void *arg) {
     (void)arg;
     char ts[64]; get_ts(ts, sizeof(ts));
-    printf("[%s] [MMS-CLIENT] Protection IED MMS polling baslatildi (%s)\n",
+    printf("[%s] [MMS-CLIENT] Protection IED MMS polling started (%s)\n",
            ts, prot_ip);
 
     while (running) {
@@ -293,8 +293,8 @@ static void *mms_client_thread(void *arg) {
                 if (trip != prot_trip) {
                     prot_trip = trip;
                     get_ts(ts, sizeof(ts));
-                    printf("[%s] [MMS-CLIENT] PROT trip durumu: %s\n",
-                           ts, trip ? "AKTIF" : "IDLE");
+                    printf("[%s] [MMS-CLIENT] PROT trip status: %s\n",
+                           ts, trip ? "ACTIVE" : "IDLE");
                     update_mms();
                 }
                 MmsValue_delete(val);
@@ -351,10 +351,10 @@ static void setup_mms_server(void) {
     IedServer_unlockDataModel(iedServer);
 
     IedServer_start(iedServer, 102);
-    printf("[MMS] Control IED Server baslatildi (Port:102 | Model:IED4_CTRL)\n");
-    printf("      IED4_CTRL/LD1/CSWI1.Pos.stVal   (Kesici komutu — yazilabilir)\n");
-    printf("      IED4_CTRL/LD1/CSWI1.ProtTrip.stVal (Koruma trip durumu)\n");
-    printf("      IED4_CTRL/LD1/MMXU1.Amp.mag     (CT1 akimi)\n");
+    printf("[MMS] Control IED Server started (Port:102 | Model:IED4_CTRL)\n");
+    printf("      IED4_CTRL/LD1/CSWI1.Pos.stVal      (Breaker command, writable)\n");
+    printf("      IED4_CTRL/LD1/CSWI1.ProtTrip.stVal (Protection trip status)\n");
+    printf("      IED4_CTRL/LD1/MMXU1.Amp.mag        (CT1 current)\n");
 }
 
 /* -------------------------------------------------------------------------
@@ -370,39 +370,39 @@ int main(int argc, char **argv) {
     if (argc > 2) iface_sb = argv[2];
 
     char ts[64]; get_ts(ts, sizeof(ts));
-    printf("\n[%s] === Control IED_1 (IED4_CTRL) Baslatiliyor ===\n", ts);
+    printf("\n[%s] === Control IED_1 (IED4_CTRL) Starting ===\n", ts);
     printf("  Process Bus : %s (VLAN10)\n", iface_pb);
     printf("  Station Bus : %s (VLAN20)\n", iface_sb);
     printf("  Prot IED IP : %s\n\n", prot_ip);
 
     /* ------------------------------------------------------------------ */
-    /* 1. PROCESS BUS GOOSE PUBLISHER — Breaker IED komutu               */
+    /* 1. PROCESS BUS GOOSE PUBLISHER — Breaker IED command               */
     /* ------------------------------------------------------------------ */
     CommParameters pub_p;
     memset(&pub_p, 0, sizeof(pub_p));
     pub_p.appId = APPID_CTRL_CMD; pub_p.vlanId = 0; pub_p.vlanPriority = 4;
     memcpy(pub_p.dstAddress, MC_CTRL_CMD, 6);
     pub_cmd = GoosePublisher_create(&pub_p, iface_pb);
-    if (!pub_cmd) { fprintf(stderr, "HATA: Cmd publisher yaratılamadı!\n"); return 1; }
+    if (!pub_cmd) { fprintf(stderr, "ERROR: Failed to create Cmd publisher!\n"); return 1; }
     GoosePublisher_setGoCbRef(pub_cmd, "IED4_CTRL/LLN0$GO$Cmd");
     GoosePublisher_setDataSetRef(pub_cmd, "IED4_CTRL/LLN0$CmdDataSet");
-    printf("[GOOSE-PB] Breaker komutu publisher hazir (AppID:0x%04X)\n", APPID_CTRL_CMD);
+    printf("[GOOSE-PB] Breaker command publisher ready (AppID:0x%04X)\n", APPID_CTRL_CMD);
 
     /* ------------------------------------------------------------------ */
-    /* 2. STATION BUS GOOSE PUBLISHER — Kilitleme sorgulama               */
+    /* 2. STATION BUS GOOSE PUBLISHER — Interlock query                   */
     /* ------------------------------------------------------------------ */
     CommParameters pub_i;
     memset(&pub_i, 0, sizeof(pub_i));
     pub_i.appId = APPID_CTRL_INTERLOCK; pub_i.vlanId = 0; pub_i.vlanPriority = 4;
     memcpy(pub_i.dstAddress, MC_CTRL_ILK, 6);
     pub_interlock = GoosePublisher_create(&pub_i, iface_sb);
-    if (!pub_interlock) { fprintf(stderr, "HATA: Interlock publisher yaratılamadı!\n"); return 1; }
+    if (!pub_interlock) { fprintf(stderr, "ERROR: Failed to create Interlock publisher!\n"); return 1; }
     GoosePublisher_setGoCbRef(pub_interlock, "IED4_CTRL/LLN0$GO$Interlock");
     GoosePublisher_setDataSetRef(pub_interlock, "IED4_CTRL/LLN0$InterlockDataSet");
-    printf("[GOOSE-SB] Kilitleme sorgu publisher hazir (AppID:0x%04X)\n", APPID_CTRL_INTERLOCK);
+    printf("[GOOSE-SB] Interlock query publisher ready (AppID:0x%04X)\n", APPID_CTRL_INTERLOCK);
 
     /* ------------------------------------------------------------------ */
-    /* 3. PROCESS BUS GOOSE RECEIVER — Trip + Breaker pozisyon            */
+    /* 3. PROCESS BUS GOOSE RECEIVER — Trip + Breaker position            */
     /* ------------------------------------------------------------------ */
     GooseReceiver pb_rx = GooseReceiver_create();
     GooseReceiver_setInterfaceId(pb_rx, iface_pb);
@@ -418,11 +418,11 @@ int main(int argc, char **argv) {
     GooseReceiver_addSubscriber(pb_rx, sub_pos);
 
     GooseReceiver_start(pb_rx);
-    printf("[GOOSE-PB] Trip dinleyici hazir   (AppID:0x%04X)\n", APPID_PROT_TRIP);
-    printf("[GOOSE-PB] Breaker pos dinleyici  (AppID:0x%04X)\n", APPID_BCU_POS);
+    printf("[GOOSE-PB] Trip listener ready        (AppID:0x%04X)\n", APPID_PROT_TRIP);
+    printf("[GOOSE-PB] Breaker pos listener ready (AppID:0x%04X)\n", APPID_BCU_POS);
 
     /* ------------------------------------------------------------------ */
-    /* 4. STATION BUS GOOSE RECEIVER — Komşu bay kilitleme yanıtı        */
+    /* 4. STATION BUS GOOSE RECEIVER — Neighbor bay interlock reply       */
     /* ------------------------------------------------------------------ */
     GooseReceiver sb_rx = GooseReceiver_create();
     GooseReceiver_setInterfaceId(sb_rx, iface_sb);
@@ -432,10 +432,10 @@ int main(int argc, char **argv) {
     GooseSubscriber_setListener(sub_nb, gooseListener_NeighborReply, NULL);
     GooseReceiver_addSubscriber(sb_rx, sub_nb);
     GooseReceiver_start(sb_rx);
-    printf("[GOOSE-SB] Komsu kilitleme yanit dinleyici (AppID:0x%04X)\n", APPID_NEIGHBOR_REPLY);
+    printf("[GOOSE-SB] Neighbor interlock reply listener ready (AppID:0x%04X)\n", APPID_NEIGHBOR_REPLY);
 
     /* ------------------------------------------------------------------ */
-    /* 5. PROCESS BUS SV RECEIVER — MU-1'den CT1/Feeder_1                */
+    /* 5. PROCESS BUS SV RECEIVER — CT1/Feeder_1 from MU_1                */
     /* ------------------------------------------------------------------ */
     SVReceiver sv_rx = SVReceiver_create();
     SVReceiver_setInterfaceId(sv_rx, iface_pb);
@@ -443,7 +443,7 @@ int main(int argc, char **argv) {
     SVSubscriber_setListener(sv_sub, svUpdateHandler, NULL);
     SVReceiver_addSubscriber(sv_rx, sv_sub);
     SVReceiver_start(sv_rx);
-    printf("[SV-PB]   CT1/Feeder_1 SV alici hazir (AppID:0x4000)\n");
+    printf("[SV-PB]   CT1/Feeder_1 SV receiver ready (AppID:0x4000)\n");
 
     /* ------------------------------------------------------------------ */
     /* 6. MMS SERVER — Station Bus (eth1)                                  */
@@ -451,17 +451,17 @@ int main(int argc, char **argv) {
     setup_mms_server();
 
     /* ------------------------------------------------------------------ */
-    /* 7. MMS CLIENT THREAD — Protection IED periyodik polling            */
+    /* 7. MMS CLIENT THREAD — Protection IED periodic polling             */
     /* ------------------------------------------------------------------ */
     Thread mms_thr = Thread_create((ThreadExecutionFunction)mms_client_thread, NULL, 1);
     Thread_start(mms_thr);
 
     /* ------------------------------------------------------------------ */
-    /* HAZIR                                                               */
+    /* READY                                                              */
     /* ------------------------------------------------------------------ */
     get_ts(ts, sizeof(ts));
-    printf("\n[%s] === Control IED_1 AKTIF ===\n", ts);
-    printf("  SCADA yazma nesnesi: IED4_CTRL/LD1/CSWI1.Pos.stVal\n\n");
+    printf("\n[%s] === Control IED_1 ACTIVE ===\n", ts);
+    printf("  SCADA write object: IED4_CTRL/LD1/CSWI1.Pos.stVal\n\n");
 
     /* ------------------------------------------------------------------ */
     /* ANA DÖNGÜ — SCADA MMS Write komutlarını denetle                    */
@@ -482,8 +482,8 @@ int main(int argc, char **argv) {
         }
     }
 
-    /* Temizlik */
-    printf("\nControl IED kapatiliyor...\n");
+    /* Cleanup */
+    printf("\nControl IED shutting down...\n");
     SVReceiver_stop(sv_rx);    SVReceiver_destroy(sv_rx);
     GooseReceiver_stop(pb_rx); GooseReceiver_destroy(pb_rx);
     GooseReceiver_stop(sb_rx); GooseReceiver_destroy(sb_rx);
