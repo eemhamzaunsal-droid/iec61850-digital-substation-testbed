@@ -4,3 +4,7 @@
 # Datasets and result tables must stay byte-identical (hash-verified evidence).
 *.csv -text
 
+
+# Evidence bundle: keep raw bytes so evidence_sha256.csv verifies on any clone.
+data/stage3/** -text
+
