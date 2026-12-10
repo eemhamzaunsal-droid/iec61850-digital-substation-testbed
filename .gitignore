@@ -27,3 +27,5 @@ venv/
 # Stage 3 evidence bundle (small, intentional logs)
 !data/stage3/evidence/*.log
 
+!runs/_stage3/**/*.log
+

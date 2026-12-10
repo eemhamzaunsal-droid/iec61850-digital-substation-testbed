@@ -5,6 +5,10 @@
 *.csv -text
 
 
-# Evidence bundle: keep raw bytes so evidence_sha256.csv verifies on any clone.
-data/stage3/** -text
+# Campaign trees are hash-verified evidence; keep raw bytes.
+range/** -text
+runs/** -text
+protection_ied.c -text
+breaker_ied.c -text
+docker-compose.yml -text
 

@@ -1,9 +1,0 @@
-scenario,mode,runs,analysed_runs,successes,success_rate,latency_mean_ms,latency_median_ms,latency_min_ms,latency_max_ms,latency_p95_ms
-normal_10s,,10,0,0,,,,,,
-stage1_bfp,,10,10,10,1.0,8.411,5.152,2.87,19.172,18.191
-stage1_ctrl,,10,10,10,1.0,4.825,3.278,1.945,10.089,9.791
-stage1_trip,,10,10,10,1.0,7.268,5.122,1.994,16.673,15.719
-stage2_mms_bypass,mms_bypass,10,10,10,1.0,,,,,
-stage2_mms_low,mms_low,10,10,10,1.0,98.46,65.903,24.277,219.577,211.045
-stage2_sv_trip,sv_trip,10,10,10,1.0,12.282,7.876,3.457,58.001,36.481
-stage2_sv_trip_400a_control,sv_trip_control,1,1,1,1.0,15.185,15.185,15.185,15.185,15.185
