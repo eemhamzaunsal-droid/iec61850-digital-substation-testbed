@@ -1,0 +1,200 @@
+{
+  "generated_at_iso": "2026-12-10T09:01:23.384196+00:00",
+  "dataset": "C:\\Users\\hamza\\Downloads\\test1\\P1_docker\\windows\\linux_files\\runs\\_stage3\\heartbeat_20261210_0043\\dataset.csv",
+  "dataset_rows_total": 61801,
+  "rows_used": 61459,
+  "uncertain_excluded": 342,
+  "label_definition": {
+    "malicious": [
+      "ATTACK",
+      "ATTACKER_ACTIVITY"
+    ],
+    "benign": [
+      "NORMAL",
+      "REACTION"
+    ],
+    "excluded": "UNCERTAIN"
+  },
+  "split_rows": {
+    "train": 37298,
+    "validation": 12095,
+    "test": 12066
+  },
+  "split_runs": {
+    "train": 43,
+    "validation": 14,
+    "test": 14
+  },
+  "seed": 42,
+  "threshold": 0.5,
+  "variants": [
+    {
+      "features": "behavioral",
+      "model": "rf",
+      "n_features_in": 17,
+      "tuned_threshold": 0.94
+    },
+    {
+      "features": "behavioral",
+      "model": "hgb",
+      "n_features_in": 17,
+      "tuned_threshold": 0.94
+    },
+    {
+      "features": "full",
+      "model": "rf",
+      "n_features_in": 21,
+      "tuned_threshold": 0.72
+    },
+    {
+      "features": "full",
+      "model": "hgb",
+      "n_features_in": 21,
+      "tuned_threshold": 0.42
+    }
+  ],
+  "primary_result": {
+    "features": "behavioral",
+    "model": "rf",
+    "split": "test",
+    "metrics": {
+      "n": 12066,
+      "positives": 249,
+      "negatives": 11817,
+      "tn": 11723,
+      "fp": 94,
+      "fn": 73,
+      "tp": 176,
+      "accuracy": 0.9861594563235538,
+      "precision": 0.6518518518518519,
+      "recall": 0.7068273092369478,
+      "f1": 0.6782273603082851,
+      "mcc": 0.6717413506659703,
+      "fpr": 0.007954641618007954,
+      "roc_auc": 0.9873473754542585,
+      "pr_auc": 0.7991046411395539,
+      "split": "test",
+      "threshold": 0.5,
+      "features": "behavioral",
+      "model": "rf",
+      "operating_point": "thr0.5"
+    }
+  },
+  "primary_grading": {
+    "weighted_score_0_100": 79.9,
+    "detection_rate_weighted": 0.6024,
+    "false_positive_rate_weighted": 0.0044,
+    "scenarios_scored": 6,
+    "features": "behavioral",
+    "model": "hgb",
+    "split": "test",
+    "operating_point": "tuned",
+    "threshold": 0.94
+  },
+  "test_grades": [
+    {
+      "weighted_score_0_100": 84.85,
+      "detection_rate_weighted": 0.7068,
+      "false_positive_rate_weighted": 0.0099,
+      "scenarios_scored": 6,
+      "features": "behavioral",
+      "model": "rf",
+      "split": "test",
+      "operating_point": "thr0.5",
+      "threshold": 0.5
+    },
+    {
+      "weighted_score_0_100": 79.32,
+      "detection_rate_weighted": 0.5863,
+      "false_positive_rate_weighted": 0.0,
+      "scenarios_scored": 6,
+      "features": "behavioral",
+      "model": "rf",
+      "split": "test",
+      "operating_point": "tuned",
+      "threshold": 0.94
+    },
+    {
+      "weighted_score_0_100": 88.96,
+      "detection_rate_weighted": 0.8193,
+      "false_positive_rate_weighted": 0.04,
+      "scenarios_scored": 6,
+      "features": "behavioral",
+      "model": "hgb",
+      "split": "test",
+      "operating_point": "thr0.5",
+      "threshold": 0.5
+    },
+    {
+      "weighted_score_0_100": 79.9,
+      "detection_rate_weighted": 0.6024,
+      "false_positive_rate_weighted": 0.0044,
+      "scenarios_scored": 6,
+      "features": "behavioral",
+      "model": "hgb",
+      "split": "test",
+      "operating_point": "tuned",
+      "threshold": 0.94
+    },
+    {
+      "weighted_score_0_100": 99.96,
+      "detection_rate_weighted": 1.0,
+      "false_positive_rate_weighted": 0.0008,
+      "scenarios_scored": 6,
+      "features": "full",
+      "model": "rf",
+      "split": "test",
+      "operating_point": "thr0.5",
+      "threshold": 0.5
+    },
+    {
+      "weighted_score_0_100": 99.77,
+      "detection_rate_weighted": 0.996,
+      "false_positive_rate_weighted": 0.0006,
+      "scenarios_scored": 6,
+      "features": "full",
+      "model": "rf",
+      "split": "test",
+      "operating_point": "tuned",
+      "threshold": 0.72
+    },
+    {
+      "weighted_score_0_100": 99.96,
+      "detection_rate_weighted": 1.0,
+      "false_positive_rate_weighted": 0.0008,
+      "scenarios_scored": 6,
+      "features": "full",
+      "model": "hgb",
+      "split": "test",
+      "operating_point": "thr0.5",
+      "threshold": 0.5
+    },
+    {
+      "weighted_score_0_100": 99.96,
+      "detection_rate_weighted": 1.0,
+      "false_positive_rate_weighted": 0.0008,
+      "scenarios_scored": 6,
+      "features": "full",
+      "model": "hgb",
+      "split": "test",
+      "operating_point": "tuned",
+      "threshold": 0.42
+    }
+  ],
+  "upper_bound_note": "The 'full' feature set reaches recall=1.0 by keying on lab-specific host identities (MAC/IP); treat it as an upper bound, not a generalisable result.",
+  "grading_rubric": "score = 100 * (0.5 * detection_rate + 0.5 * (1 - false_positive_rate)) per scenario; aggregate is weighted by the number of malicious frames in each scenario",
+  "environment": {
+    "python": "3.12.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "sklearn": "1.10.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.6"
+  },
+  "elapsed_s": 27.43,
+  "caveats": [
+    "Frame-level metrics ignore temporal correlation; run-level split prevents run leakage.",
+    "The 400 A control run is train-only by design and therefore cannot be graded on test.",
+    "The 'full' feature set includes host identity and is an optimistic upper bound.",
+    "ATTACK frames are rare (~2% of usable frames); PR-AUC and recall are more informative than accuracy."
+  ]
+}

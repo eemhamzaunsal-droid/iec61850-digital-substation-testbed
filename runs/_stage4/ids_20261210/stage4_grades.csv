@@ -1,0 +1,17 @@
+weighted_score_0_100,detection_rate_weighted,false_positive_rate_weighted,scenarios_scored,features,model,split,operating_point,threshold
+85.06,0.708,0.0067,6,behavioral,rf,validation,thr0.5,0.5
+78.0,0.56,0.0,6,behavioral,rf,validation,tuned,0.94
+84.85,0.7068,0.0099,6,behavioral,rf,test,thr0.5,0.5
+79.32,0.5863,0.0,6,behavioral,rf,test,tuned,0.94
+91.35,0.868,0.041,6,behavioral,hgb,validation,thr0.5,0.5
+81.72,0.636,0.0016,6,behavioral,hgb,validation,tuned,0.94
+88.96,0.8193,0.04,6,behavioral,hgb,test,thr0.5,0.5
+79.9,0.6024,0.0044,6,behavioral,hgb,test,tuned,0.94
+99.96,1.0,0.0008,6,full,rf,validation,thr0.5,0.5
+98.97,0.98,0.0006,6,full,rf,validation,tuned,0.72
+99.96,1.0,0.0008,6,full,rf,test,thr0.5,0.5
+99.77,0.996,0.0006,6,full,rf,test,tuned,0.72
+99.76,0.996,0.0008,6,full,hgb,validation,thr0.5,0.5
+99.96,1.0,0.0008,6,full,hgb,validation,tuned,0.42
+99.96,1.0,0.0008,6,full,hgb,test,thr0.5,0.5
+99.96,1.0,0.0008,6,full,hgb,test,tuned,0.42

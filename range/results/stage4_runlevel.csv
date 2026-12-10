@@ -1,0 +1,17 @@
+features,model,split,operating_point,attack_runs,attack_runs_caught,normal_runs,normal_runs_false_alarm
+behavioral,hgb,test,thr0.5,12,12,2,2
+behavioral,hgb,test,tuned,12,12,2,0
+behavioral,hgb,validation,thr0.5,12,12,2,2
+behavioral,hgb,validation,tuned,12,12,2,1
+behavioral,rf,test,thr0.5,12,12,2,2
+behavioral,rf,test,tuned,12,11,2,0
+behavioral,rf,validation,thr0.5,12,12,2,2
+behavioral,rf,validation,tuned,12,12,2,0
+full,hgb,test,thr0.5,12,12,2,0
+full,hgb,test,tuned,12,12,2,0
+full,hgb,validation,thr0.5,12,12,2,0
+full,hgb,validation,tuned,12,12,2,0
+full,rf,test,thr0.5,12,12,2,0
+full,rf,test,tuned,12,12,2,0
+full,rf,validation,thr0.5,12,12,2,0
+full,rf,validation,tuned,12,12,2,0

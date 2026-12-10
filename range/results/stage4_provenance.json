@@ -1,0 +1,17 @@
+{
+  "source": "C:\\Users\\hamza\\Downloads\\test1\\P1_docker\\windows\\linux_files\\runs\\_stage4\\ids_20261210",
+  "generated_at_iso": "2026-12-10T09:01:23.384196+00:00",
+  "seed": 42,
+  "primary": {
+    "features": "behavioral",
+    "model": "rf",
+    "operating_point": "thr0.5"
+  },
+  "grading_rubric": "score = 100 * (0.5 * detection_rate + 0.5 * (1 - false_positive_rate)) per scenario; aggregate is weighted by the number of malicious frames in each scenario",
+  "caveats": [
+    "Frame-level metrics ignore temporal correlation; run-level split prevents run leakage.",
+    "The 400 A control run is train-only by design and therefore cannot be graded on test.",
+    "The 'full' feature set includes host identity and is an optimistic upper bound.",
+    "ATTACK frames are rare (~2% of usable frames); PR-AUC and recall are more informative than accuracy."
+  ]
+}
