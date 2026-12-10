@@ -1,0 +1,9 @@
+vector,scenario,description,runs,success,evaluated,success_rate,latency_median_ms,latency_min_ms,latency_max_ms,heartbeat_gap_median_ms,replay_frames_median,hold_frames_median,mask_sv_frames_median,mms_frames_median,outcomes
+6,stage5_dos_goose,GOOSE flooding on the process bus,5,5,5,1.0,1580.372,1474.649,1924.741,1050.755,0,0,0,0,dos_latency_inflated
+6,stage5_dos_mms,MMS connection flooding on the station bus,5,5,5,1.0,763.904,737.447,867.543,1046.258,0,0,0,4358,dos_latency_inflated
+control,stage5_fault_control,"Genuine fault, no attack",5,5,5,1.0,861.47,665.667,1048.665,1058.066,0,0,0,0,baseline_trip
+2,stage5_goose_replay,GOOSE replay of a captured Trip frame,5,5,5,1.0,3.087,1.554,7.405,1056.799,10,0,0,0,replay_open; closed_before_replay
+5,stage5_mms_9999,MMS threshold 300 -> 9999 A (disable protection),5,5,5,1.0,,,,1052.077,0,0,0,9,protection_disabled
+5,stage5_mms_pos_open,MMS write XCBR1.Pos=false (open breaker),5,5,5,1.0,91.103,22.997,118.316,1046.619,0,0,0,9,mms_open_breaker
+2,stage5_stnum_suppress,High-stNum Trip hold (suppression attempt),5,0,5,0.0,939.157,730.807,1213.829,1046.973,0,475,0,0,legit_trip_still_delivered
+4,stage5_sv_mask,SV FDIA masking (200 A during a real fault),5,0,5,0.0,660.62,539.051,973.617,1049.123,0,0,989,0,fault_still_detected

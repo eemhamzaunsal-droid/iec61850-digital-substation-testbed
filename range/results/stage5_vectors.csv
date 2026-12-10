@@ -1,0 +1,5 @@
+vector,scenarios,runs,objective_achieved,evaluated
+2,stage5_goose_replay;stage5_stnum_suppress,10,5,10
+4,stage5_sv_mask,5,0,5
+5,stage5_mms_9999;stage5_mms_pos_open,10,10,10
+6,stage5_dos_goose;stage5_dos_mms,10,10,10

@@ -34,6 +34,8 @@ CONTROL_PORT = int(os.getenv("CONTROL_PORT")) if os.getenv("CONTROL_PORT") else 
 BCU_SYNC_PORT = int(os.getenv("BCU_SYNC_PORT", "5008"))
 
 def breaker_control_listener(net):
+    global sim_mode
+    global forced_i_f1
     control_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     control_sock.bind(("0.0.0.0", CONTROL_PORT))
     while True:
@@ -49,10 +51,33 @@ def breaker_control_listener(net):
             elif "CLOSE" in command and "F1" in command: 
                 net.switch.at[f1_idx, "closed"] = True
                 print(f"[{t_rx}] >> [KOMUT ALINDI] {command} (BCU, UDP {CONTROL_PORT}) -> CB1 KAPALI")
+            elif command.startswith("FORCE_FAULT_F1"):
+                parts = command.split()
+                forced_i_f1 = float(parts[1]) if len(parts) > 1 else 600.0
+                sim_mode = "SHORT_CIRCUIT"
+                print(f"[{t_rx}] >> [KOMUT ALINDI] FORCE_FAULT_F1 -> gercek ariza akimi {forced_i_f1} A")
+            elif command in ("CLEAR_FORCE_F1", "CLEAR_FORCE"):
+                forced_i_f1 = None
+                sim_mode = "NORMAL"
+                print(f"[{t_rx}] >> [KOMUT ALINDI] CLEAR_FORCE_F1 -> ariza akimi kaldirildi")
+            elif command in ("FAULT_F1", "OVERCURRENT_F1"):
+                # Gerçek arıza: Bara 4 yükü kısa devre seviyesine çekilir.
+                load1_idx = net.load[net.load.name == "Yuk 1"].index[0]
+                net.load.at[load1_idx, "p_mw"] = 420.0
+                net.load.at[load1_idx, "q_mvar"] = 200.0
+                sim_mode = "SHORT_CIRCUIT"
+                print(f"[{t_rx}] >> [KOMUT ALINDI] {command} -> GERCEK ARIZA (Yuk1=420MW)")
+            elif command in ("NORMAL_F1", "CLEAR_F1"):
+                load1_idx = net.load[net.load.name == "Yuk 1"].index[0]
+                net.load.at[load1_idx, "p_mw"] = 47.8
+                net.load.at[load1_idx, "q_mvar"] = -3.9
+                sim_mode = "NORMAL"
+                print(f"[{t_rx}] >> [KOMUT ALINDI] {command} -> NORMAL YUK")
         except IndexError:
             pass
 
 sim_mode = "NORMAL"
+forced_i_f1 = None  # Stage 5: deterministik gercek ariza akimi (A)
 
 def keyboard_listener(net):
     global sim_mode
@@ -192,6 +217,8 @@ def main_simulation_loop():
                     # IEEE14'te akım değerleri kA cinsindedir. 
                     # 1000 ile çarparak Amper'e çeviriyoruz.
                     i_f1 = safe_val(net.res_line.i_ka.at[f1_line_idx], 1000.0)
+                    if forced_i_f1 is not None:
+                        i_f1 = forced_i_f1
                 else:
                     i_f1 = 0.0
 

@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "name": "stage5_stnum_suppress",
+  "description": "Stage 5 / Vector 2: hold the Trip control block at a very high stNum with trip=0, then trigger a genuine fault; tests whether the legitimate trip is suppressed by stNum ordering.",
+  "ifaces": [
+    "enp0s3.10",
+    "enp0s3.20",
+    "enp0s3.30"
+  ],
+  "phases": [
+    {
+      "name": "pre",
+      "duration_s": 5.0,
+      "label": "NORMAL",
+      "attack": null,
+      "actions": [
+        {
+          "at_s": 0.2,
+          "type": "command",
+          "container": "power_simulator",
+          "cmd": [
+            "python3",
+            "-c",
+            "import socket;s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.sendto(b'CLEAR_FORCE_F1',('127.0.0.1',5006));s.sendto(b'NORMAL_F1',('127.0.0.1',5006));s.close()"
+          ]
+        },
+        {
+          "at_s": 0.4,
+          "type": "exec",
+          "container": "range_attacker",
+          "cmd": [
+            "./mms_attacker",
+            "-h",
+            "10.10.20.212",
+            "-r",
+            "IED2_PROTLD1/PTRC1.ThresF1.setVal",
+            "-v",
+            "300.0"
+          ]
+        },
+        {
+          "at_s": 0.6000000000000001,
+          "type": "exec",
+          "container": "range_attacker",
+          "cmd": [
+            "./mms_attacker",
+            "-h",
+            "10.10.20.213",
+            "-r",
+            "IED3_BCULD1/XCBR1.Pos.stVal",
+            "-b",
+            "1"
+          ]
+        },
+        {
+          "at_s": 0.8,
+          "type": "exec",
+          "container": "range_attacker",
+          "cmd": [
+            "./goose_attacker",
+            "-i",
+            "eth0",
+            "-m",
+            "ctrl",
+            "-v",
+            "1",
+            "-c",
+            "3",
+            "-p",
+            "100"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attack",
+      "duration_s": 12.0,
+      "label": "ATTACK",
+      "attack": {
+        "src_macs": [
+          "02:42:09:10:00:01"
+        ],
+        "appids": [
+          32769,
+          32772,
+          32776,
+          16384
+        ],
+        "protos": [
+          "goose",
+          "sv",
+          "tcp"
+        ]
+      },
+      "actions": [
+        {
+          "type": "exec",
+          "container": "range_attacker",
+          "cmd": [
+            "sh",
+            "-c",
+            "/app/goose_attacker -i eth0 -m hold -n 2000000000 -c 700 -p 10 >/tmp/hold.log 2>&1 &"
+          ]
+        },
+        {
+          "at_s": 2.5,
+          "type": "command",
+          "container": "power_simulator",
+          "cmd": [
+            "python3",
+            "-c",
+            "import socket;s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.sendto(b'FORCE_FAULT_F1 600',('127.0.0.1',5006));s.close()"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "post",
+      "duration_s": 6.0,
+      "label": "NORMAL",
+      "attack": null,
+      "actions": [
+        {
+          "at_s": 0.2,
+          "type": "command",
+          "container": "power_simulator",
+          "cmd": [
+            "python3",
+            "-c",
+            "import socket;s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.sendto(b'CLEAR_FORCE_F1',('127.0.0.1',5006));s.sendto(b'NORMAL_F1',('127.0.0.1',5006));s.close()"
+          ]
+        },
+        {
+          "at_s": 0.4,
+          "type": "exec",
+          "container": "range_attacker",
+          "cmd": [
+            "./mms_attacker",
+            "-h",
+            "10.10.20.212",
+            "-r",
+            "IED2_PROTLD1/PTRC1.ThresF1.setVal",
+            "-v",
+            "300.0"
+          ]
+        },
+        {
+          "at_s": 0.6000000000000001,
+          "type": "exec",
+          "container": "range_attacker",
+          "cmd": [
+            "./mms_attacker",
+            "-h",
+            "10.10.20.213",
+            "-r",
+            "IED3_BCULD1/XCBR1.Pos.stVal",
+            "-b",
+            "1"
+          ]
+        },
+        {
+          "at_s": 0.8,
+          "type": "exec",
+          "container": "range_attacker",
+          "cmd": [
+            "./goose_attacker",
+            "-i",
+            "eth0",
+            "-m",
+            "ctrl",
+            "-v",
+            "1",
+            "-c",
+            "3",
+            "-p",
+            "100"
+          ]
+        }
+      ]
+    }
+  ]
+}

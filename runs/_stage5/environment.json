@@ -1,0 +1,24 @@
+{
+  "generated_at_iso": "2026-12-10T12:04:08.236231+00:00",
+  "host": "Lnx1",
+  "kernel": "5.15.0-139-generic",
+  "python": "3.8.10",
+  "docker_server": "26.1.3",
+  "containers": {
+    "protection_ied": "linux_files_protection_ied running",
+    "breaker_ied": "linux_files_breaker_ied running",
+    "control_ied": "linux_files_control_ied running",
+    "mu_publisher": "linux_files_mu_publisher running",
+    "power_simulator": "linux_files_power_simulator running",
+    "scada_monitor": "linux_files_scada_monitor running",
+    "range_attacker": "linux_files_protection_ied running"
+  },
+  "heartbeat_env": {
+    "protection_ied": [
+      "GOOSE_HEARTBEAT_MS=1000"
+    ],
+    "breaker_ied": [
+      "GOOSE_HEARTBEAT_MS=1000"
+    ]
+  }
+}

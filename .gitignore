@@ -5,6 +5,8 @@ breaker_ied
 control_ied
 scada_monitor
 goose_attacker
+goose_replay
+dos_flood
 *.o
 *.a
 *.so
