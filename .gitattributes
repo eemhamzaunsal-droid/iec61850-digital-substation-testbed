@@ -11,4 +11,7 @@ runs/** -text
 protection_ied.c -text
 breaker_ied.c -text
 docker-compose.yml -text
+goose_attacker.c -text
+streamer.py -text
+Makefile -text
 
