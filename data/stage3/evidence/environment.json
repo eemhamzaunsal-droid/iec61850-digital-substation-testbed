@@ -1,0 +1,117 @@
+{
+  "captured_iso": "2026-12-10T07:24:54.605005+00:00",
+  "hostname": "Lnx1",
+  "kernel": "5.15.0-139-generic",
+  "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "docker_server": "26.1.3",
+  "images": {
+    "linux_files_protection_ied:latest": "sha256:3e3ba9047745c157693250573d669eae4bb8e3b287442173f823892fc45606e0 2026-12-09T21:39:02.445817723Z",
+    "linux_files_breaker_ied:latest": "sha256:cdf7018bc7ac1c37ec90ad95015c5d172a85390642e01609966f676e1fb1f68d 2026-12-09T21:40:04.313069708Z",
+    "linux_files_power_simulator:latest": "sha256:aab9ca5e0667aaa82c5e770c0b3a224599207e2623ec3adee4e30e9b57ba1866 2026-11-21T13:49:03.530793967Z",
+    "linux_files_range_attacker:latest": ""
+  },
+  "containers": {
+    "protection_ied": {
+      "id": "a991d0a53a5151f23b0cf43244f8ca5a93dbc3dd40aafa067d79d173c618ce64",
+      "image": "sha256:3e3ba9047745c157693250573d669eae4bb8e3b287442173f823892fc45606e0",
+      "created": "2026-12-09T21:40:17.579306883Z",
+      "started_at": "2026-12-09T21:40:19.51701743Z",
+      "running": true,
+      "env": [
+        "WINDOWS_IP=10.10.30.216",
+        "SCADA_IP=10.10.20.214",
+        "GOOSE_HEARTBEAT_MS=1000",
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ],
+      "networks": {
+        "linux_files_process_bus_net": {
+          "ip": "10.10.10.212",
+          "mac": "02:42:0a:0a:0a:d4"
+        },
+        "linux_files_station_bus_net": {
+          "ip": "10.10.20.212",
+          "mac": "02:42:0a:0a:14:d4"
+        }
+      }
+    },
+    "breaker_ied": {
+      "id": "bb99e97cf23522b5039b2517cef9f52a6aa952d51dbc0a2421626ccd417ed94e",
+      "image": "sha256:cdf7018bc7ac1c37ec90ad95015c5d172a85390642e01609966f676e1fb1f68d",
+      "created": "2026-12-09T21:41:49.059229643Z",
+      "started_at": "2026-12-09T21:41:51.645587061Z",
+      "running": true,
+      "env": [
+        "WINDOWS_IP=10.10.30.216",
+        "SCADA_IP=10.10.20.214",
+        "GOOSE_HEARTBEAT_MS=1000",
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ],
+      "networks": {
+        "linux_files_placeholder_net": {
+          "ip": "172.18.0.3",
+          "mac": "02:42:ac:12:00:03"
+        },
+        "linux_files_process_bus_net": {
+          "ip": "10.10.10.213",
+          "mac": "02:42:0a:0a:0a:d5"
+        },
+        "linux_files_simulation_net": {
+          "ip": "10.10.30.213",
+          "mac": "02:42:0a:0a:1e:d5"
+        },
+        "linux_files_station_bus_net": {
+          "ip": "10.10.20.213",
+          "mac": "02:42:0a:0a:14:d5"
+        }
+      }
+    },
+    "power_simulator": {
+      "id": "0a1575de69e6dbb5172619be2482b28cfcb9d98b245e3e6454a257123c028e3a",
+      "image": "sha256:aab9ca5e0667aaa82c5e770c0b3a224599207e2623ec3adee4e30e9b57ba1866",
+      "created": "2026-11-21T17:46:51.943852224Z",
+      "started_at": "2026-12-09T18:11:05.024280707Z",
+      "running": true,
+      "env": [
+        "WINDOWS_IP=10.10.30.216",
+        "LINUX_1_IP_VLAN10=10.10.30.211",
+        "UDP_PORT=5005",
+        "CONTROL_PORT=5006",
+        "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LANG=C.UTF-8",
+        "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+        "PYTHON_VERSION=3.12.13",
+        "PYTHON_SHA256=c08bc65a81971c1dd5783182826503369466c7e67374d1646519adf05207b684"
+      ],
+      "networks": {
+        "linux_files_bridge_net": {
+          "ip": "172.19.0.2",
+          "mac": "02:42:06:30:00:01"
+        },
+        "linux_files_simulation_net": {
+          "ip": "10.10.30.216",
+          "mac": "02:42:0a:0a:1e:d8"
+        }
+      }
+    },
+    "range_attacker": {
+      "id": "5964519b3c6551cccd42841d0bb7d7b0861313cc219590f0b03c3599a1e1eb84",
+      "image": "sha256:450ae4dbefc5b2c6c650ad51d5b40e035bfe30bfa6f81ad843272c3817b76260",
+      "created": "2026-12-09T20:04:16.926939049Z",
+      "started_at": "2026-12-09T20:04:18.585290723Z",
+      "running": true,
+      "env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ],
+      "networks": {
+        "linux_files_process_bus_net": {
+          "ip": "10.10.10.217",
+          "mac": "02:42:0a:0a:0a:d9"
+        },
+        "linux_files_station_bus_net": {
+          "ip": "10.10.20.217",
+          "mac": "02:42:0a:0a:14:d9"
+        }
+      }
+    }
+  }
+}

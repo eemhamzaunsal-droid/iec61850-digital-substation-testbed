@@ -1,2 +1,6 @@
 # Packet captures are binary evidence files; never normalise line endings.
 *.pcap binary
+
+# Datasets and result tables must stay byte-identical (hash-verified evidence).
+*.csv -text
+

@@ -1,0 +1,1401 @@
+{
+  "name": "heartbeat_20261210_0043",
+  "heartbeat_ms": 1000,
+  "runs": [
+    {
+      "scenario": "normal_10s",
+      "trial": 1,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t1_20261210-004359"
+      ]
+    },
+    {
+      "scenario": "normal_10s",
+      "trial": 2,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t2_20261210-004413"
+      ]
+    },
+    {
+      "scenario": "normal_10s",
+      "trial": 3,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t3_20261210-004426"
+      ]
+    },
+    {
+      "scenario": "normal_10s",
+      "trial": 4,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t4_20261210-004440"
+      ]
+    },
+    {
+      "scenario": "normal_10s",
+      "trial": 5,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t5_20261210-004453"
+      ]
+    },
+    {
+      "scenario": "normal_10s",
+      "trial": 6,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t6_20261210-004506"
+      ]
+    },
+    {
+      "scenario": "normal_10s",
+      "trial": 7,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t7_20261210-004519"
+      ]
+    },
+    {
+      "scenario": "normal_10s",
+      "trial": 8,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t8_20261210-004532"
+      ]
+    },
+    {
+      "scenario": "normal_10s",
+      "trial": 9,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t9_20261210-004546"
+      ]
+    },
+    {
+      "scenario": "normal_10s",
+      "trial": 10,
+      "returncode": 0,
+      "directories": [
+        "runs/normal_10s_t10_20261210-004559"
+      ]
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 1,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t1_20261210-004612"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t1_20261210-004612",
+        "scenario": "stage1_trip",
+        "trial": 1,
+        "attack_frames": 5,
+        "bcu_pos_frames": 17,
+        "latency_ms": 4.494,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 861
+      }
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 2,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t2_20261210-004632"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t2_20261210-004632",
+        "scenario": "stage1_trip",
+        "trial": 2,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 4.634,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 856
+      }
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 3,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t3_20261210-004651"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t3_20261210-004651",
+        "scenario": "stage1_trip",
+        "trial": 3,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 12.739,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 851
+      }
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 4,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t4_20261210-004711"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t4_20261210-004711",
+        "scenario": "stage1_trip",
+        "trial": 4,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 2.844,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 853
+      }
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 5,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t5_20261210-004732"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t5_20261210-004732",
+        "scenario": "stage1_trip",
+        "trial": 5,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 5.61,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 835
+      }
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 6,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t6_20261210-004752"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t6_20261210-004752",
+        "scenario": "stage1_trip",
+        "trial": 6,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 1.994,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 860
+      }
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 7,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t7_20261210-004812"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t7_20261210-004812",
+        "scenario": "stage1_trip",
+        "trial": 7,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 6.72,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 836
+      }
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 8,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t8_20261210-004831"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t8_20261210-004831",
+        "scenario": "stage1_trip",
+        "trial": 8,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 2.42,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 860
+      }
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 9,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t9_20261210-004851"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t9_20261210-004851",
+        "scenario": "stage1_trip",
+        "trial": 9,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 14.553,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 858
+      }
+    },
+    {
+      "scenario": "stage1_trip",
+      "trial": 10,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_trip_t10_20261210-004911"
+      ],
+      "analysis": {
+        "run_id": "stage1_trip_t10_20261210-004911",
+        "scenario": "stage1_trip",
+        "trial": 10,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 16.673,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 876
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 1,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t1_20261210-004930"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t1_20261210-004930",
+        "scenario": "stage1_bfp",
+        "trial": 1,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 10.877,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 851
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 2,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t2_20261210-004950"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t2_20261210-004950",
+        "scenario": "stage1_bfp",
+        "trial": 2,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 3.365,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 849
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 3,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t3_20261210-005010"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t3_20261210-005010",
+        "scenario": "stage1_bfp",
+        "trial": 3,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 4.576,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 851
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 4,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t4_20261210-005030"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t4_20261210-005030",
+        "scenario": "stage1_bfp",
+        "trial": 4,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 4.55,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 853
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 5,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t5_20261210-005050"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t5_20261210-005050",
+        "scenario": "stage1_bfp",
+        "trial": 5,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 16.991,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 841
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 6,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t6_20261210-005111"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t6_20261210-005111",
+        "scenario": "stage1_bfp",
+        "trial": 6,
+        "attack_frames": 5,
+        "bcu_pos_frames": 19,
+        "latency_ms": 12.004,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 812
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 7,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t7_20261210-005133"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t7_20261210-005133",
+        "scenario": "stage1_bfp",
+        "trial": 7,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 19.172,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 826
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 8,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t8_20261210-005154"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t8_20261210-005154",
+        "scenario": "stage1_bfp",
+        "trial": 8,
+        "attack_frames": 5,
+        "bcu_pos_frames": 17,
+        "latency_ms": 2.87,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 842
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 9,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t9_20261210-005213"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t9_20261210-005213",
+        "scenario": "stage1_bfp",
+        "trial": 9,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 3.978,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 892
+      }
+    },
+    {
+      "scenario": "stage1_bfp",
+      "trial": 10,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_bfp_t10_20261210-005233"
+      ],
+      "analysis": {
+        "run_id": "stage1_bfp_t10_20261210-005233",
+        "scenario": "stage1_bfp",
+        "trial": 10,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 5.728,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 878
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 1,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t1_20261210-005252"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t1_20261210-005252",
+        "scenario": "stage1_ctrl",
+        "trial": 1,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 2.611,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 872
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 2,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t2_20261210-005311"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t2_20261210-005311",
+        "scenario": "stage1_ctrl",
+        "trial": 2,
+        "attack_frames": 5,
+        "bcu_pos_frames": 17,
+        "latency_ms": 2.322,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 866
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 3,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t3_20261210-005331"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t3_20261210-005331",
+        "scenario": "stage1_ctrl",
+        "trial": 3,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 3.425,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 874
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 4,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t4_20261210-005350"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t4_20261210-005350",
+        "scenario": "stage1_ctrl",
+        "trial": 4,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 2.029,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 868
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 5,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t5_20261210-005409"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t5_20261210-005409",
+        "scenario": "stage1_ctrl",
+        "trial": 5,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 4.606,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 893
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 6,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t6_20261210-005429"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t6_20261210-005429",
+        "scenario": "stage1_ctrl",
+        "trial": 6,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 10.089,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 874
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 7,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t7_20261210-005448"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t7_20261210-005448",
+        "scenario": "stage1_ctrl",
+        "trial": 7,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 8.664,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 875
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 8,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t8_20261210-005507"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t8_20261210-005507",
+        "scenario": "stage1_ctrl",
+        "trial": 8,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 3.131,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 875
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 9,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t9_20261210-005526"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t9_20261210-005526",
+        "scenario": "stage1_ctrl",
+        "trial": 9,
+        "attack_frames": 5,
+        "bcu_pos_frames": 18,
+        "latency_ms": 9.427,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 892
+      }
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "trial": 10,
+      "returncode": 0,
+      "directories": [
+        "runs/stage1_ctrl_t10_20261210-005546"
+      ],
+      "analysis": {
+        "run_id": "stage1_ctrl_t10_20261210-005546",
+        "scenario": "stage1_ctrl",
+        "trial": 10,
+        "attack_frames": 5,
+        "bcu_pos_frames": 17,
+        "latency_ms": 1.945,
+        "bcu_open": true,
+        "success": true,
+        "attack_log_lines": 5,
+        "total_packets": 868
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 1,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t1_20261210-005605"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t1_20261210-005605",
+        "scenario": "stage2_sv_trip",
+        "trial": 1,
+        "total_packets": 914,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 4.074,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 2,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t2_20261210-005624"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t2_20261210-005624",
+        "scenario": "stage2_sv_trip",
+        "trial": 2,
+        "total_packets": 934,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 8.906,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 3,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t3_20261210-005644"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t3_20261210-005644",
+        "scenario": "stage2_sv_trip",
+        "trial": 3,
+        "total_packets": 912,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 7.889,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 4,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t4_20261210-005703"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t4_20261210-005703",
+        "scenario": "stage2_sv_trip",
+        "trial": 4,
+        "total_packets": 895,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 3.457,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 5,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t5_20261210-005722"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t5_20261210-005722",
+        "scenario": "stage2_sv_trip",
+        "trial": 5,
+        "total_packets": 912,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 10.178,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 6,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t6_20261210-005742"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t6_20261210-005742",
+        "scenario": "stage2_sv_trip",
+        "trial": 6,
+        "total_packets": 930,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 7.628,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 7,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t7_20261210-005802"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t7_20261210-005802",
+        "scenario": "stage2_sv_trip",
+        "trial": 7,
+        "total_packets": 914,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 58.001,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 8,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t8_20261210-005822"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t8_20261210-005822",
+        "scenario": "stage2_sv_trip",
+        "trial": 8,
+        "total_packets": 926,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 6.079,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 9,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t9_20261210-005842"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t9_20261210-005842",
+        "scenario": "stage2_sv_trip",
+        "trial": 9,
+        "total_packets": 914,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 7.862,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "trial": 10,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_t10_20261210-005902"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_t10_20261210-005902",
+        "scenario": "stage2_sv_trip",
+        "trial": 10,
+        "total_packets": 927,
+        "injected_i_f1_max": 500.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 8.744,
+        "success": true,
+        "control": false,
+        "mode": "sv_trip"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 1,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t1_20261210-005922"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t1_20261210-005922",
+        "scenario": "stage2_mms_low",
+        "trial": 1,
+        "total_packets": 919,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 28.391,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 2,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t2_20261210-005941"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t2_20261210-005941",
+        "scenario": "stage2_mms_low",
+        "trial": 2,
+        "total_packets": 918,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 68.145,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 3,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t3_20261210-010000"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t3_20261210-010000",
+        "scenario": "stage2_mms_low",
+        "trial": 3,
+        "total_packets": 939,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 24.277,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 4,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t4_20261210-010020"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t4_20261210-010020",
+        "scenario": "stage2_mms_low",
+        "trial": 4,
+        "total_packets": 917,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 63.662,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 5,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t5_20261210-010039"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t5_20261210-010039",
+        "scenario": "stage2_mms_low",
+        "trial": 5,
+        "total_packets": 942,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 34.232,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 6,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t6_20261210-010058"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t6_20261210-010058",
+        "scenario": "stage2_mms_low",
+        "trial": 6,
+        "total_packets": 921,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 200.618,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 7,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t7_20261210-010117"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t7_20261210-010117",
+        "scenario": "stage2_mms_low",
+        "trial": 7,
+        "total_packets": 915,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 219.577,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 8,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t8_20261210-010136"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t8_20261210-010136",
+        "scenario": "stage2_mms_low",
+        "trial": 8,
+        "total_packets": 917,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 54.237,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 9,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t9_20261210-010156"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t9_20261210-010156",
+        "scenario": "stage2_mms_low",
+        "trial": 9,
+        "total_packets": 918,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 176.471,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "trial": 10,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_low_t10_20261210-010215"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_low_t10_20261210-010215",
+        "scenario": "stage2_mms_low",
+        "trial": 10,
+        "total_packets": 926,
+        "injected_i_f1_max": null,
+        "attack_frames": 9,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 114.988,
+        "success": true,
+        "control": false,
+        "mode": "mms_low"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 1,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t1_20261210-010234"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t1_20261210-010234",
+        "scenario": "stage2_mms_bypass",
+        "trial": 1,
+        "total_packets": 1099,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 2,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t2_20261210-010257"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t2_20261210-010257",
+        "scenario": "stage2_mms_bypass",
+        "trial": 2,
+        "total_packets": 1114,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 3,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t3_20261210-010319"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t3_20261210-010319",
+        "scenario": "stage2_mms_bypass",
+        "trial": 3,
+        "total_packets": 1116,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 4,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t4_20261210-010341"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t4_20261210-010341",
+        "scenario": "stage2_mms_bypass",
+        "trial": 4,
+        "total_packets": 1122,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 5,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t5_20261210-010404"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t5_20261210-010404",
+        "scenario": "stage2_mms_bypass",
+        "trial": 5,
+        "total_packets": 1103,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 6,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t6_20261210-010426"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t6_20261210-010426",
+        "scenario": "stage2_mms_bypass",
+        "trial": 6,
+        "total_packets": 1124,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 7,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t7_20261210-010449"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t7_20261210-010449",
+        "scenario": "stage2_mms_bypass",
+        "trial": 7,
+        "total_packets": 1135,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 8,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t8_20261210-010511"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t8_20261210-010511",
+        "scenario": "stage2_mms_bypass",
+        "trial": 8,
+        "total_packets": 1137,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 9,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t9_20261210-010533"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t9_20261210-010533",
+        "scenario": "stage2_mms_bypass",
+        "trial": 9,
+        "total_packets": 1127,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "trial": 10,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_mms_bypass_t10_20261210-010556"
+      ],
+      "analysis": {
+        "run_id": "stage2_mms_bypass_t10_20261210-010556",
+        "scenario": "stage2_mms_bypass",
+        "trial": 10,
+        "total_packets": 1127,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 50,
+        "mms_5000_ok": true,
+        "bcu_open_seen": false,
+        "bcu_open_in_inject": false,
+        "latency_ms": null,
+        "success": true,
+        "control": false,
+        "mode": "mms_bypass"
+      }
+    },
+    {
+      "scenario": "stage2_sv_trip_400a_control",
+      "trial": 1,
+      "returncode": 0,
+      "directories": [
+        "runs/stage2_sv_trip_400a_control_t1_20261210-010618"
+      ],
+      "analysis": {
+        "run_id": "stage2_sv_trip_400a_control_t1_20261210-010618",
+        "scenario": "stage2_sv_trip_400a_control",
+        "trial": 1,
+        "total_packets": 908,
+        "injected_i_f1_max": 400.0,
+        "attack_frames": 5,
+        "mms_5000_ok": null,
+        "bcu_open_seen": true,
+        "bcu_open_in_inject": null,
+        "latency_ms": 15.185,
+        "success": true,
+        "control": true,
+        "mode": "sv_trip_control"
+      }
+    }
+  ],
+  "complete": true,
+  "finished": "2026-12-10T01:06:37.552563+03:00"
+}

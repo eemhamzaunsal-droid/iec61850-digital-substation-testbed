@@ -57,6 +57,7 @@ services:
     environment:
       - WINDOWS_IP=${WINDOWS_IP}
       - SCADA_IP=${LINUX_SCADA_IP_VLAN20}
+      - GOOSE_HEARTBEAT_MS=${GOOSE_HEARTBEAT_MS:-0}
     volumes:
       - ./logs:/app/logs
     extra_hosts:
@@ -75,10 +76,14 @@ services:
     container_name: breaker_ied
     entrypoint: >
       sh -c "
-        ip link set eth0 address 02:42:03:10:00:01 &&
-        ip link set eth1 address 02:42:03:20:00:01 &&
-        ip link set eth2 address 02:42:03:30:00:01 &&
-        exec ./breaker_ied eth0 eth1 eth2
+        pb=$$(ip -o -4 addr show | grep -F ' ${LINUX_3_IP_VLAN10}/' | awk '{print $$2}') &&
+        sb=$$(ip -o -4 addr show | grep -F ' ${LINUX_3_IP_VLAN20}/' | awk '{print $$2}') &&
+        sim=$$(ip -o -4 addr show | grep -F ' ${LINUX_3_IP_VLAN30}/' | awk '{print $$2}') &&
+        test -n \"$$pb\" && test -n \"$$sb\" && test -n \"$$sim\" &&
+        ip link set \"$$pb\" address 02:42:03:10:00:01 &&
+        ip link set \"$$sb\" address 02:42:03:20:00:01 &&
+        ip link set \"$$sim\" address 02:42:03:30:00:01 &&
+        exec ./breaker_ied \"$$pb\" \"$$sb\" \"$$sim\"
       "
     cap_add:
       - NET_ADMIN
@@ -94,6 +99,7 @@ services:
     environment:
       - WINDOWS_IP=${WINDOWS_IP}
       - SCADA_IP=${LINUX_SCADA_IP_VLAN20}
+      - GOOSE_HEARTBEAT_MS=${GOOSE_HEARTBEAT_MS:-0}
     volumes:
       - ./logs:/app/logs
     extra_hosts:

@@ -68,6 +68,10 @@ static const uint8_t MC_STATUS[6] = {0x01, 0x0c, 0xcd, 0x01, 0x00, 0x05};
  * GLOBAL DURUM
  * ---------------------------------------------------------------------- */
 static volatile int running = 1;
+static volatile int heartbeat_ms = 0; /* GOOSE_HEARTBEAT_MS (0 = kapali) */
+static pthread_mutex_t goose_pub_lock = PTHREAD_MUTEX_INITIALIZER;
+static int status_initialized = 0, status_trip = 0, status_bfp = 0;
+static float status_current = 0.0f;
 static volatile int tripActive = 0;
 static volatile int breakerOpened = 0; /* 0=bekleniyor, 1=açıldı, -1=BFP */
 static volatile uint64_t tripSentTime = 0;
@@ -242,12 +246,15 @@ static GoosePublisher make_publisher(const char *iface, uint16_t appId,
 static void publish_trip(int tripF1, int bfpActive) {
   if (!pub_trip)
     return;
+  pthread_mutex_lock(&goose_pub_lock);
+  GoosePublisher_increaseStNum(pub_trip);
   LinkedList ds = LinkedList_create();
   LinkedList_add(ds, MmsValue_newBoolean(tripF1));
   LinkedList_add(ds, MmsValue_newBoolean(0));
   LinkedList_add(ds, MmsValue_newBoolean(bfpActive));
   GoosePublisher_publish(pub_trip, ds);
   LinkedList_destroyDeep(ds, (LinkedListValueDeleteFunction)MmsValue_delete);
+  pthread_mutex_unlock(&goose_pub_lock);
 }
 
 /* -------------------------------------------------------------------------
@@ -256,25 +263,57 @@ static void publish_trip(int tripF1, int bfpActive) {
 static void publish_bfp(void) {
   if (!pub_bfp)
     return;
+  pthread_mutex_lock(&goose_pub_lock);
+  GoosePublisher_increaseStNum(pub_bfp);
   LinkedList ds = LinkedList_create();
   LinkedList_add(ds, MmsValue_newBoolean(1));
   GoosePublisher_publish(pub_bfp, ds);
   LinkedList_destroyDeep(ds, (LinkedListValueDeleteFunction)MmsValue_delete);
+  pthread_mutex_unlock(&goose_pub_lock);
   printf("[BFP] Extended trip issued (Process Bus - AppID:0x%04X)\n", APPID_BFP_EXT_TRIP);
 }
 
 /* -------------------------------------------------------------------------
  * STATION BUS DURUM GOOSE
  * ---------------------------------------------------------------------- */
-static void publish_status_sb(int tripF1, int bfpActive) {
+static void publish_status_sb(int tripF1, int bfpActive, int stateChange) {
   if (!pub_status)
     return;
+  pthread_mutex_lock(&goose_pub_lock);
+  if (stateChange || !status_initialized) {
+    float current = CT1_current;
+    if (status_initialized && (tripF1 != status_trip || bfpActive != status_bfp ||
+                               memcmp(&current, &status_current, sizeof(current)) != 0))
+      GoosePublisher_increaseStNum(pub_status);
+    status_trip = tripF1;
+    status_bfp = bfpActive;
+    status_current = current;
+    status_initialized = 1;
+  }
   LinkedList ds = LinkedList_create();
-  LinkedList_add(ds, MmsValue_newBoolean(tripF1));
-  LinkedList_add(ds, MmsValue_newBoolean(bfpActive));
-  LinkedList_add(ds, MmsValue_newFloat(CT1_current));
+  LinkedList_add(ds, MmsValue_newBoolean(status_trip));
+  LinkedList_add(ds, MmsValue_newBoolean(status_bfp));
+  LinkedList_add(ds, MmsValue_newFloat(status_current));
   GoosePublisher_publish(pub_status, ds);
   LinkedList_destroyDeep(ds, (LinkedListValueDeleteFunction)MmsValue_delete);
+  pthread_mutex_unlock(&goose_pub_lock);
+}
+
+/* -------------------------------------------------------------------------
+ * HEARTBEAT — Station Bus Status GOOSE (GOOSE_HEARTBEAT_MS > 0 ise)
+ * ---------------------------------------------------------------------- */
+static void *heartbeat_thread(void *arg) {
+  (void)arg;
+  uint64_t last = Hal_getTimeInMs();
+  while (running) {
+    Thread_sleep(50);
+    uint64_t now = Hal_getTimeInMs();
+    if (now - last >= (uint64_t)heartbeat_ms) {
+      last = now;
+      publish_status_sb(0, 0, 0);
+    }
+  }
+  return NULL;
 }
 
 /* -------------------------------------------------------------------------
@@ -437,7 +476,7 @@ static void svUpdateHandler(SVSubscriber sub, void *param,
       gettimeofday(&t_pub, NULL);
 
       publish_trip(1, 0);      /* Process Bus trip */
-      publish_status_sb(1, 0); /* Station Bus durum */
+      publish_status_sb(1, 0, 1); /* Station Bus durum */
 
       log_latency_micro_at(&t_pub, log_msg);
       log_e2e_micro_at(&t_pub, "3. PROT_IED: GOOSE TRIP SENT");
@@ -454,7 +493,7 @@ static void svUpdateHandler(SVSubscriber sub, void *param,
       tripActive = 0;
       breakerOpened = 0;
       publish_trip(0, 0);
-      publish_status_sb(0, 0);
+      publish_status_sb(0, 0, 1);
       update_mms(0, 0);
     }
   }
@@ -469,7 +508,7 @@ static void svUpdateHandler(SVSubscriber sub, void *param,
              ts, (unsigned long long)elapsed);
 
       publish_bfp();
-      publish_status_sb(1, 1);
+      publish_status_sb(1, 1, 1);
       update_mms(1, 1);
       write_comtrade(CT1_current, CT1_voltage, "BFP_EXTENDED_TRIP",
                      Hal_getTimeInMs(), elapsed);
@@ -604,13 +643,28 @@ int main(int argc, char **argv) {
   if (argc > 2)
     iface_sb = argv[2]; /* eth1 — Station Bus */
 
+  /* GOOSE heartbeat: 0/absent = disabled (legacy behaviour). */
+  const char *hb_env = getenv("GOOSE_HEARTBEAT_MS");
+  if (hb_env && *hb_env) {
+    long v = strtol(hb_env, NULL, 10);
+    if (v >= 100 && v <= 60000)
+      heartbeat_ms = (int)v;
+    else if (v > 0)
+      fprintf(stderr, "WARN: GOOSE_HEARTBEAT_MS=%ld gecersiz (100..60000), kapali\n", v);
+  }
+
   char ts[64];
   get_ts(ts, sizeof(ts));
   printf("\n[%s] === Protection IED_1 (IED2_PROT) Starting ===\n", ts);
   printf("  Process Bus   : %s (VLAN10)\n", iface_pb);
   printf("  Station Bus   : %s (VLAN20)\n", iface_sb);
   printf("  CT1 Threshold : %.1fA\n", OVERCURRENT_THRESHOLD_A);
-  printf("  BFP Timeout   : %d ms\n\n", BFP_TIMEOUT_MS);
+  printf("  BFP Timeout   : %d ms\n", BFP_TIMEOUT_MS);
+  if (heartbeat_ms > 0)
+    printf("  GOOSE HB      : Status SB every %d ms (TAL %d ms)\n\n",
+           heartbeat_ms, heartbeat_ms * 3);
+  else
+    printf("  GOOSE HB      : disabled\n\n");
 
   /* ------------------------------------------------------------------ */
   /* 1. PROCESS BUS GOOSE PUBLISHERS                                     */
@@ -646,6 +700,10 @@ int main(int argc, char **argv) {
   }
   printf("[GOOSE-SB] Status/interlock publisher ready (AppID:0x%04X)\n",
          APPID_PROT_STATUS_SB);
+
+  if (heartbeat_ms > 0) {
+    GoosePublisher_setTimeAllowedToLive(pub_status, heartbeat_ms * 3);
+  }
 
   /* ------------------------------------------------------------------ */
   /* 3. PROCESS BUS GOOSE RECEIVER — Breaker IED position (BFP)         */
@@ -703,6 +761,18 @@ int main(int argc, char **argv) {
          BFP_TIMEOUT_MS);
   printf("  COMTRADE   : writing to '%s'\n\n", COMTRADE_FILE);
 
+  /* GOOSE heartbeat thread (yalniz GOOSE_HEARTBEAT_MS > 0 ise) */
+  Thread hb_thr = NULL;
+  if (heartbeat_ms > 0) {
+    hb_thr = Thread_create((ThreadExecutionFunction)heartbeat_thread, NULL, 0);
+    if (!hb_thr) {
+      fprintf(stderr, "ERROR: heartbeat thread creation failed\n");
+      return 1;
+    }
+    Thread_start(hb_thr);
+    printf("  Heartbeat   : Status SB every %d ms\n\n", heartbeat_ms);
+  }
+
   /* MAIN LOOP */
   uint64_t last_telemetry_sent = 0;
   int sv_stats_tick = 0;
@@ -730,6 +800,8 @@ int main(int argc, char **argv) {
   }
 
   /* Temizlik ve son SV alici kayip ozeti */
+  if (hb_thr)
+    Thread_destroy(hb_thr);
   log_sv_rx_stats(1);
   SVReceiver_stop(sv_rx);
   SVReceiver_destroy(sv_rx);

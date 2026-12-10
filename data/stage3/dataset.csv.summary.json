@@ -1,0 +1,268 @@
+{
+  "seed": 42,
+  "runs": 71,
+  "frames": 61801,
+  "split_runs": [
+    {
+      "split": "test",
+      "scenario": "normal_10s",
+      "count": 2
+    },
+    {
+      "split": "test",
+      "scenario": "stage1_bfp",
+      "count": 2
+    },
+    {
+      "split": "test",
+      "scenario": "stage1_ctrl",
+      "count": 2
+    },
+    {
+      "split": "test",
+      "scenario": "stage1_trip",
+      "count": 2
+    },
+    {
+      "split": "test",
+      "scenario": "stage2_mms_bypass",
+      "count": 2
+    },
+    {
+      "split": "test",
+      "scenario": "stage2_mms_low",
+      "count": 2
+    },
+    {
+      "split": "test",
+      "scenario": "stage2_sv_trip",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "scenario": "normal_10s",
+      "count": 6
+    },
+    {
+      "split": "train",
+      "scenario": "stage1_bfp",
+      "count": 6
+    },
+    {
+      "split": "train",
+      "scenario": "stage1_ctrl",
+      "count": 6
+    },
+    {
+      "split": "train",
+      "scenario": "stage1_trip",
+      "count": 6
+    },
+    {
+      "split": "train",
+      "scenario": "stage2_mms_bypass",
+      "count": 6
+    },
+    {
+      "split": "train",
+      "scenario": "stage2_mms_low",
+      "count": 6
+    },
+    {
+      "split": "train",
+      "scenario": "stage2_sv_trip",
+      "count": 6
+    },
+    {
+      "split": "train",
+      "scenario": "stage2_sv_trip_400a_control",
+      "count": 1
+    },
+    {
+      "split": "validation",
+      "scenario": "normal_10s",
+      "count": 2
+    },
+    {
+      "split": "validation",
+      "scenario": "stage1_bfp",
+      "count": 2
+    },
+    {
+      "split": "validation",
+      "scenario": "stage1_ctrl",
+      "count": 2
+    },
+    {
+      "split": "validation",
+      "scenario": "stage1_trip",
+      "count": 2
+    },
+    {
+      "split": "validation",
+      "scenario": "stage2_mms_bypass",
+      "count": 2
+    },
+    {
+      "split": "validation",
+      "scenario": "stage2_mms_low",
+      "count": 2
+    },
+    {
+      "split": "validation",
+      "scenario": "stage2_sv_trip",
+      "count": 2
+    }
+  ],
+  "split_labels": [
+    {
+      "split": "test",
+      "label": "ATTACK",
+      "count": 176
+    },
+    {
+      "split": "test",
+      "label": "ATTACKER_ACTIVITY",
+      "count": 73
+    },
+    {
+      "split": "test",
+      "label": "NORMAL",
+      "count": 6485
+    },
+    {
+      "split": "test",
+      "label": "REACTION",
+      "count": 5332
+    },
+    {
+      "split": "test",
+      "label": "UNCERTAIN",
+      "count": 104
+    },
+    {
+      "split": "train",
+      "label": "ATTACK",
+      "count": 533
+    },
+    {
+      "split": "train",
+      "label": "ATTACKER_ACTIVITY",
+      "count": 219
+    },
+    {
+      "split": "train",
+      "label": "NORMAL",
+      "count": 20114
+    },
+    {
+      "split": "train",
+      "label": "REACTION",
+      "count": 16432
+    },
+    {
+      "split": "train",
+      "label": "UNCERTAIN",
+      "count": 150
+    },
+    {
+      "split": "validation",
+      "label": "ATTACK",
+      "count": 176
+    },
+    {
+      "split": "validation",
+      "label": "ATTACKER_ACTIVITY",
+      "count": 74
+    },
+    {
+      "split": "validation",
+      "label": "NORMAL",
+      "count": 6532
+    },
+    {
+      "split": "validation",
+      "label": "REACTION",
+      "count": 5313
+    },
+    {
+      "split": "validation",
+      "label": "UNCERTAIN",
+      "count": 88
+    }
+  ],
+  "assignments": {
+    "normal_10s_t7_20261210-004519": "test",
+    "normal_10s_t3_20261210-004426": "test",
+    "normal_10s_t2_20261210-004413": "validation",
+    "normal_10s_t8_20261210-004532": "validation",
+    "normal_10s_t5_20261210-004453": "train",
+    "normal_10s_t6_20261210-004506": "train",
+    "normal_10s_t9_20261210-004546": "train",
+    "normal_10s_t4_20261210-004440": "train",
+    "normal_10s_t10_20261210-004559": "train",
+    "normal_10s_t1_20261210-004359": "train",
+    "stage1_bfp_t3_20261210-005010": "test",
+    "stage1_bfp_t5_20261210-005050": "test",
+    "stage1_bfp_t2_20261210-004950": "validation",
+    "stage1_bfp_t4_20261210-005030": "validation",
+    "stage1_bfp_t1_20261210-004930": "train",
+    "stage1_bfp_t8_20261210-005154": "train",
+    "stage1_bfp_t7_20261210-005133": "train",
+    "stage1_bfp_t10_20261210-005233": "train",
+    "stage1_bfp_t6_20261210-005111": "train",
+    "stage1_bfp_t9_20261210-005213": "train",
+    "stage1_ctrl_t7_20261210-005448": "test",
+    "stage1_ctrl_t5_20261210-005409": "test",
+    "stage1_ctrl_t10_20261210-005546": "validation",
+    "stage1_ctrl_t2_20261210-005311": "validation",
+    "stage1_ctrl_t4_20261210-005350": "train",
+    "stage1_ctrl_t9_20261210-005526": "train",
+    "stage1_ctrl_t1_20261210-005252": "train",
+    "stage1_ctrl_t6_20261210-005429": "train",
+    "stage1_ctrl_t3_20261210-005331": "train",
+    "stage1_ctrl_t8_20261210-005507": "train",
+    "stage1_trip_t7_20261210-004812": "test",
+    "stage1_trip_t8_20261210-004831": "test",
+    "stage1_trip_t3_20261210-004651": "validation",
+    "stage1_trip_t10_20261210-004911": "validation",
+    "stage1_trip_t2_20261210-004632": "train",
+    "stage1_trip_t9_20261210-004851": "train",
+    "stage1_trip_t1_20261210-004612": "train",
+    "stage1_trip_t4_20261210-004711": "train",
+    "stage1_trip_t5_20261210-004732": "train",
+    "stage1_trip_t6_20261210-004752": "train",
+    "stage2_mms_bypass_t9_20261210-010533": "test",
+    "stage2_mms_bypass_t6_20261210-010426": "test",
+    "stage2_mms_bypass_t7_20261210-010449": "validation",
+    "stage2_mms_bypass_t3_20261210-010319": "validation",
+    "stage2_mms_bypass_t10_20261210-010556": "train",
+    "stage2_mms_bypass_t2_20261210-010257": "train",
+    "stage2_mms_bypass_t4_20261210-010341": "train",
+    "stage2_mms_bypass_t8_20261210-010511": "train",
+    "stage2_mms_bypass_t5_20261210-010404": "train",
+    "stage2_mms_bypass_t1_20261210-010234": "train",
+    "stage2_mms_low_t8_20261210-010136": "test",
+    "stage2_mms_low_t10_20261210-010215": "test",
+    "stage2_mms_low_t3_20261210-010000": "validation",
+    "stage2_mms_low_t2_20261210-005941": "validation",
+    "stage2_mms_low_t7_20261210-010117": "train",
+    "stage2_mms_low_t5_20261210-010039": "train",
+    "stage2_mms_low_t9_20261210-010156": "train",
+    "stage2_mms_low_t4_20261210-010020": "train",
+    "stage2_mms_low_t1_20261210-005922": "train",
+    "stage2_mms_low_t6_20261210-010058": "train",
+    "stage2_sv_trip_t5_20261210-005722": "test",
+    "stage2_sv_trip_t7_20261210-005802": "test",
+    "stage2_sv_trip_t4_20261210-005703": "validation",
+    "stage2_sv_trip_t9_20261210-005842": "validation",
+    "stage2_sv_trip_t8_20261210-005822": "train",
+    "stage2_sv_trip_t2_20261210-005624": "train",
+    "stage2_sv_trip_t6_20261210-005742": "train",
+    "stage2_sv_trip_t3_20261210-005644": "train",
+    "stage2_sv_trip_t10_20261210-005902": "train",
+    "stage2_sv_trip_t1_20261210-005605": "train",
+    "stage2_sv_trip_400a_control_t1_20261210-010618": "train"
+  },
+  "note": "REACTION denotes legitimate traffic during the attack phase, not necessarily a causal reaction. Singleton scenarios are train-only."
+}

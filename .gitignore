@@ -23,3 +23,7 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Stage 3 evidence bundle (small, intentional logs)
+!data/stage3/evidence/*.log
+

@@ -1,0 +1,9 @@
+scenario,runs,overcurrent_alarm_runs,overcurrent_alarms,bfp_ok_runs,bfp_ok_events,bfp_alarm_events,bfp_ok_min_ms,bfp_ok_median_ms,bfp_ok_max_ms,notes
+normal_10s,10,0,0,0,0,0,,,,No attack. Ten baseline runs; no attack outcome to analyse.
+stage1_bfp,10,0,0,0,0,0,,,,Spoofed BFP extended trip (AppID 0x8004) sent directly to the breaker; no protection OVERCURRENT or BFP alarm.
+stage1_ctrl,10,0,0,0,0,0,,,,Spoofed control command (AppID 0x8008) sent directly to the breaker; no protection alarm.
+stage1_trip,10,0,0,0,0,0,,,,Spoofed GOOSE trip (AppID 0x8001) sent directly to the breaker. Breaker opened but protection logged no OVERCURRENT alarm because the protection algorithm was not the trip source.
+stage2_mms_bypass,10,0,0,0,0,0,,,,5000 A write acknowledged and 50 fake 400 A SV frames injected; no BCU OPEN. Success requires both conditions; latency is not defined.
+stage2_mms_low,10,10,10,10,10,0,3,9.0,26,"Threshold lowered to 50 A over MMS while load was 219.54 A. Latency is first MMS write frame to first BCU OPEN and includes waiting for the next SV sample (about 200 ms cadence), not an MMS round-trip time."
+stage2_sv_trip,10,10,14,10,10,0,3,8.0,29,Five fake SV frames at 500 A. Protection logged OVERCURRENT and BFP OK; 4/10 runs logged a second OVERCURRENT alarm with no second BFP OK. Latency is first fake SV frame to first BCU OPEN.
+stage2_sv_trip_400a_control,1,1,1,1,1,0,17,17,17,Single positive control: 400 A fake SV injection with a 300 A threshold; train-only in the dataset split.

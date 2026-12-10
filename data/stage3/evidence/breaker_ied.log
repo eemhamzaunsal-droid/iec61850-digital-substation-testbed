@@ -1,0 +1,420 @@
+
+[2026-12-09T21:41:51.887] === Breaker IED_1 (IED3_BCU) Starting ===
+  Process Bus  (VLAN10): eth0
+  Station Bus  (VLAN20): eth2
+  Sim Net      (VLAN30): eth1
+  Simulator    : 10.10.30.216:5006
+  GOOSE HB     : Pos(PB)+Status(SB) every 1000 ms (TAL 3000 ms)
+
+[GOOSE-PB] Position publisher ready (AppID:0x8003)
+[GOOSE-SB] Status publisher ready (AppID:0x8009)
+[GOOSE-PB] Trip listener ready     (AppID:0x8001)
+[GOOSE-PB] BFP listener ready      (AppID:0x8004)
+[GOOSE-PB] Control cmd listener    (AppID:0x8008)
+[GOOSE-SB] Interlock listener ready (AppID:0x8007)
+LogicalNode XCBR1 has 2 fc components
+IED_SERVER: Insert into cache IED3_BCULD1 - XCBR1
+IED_SERVER: Insert into cache IED3_BCULD1 - XCBR1$ST
+IED_SERVER: Insert into cache IED3_BCULD1 - XCBR1$SP
+[MMS] BCU Server started (Port:102 | Model:IED3_BCU)
+      IED3_BCU/LD1/XCBR1.Pos.stVal       (CB1 position, writable)
+      IED3_BCU/LD1/XCBR1.Interlock.stVal (Interlock status)
+      IED3_BCU/LD1/XCBR1.OpCnt.stVal     (Operation counter)
+
+[2026-12-09T21:41:52.092] === Breaker IED_1 ACTIVE ===
+  CB1 Initial state   : CLOSED
+  SCADA write object  : IED3_BCU/LD1/XCBR1.Pos.stVal
+
+  Heartbeat           : Pos+Status every 1000 ms
+
+[2026-12-09T21:42:33.569] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#1)
+[2026-12-09T21:42:33.577] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:42:33.583] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:42:33.781] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:42:33.987] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:42:34.197] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:42:34.409] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:42:48.062] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:42:48.062] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:42:52.827] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#2)
+[2026-12-09T21:42:52.828] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:42:52.828] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:42:53.053] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:43:00.281] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:43:00.282] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+IED_SERVER: mmsReadAccessHandler: Requested XCBR1$SP$Pos$stVal
+IED_SERVER: mmsReadAccessHandler: Requested XCBR1$SP$Pos$stVal
+[2026-12-09T21:46:19.900] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#3)
+[2026-12-09T21:46:19.901] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:19.902] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:46:20.125] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:20.335] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:20.541] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:20.749] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:35.449] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:46:35.452] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:46:40.099] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#4)
+[2026-12-09T21:46:40.100] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:40.105] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:46:40.315] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:40.527] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:40.735] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:40.943] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:54.237] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:46:54.239] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:46:59.549] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#5)
+[2026-12-09T21:46:59.559] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:59.563] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:46:59.760] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:46:59.973] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:00.183] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:00.395] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:15.388] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:47:15.391] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:47:20.357] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#6)
+[2026-12-09T21:47:20.358] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:20.361] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:47:20.574] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:20.784] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:21.002] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:21.218] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:35.594] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:47:35.595] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:47:40.827] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#7)
+[2026-12-09T21:47:40.828] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:40.829] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:47:41.058] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:41.271] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:41.489] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:41.704] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:47:55.621] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:47:55.621] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:48:00.709] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#8)
+[2026-12-09T21:48:00.710] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:00.711] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:48:00.926] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:01.144] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:01.355] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:01.568] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:15.285] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:48:15.292] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:48:20.343] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#9)
+[2026-12-09T21:48:20.344] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:20.349] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:48:20.561] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:20.771] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:20.988] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:21.194] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:34.543] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:48:34.545] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:48:39.573] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#10)
+[2026-12-09T21:48:39.573] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:39.580] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:48:39.799] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:40.009] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:40.222] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:40.433] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:54.717] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:48:54.720] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:48:59.557] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#11)
+[2026-12-09T21:48:59.567] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:59.573] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:48:59.775] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:48:59.991] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:00.203] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:00.415] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:14.139] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:49:14.140] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:49:19.232] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#12)
+[2026-12-09T21:49:19.243] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:19.248] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:49:19.457] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:19.663] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:19.869] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:20.081] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:34.039] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:49:34.040] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:49:39.120] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:49:39.122] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#13)
+[2026-12-09T21:49:39.125] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:39.130] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:49:39.332] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:49:39.545] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:49:39.755] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:49:39.968] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:49:53.764] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:49:53.768] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:49:58.769] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:49:58.769] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#14)
+[2026-12-09T21:49:58.770] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:49:58.771] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:49:58.995] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:49:59.250] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:49:59.466] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:49:59.684] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:13.634] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:50:13.638] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:50:18.781] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:18.782] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#15)
+[2026-12-09T21:50:18.782] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:50:18.784] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:50:18.999] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:19.208] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:19.419] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:19.686] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:34.068] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:50:34.070] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:50:39.040] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:39.041] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#16)
+[2026-12-09T21:50:39.042] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:50:39.044] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:50:39.260] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:39.473] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:39.686] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:39.898] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:53.819] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:50:53.823] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:50:58.814] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:58.819] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#17)
+[2026-12-09T21:50:58.821] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:50:58.829] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:50:59.027] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:59.239] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:59.446] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:50:59.658] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:16.322] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:51:16.325] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:51:21.315] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:21.319] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#18)
+[2026-12-09T21:51:21.322] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:51:21.324] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:51:21.542] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:21.764] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:21.983] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:22.205] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:37.175] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:51:37.177] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:51:42.363] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:42.363] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#19)
+[2026-12-09T21:51:42.373] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:51:42.378] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:51:42.579] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:42.790] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:43.006] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:43.217] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:51:57.575] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:51:57.580] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:52:02.571] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:02.571] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#20)
+[2026-12-09T21:52:02.572] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:52:02.572] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:52:02.785] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:02.996] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:03.209] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:03.419] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:16.708] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:52:16.711] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:52:21.799] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:21.799] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#21)
+[2026-12-09T21:52:21.800] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:52:21.810] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:52:22.010] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:22.226] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:22.435] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:22.647] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:35.983] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:52:35.988] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:52:41.204] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:41.204] [CB1] OPENED (OPEN)  (Source:GOOSE_BFP_EXTENDED | Op#22)
+[2026-12-09T21:52:41.206] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:52:41.213] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:52:41.420] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:41.629] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:41.839] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:42.049] [BFP] Extended trip received - Adjacent circuit breaker (CB) is opening.
+[2026-12-09T21:52:55.309] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:52:55.312] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:53:00.389] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#23)
+[2026-12-09T21:53:00.390] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:53:00.392] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:53:14.516] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:53:14.526] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:53:19.752] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#24)
+[2026-12-09T21:53:19.752] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:53:19.753] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:53:33.753] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:53:33.756] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:53:38.824] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#25)
+[2026-12-09T21:53:38.826] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:53:38.828] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:53:52.870] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:53:52.871] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:53:57.986] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#26)
+[2026-12-09T21:53:57.986] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:53:57.987] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:54:11.965] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:54:11.968] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:54:17.321] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#27)
+[2026-12-09T21:54:17.323] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:54:17.325] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:54:31.810] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:54:31.811] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:54:36.848] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#28)
+[2026-12-09T21:54:36.852] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:54:36.855] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:54:50.743] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:54:50.745] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:54:55.877] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#29)
+[2026-12-09T21:54:55.882] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:54:55.887] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:55:10.265] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:55:10.265] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:55:15.352] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#30)
+[2026-12-09T21:55:15.353] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:55:15.355] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:55:29.427] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:55:29.432] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:55:34.914] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#31)
+[2026-12-09T21:55:34.915] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:55:34.916] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:55:48.634] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:55:48.636] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:55:53.678] [CB1] OPENED (OPEN)  (Source:GOOSE_CTRL_IED | Op#32)
+[2026-12-09T21:55:53.678] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:55:53.679] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:56:08.310] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:56:08.310] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:56:13.222] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#33)
+[2026-12-09T21:56:13.223] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:56:13.224] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:56:13.426] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:56:20.442] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:56:20.442] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:56:32.516] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#34)
+[2026-12-09T21:56:32.517] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:56:32.517] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:56:32.613] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:56:32.619] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:56:32.883] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:56:39.665] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:56:39.666] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:56:51.824] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#35)
+[2026-12-09T21:56:51.824] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:56:51.825] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:56:51.905] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:56:51.918] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:56:52.151] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:56:59.019] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:56:59.020] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:57:11.183] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#36)
+[2026-12-09T21:57:11.184] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:57:11.185] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:57:11.453] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:57:18.336] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:57:18.337] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:57:30.531] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#37)
+[2026-12-09T21:57:30.532] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:57:30.535] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:57:30.659] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:57:30.664] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:57:30.847] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:57:37.650] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:57:37.652] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:57:50.271] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#38)
+[2026-12-09T21:57:50.272] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:57:50.273] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:57:50.393] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:57:57.435] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:57:57.436] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:58:10.731] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#39)
+[2026-12-09T21:58:10.733] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:58:10.750] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:58:10.919] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:58:17.918] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:58:17.920] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:58:30.648] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#40)
+[2026-12-09T21:58:30.649] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:58:30.651] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:58:30.767] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:58:37.792] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:58:37.794] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:58:50.010] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#41)
+[2026-12-09T21:58:50.011] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:58:50.012] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:58:50.095] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:58:50.108] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:58:50.293] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:58:57.220] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:58:57.222] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:59:10.888] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#42)
+[2026-12-09T21:59:10.891] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:59:10.892] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:59:11.019] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:59:18.059] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:59:18.060] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:59:30.199] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#43)
+[2026-12-09T21:59:30.203] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:59:30.205] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:59:30.459] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:59:37.447] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:59:37.448] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T21:59:49.211] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#44)
+[2026-12-09T21:59:49.212] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T21:59:49.213] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T21:59:49.443] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T21:59:56.333] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T21:59:56.334] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T22:00:08.507] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#45)
+[2026-12-09T22:00:08.507] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T22:00:08.508] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T22:00:08.769] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T22:00:15.633] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T22:00:15.635] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T22:00:27.680] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#46)
+[2026-12-09T22:00:27.681] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T22:00:27.682] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T22:00:27.942] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T22:00:34.753] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T22:00:34.756] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T22:00:46.727] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#47)
+[2026-12-09T22:00:46.727] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T22:00:46.728] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T22:00:46.996] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T22:00:53.950] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T22:00:53.955] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T22:01:06.459] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#48)
+[2026-12-09T22:01:06.461] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T22:01:06.463] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T22:01:06.724] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T22:01:13.529] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T22:01:13.530] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T22:01:25.571] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#49)
+[2026-12-09T22:01:25.576] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T22:01:25.583] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T22:01:25.807] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T22:01:32.518] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T22:01:32.519] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T22:01:44.500] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#50)
+[2026-12-09T22:01:44.501] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T22:01:44.503] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T22:01:44.770] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T22:01:51.694] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T22:01:51.696] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T22:02:03.833] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#51)
+[2026-12-09T22:02:03.835] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T22:02:03.839] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T22:02:04.079] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T22:02:10.937] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T22:02:10.938] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T22:02:23.214] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#52)
+[2026-12-09T22:02:23.216] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T22:02:23.217] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T22:02:23.480] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T22:02:30.237] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T22:02:30.238] [SYNC] Simulator reset -> CB1 CLOSED synchronized
+[2026-12-09T22:06:26.232] [CB1] OPENED (OPEN)  (Source:GOOSE_PROT_TRIP | Op#53)
+[2026-12-09T22:06:26.237] [VLAN30-UDP] CB1 command sent: TRIP_F1 -> 10.10.30.216:5006
+[2026-12-09T22:06:26.241] [GOOSE-PB] Position published: OPEN (AppID:0x8003)
+[2026-12-09T22:06:26.400] [GOOSE-PB] Protection IED trip signal cleared.
+[2026-12-09T22:06:33.549] [GOOSE-PB] Position published: CLOSED (AppID:0x8003)
+[2026-12-09T22:06:33.550] [SYNC] Simulator reset -> CB1 CLOSED synchronized

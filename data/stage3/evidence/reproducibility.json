@@ -1,0 +1,12 @@
+{
+  "campaign": "heartbeat_20261210_0043",
+  "seed": 42,
+  "runs": 71,
+  "frames": 61801,
+  "dataset_csv_sha256": "5b506b81502272d31962c6c0204d0fa9be1b3fc1f6d3219293b16c85d74f5662",
+  "rebuilt_csv_sha256": "5b506b81502272d31962c6c0204d0fa9be1b3fc1f6d3219293b16c85d74f5662",
+  "csv_identical": true,
+  "summary_identical": true,
+  "rebuilt_at_iso": "2026-12-10T07:37:36.755760+00:00",
+  "note": "Rebuilt with range/build_dataset.py from the explicit campaign run list; no captures or labels were modified."
+}

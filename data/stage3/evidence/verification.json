@@ -1,0 +1,236 @@
+{
+  "campaign": "heartbeat_20261210_0043",
+  "runs": 71,
+  "pcap_packets": 61801,
+  "analysis_recomputed": 61,
+  "analysis_mismatches": [],
+  "integrity_failures": [],
+  "integrity_ok": true,
+  "dataset": {
+    "rows": 61801,
+    "runs": 71,
+    "labels": [
+      {
+        "split": "test",
+        "label": "ATTACK",
+        "count": 176
+      },
+      {
+        "split": "test",
+        "label": "ATTACKER_ACTIVITY",
+        "count": 73
+      },
+      {
+        "split": "test",
+        "label": "NORMAL",
+        "count": 6485
+      },
+      {
+        "split": "test",
+        "label": "REACTION",
+        "count": 5332
+      },
+      {
+        "split": "test",
+        "label": "UNCERTAIN",
+        "count": 104
+      },
+      {
+        "split": "train",
+        "label": "ATTACK",
+        "count": 533
+      },
+      {
+        "split": "train",
+        "label": "ATTACKER_ACTIVITY",
+        "count": 219
+      },
+      {
+        "split": "train",
+        "label": "NORMAL",
+        "count": 20114
+      },
+      {
+        "split": "train",
+        "label": "REACTION",
+        "count": 16432
+      },
+      {
+        "split": "train",
+        "label": "UNCERTAIN",
+        "count": 150
+      },
+      {
+        "split": "validation",
+        "label": "ATTACK",
+        "count": 176
+      },
+      {
+        "split": "validation",
+        "label": "ATTACKER_ACTIVITY",
+        "count": 74
+      },
+      {
+        "split": "validation",
+        "label": "NORMAL",
+        "count": 6532
+      },
+      {
+        "split": "validation",
+        "label": "REACTION",
+        "count": 5313
+      },
+      {
+        "split": "validation",
+        "label": "UNCERTAIN",
+        "count": 88
+      }
+    ],
+    "control_split": "train",
+    "ok": true,
+    "errors": []
+  },
+  "heartbeat": {
+    "bcu_pos": {
+      "runs": 71,
+      "ok": 71,
+      "min_frames": 10,
+      "max_frames": 19,
+      "min_median_ms": 1018.474,
+      "max_median_ms": 1039.267,
+      "st_change_runs": 51,
+      "short_followups": 49
+    },
+    "prot_status": {
+      "runs": 71,
+      "ok": 71,
+      "min_frames": 10,
+      "max_frames": 20,
+      "min_median_ms": 1016.518,
+      "max_median_ms": 1037.988,
+      "st_change_runs": 21,
+      "short_followups": 12
+    },
+    "bcu_status": {
+      "runs": 71,
+      "ok": 71,
+      "min_frames": 10,
+      "max_frames": 19,
+      "min_median_ms": 1019.681,
+      "max_median_ms": 1040.512,
+      "st_change_runs": 51,
+      "short_followups": 48
+    }
+  },
+  "scenario_summaries": [
+    {
+      "scenario": "normal_10s",
+      "mode": "",
+      "analysed_runs": 0,
+      "runs": 10,
+      "successes": 0,
+      "success_rate": null,
+      "latency_mean_ms": null,
+      "latency_median_ms": null,
+      "latency_min_ms": null,
+      "latency_max_ms": null,
+      "latency_p95_ms": null
+    },
+    {
+      "scenario": "stage1_bfp",
+      "mode": "",
+      "analysed_runs": 10,
+      "runs": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "latency_mean_ms": 8.411,
+      "latency_median_ms": 5.152,
+      "latency_min_ms": 2.87,
+      "latency_max_ms": 19.172,
+      "latency_p95_ms": 18.191
+    },
+    {
+      "scenario": "stage1_ctrl",
+      "mode": "",
+      "analysed_runs": 10,
+      "runs": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "latency_mean_ms": 4.825,
+      "latency_median_ms": 3.278,
+      "latency_min_ms": 1.945,
+      "latency_max_ms": 10.089,
+      "latency_p95_ms": 9.791
+    },
+    {
+      "scenario": "stage1_trip",
+      "mode": "",
+      "analysed_runs": 10,
+      "runs": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "latency_mean_ms": 7.268,
+      "latency_median_ms": 5.122,
+      "latency_min_ms": 1.994,
+      "latency_max_ms": 16.673,
+      "latency_p95_ms": 15.719
+    },
+    {
+      "scenario": "stage2_mms_bypass",
+      "mode": "mms_bypass",
+      "analysed_runs": 10,
+      "runs": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "latency_mean_ms": null,
+      "latency_median_ms": null,
+      "latency_min_ms": null,
+      "latency_max_ms": null,
+      "latency_p95_ms": null
+    },
+    {
+      "scenario": "stage2_mms_low",
+      "mode": "mms_low",
+      "analysed_runs": 10,
+      "runs": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "latency_mean_ms": 98.46,
+      "latency_median_ms": 65.903,
+      "latency_min_ms": 24.277,
+      "latency_max_ms": 219.577,
+      "latency_p95_ms": 211.045
+    },
+    {
+      "scenario": "stage2_sv_trip",
+      "mode": "sv_trip",
+      "analysed_runs": 10,
+      "runs": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "latency_mean_ms": 12.282,
+      "latency_median_ms": 7.876,
+      "latency_min_ms": 3.457,
+      "latency_max_ms": 58.001,
+      "latency_p95_ms": 36.481
+    },
+    {
+      "scenario": "stage2_sv_trip_400a_control",
+      "mode": "sv_trip_control",
+      "analysed_runs": 1,
+      "runs": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "latency_mean_ms": 15.185,
+      "latency_median_ms": 15.185,
+      "latency_min_ms": 15.185,
+      "latency_max_ms": 15.185,
+      "latency_p95_ms": 15.185
+    }
+  ],
+  "outputs": {
+    "runs": "/media/sf_test1/P1_docker/windows/linux_files/range/results/stage3_runs.csv",
+    "summary": "/media/sf_test1/P1_docker/windows/linux_files/range/results/stage3_summary.csv",
+    "heartbeat": "/media/sf_test1/P1_docker/windows/linux_files/range/results/stage3_heartbeat.csv"
+  }
+}
