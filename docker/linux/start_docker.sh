@@ -22,12 +22,15 @@ if jq --arg ip "$VM_IP" '.WINDOWS_IP = $ip' "$CONFIG_FILE" > temp_config.json 2>
     mv temp_config.json "$CONFIG_FILE" 2>/dev/null || rm temp_config.json
 fi
 
-# Copy network_config.json and simulation files to build context
+# Copy network_config.json and simulation files to build context.
+# These files live in this directory and are the source of truth. Only copy from
+# the parent tree when a file is missing, otherwise an older parent copy would
+# silently overwrite local changes (this previously reverted the IDS panel).
 cp "$CONFIG_FILE" .
-cp ../streamer.py . 2>/dev/null || true
-cp ../digital_substation.py . 2>/dev/null || true
-cp ../web_app.py . 2>/dev/null || true
-cp -r ../templates . 2>/dev/null || true
+for f in streamer.py digital_substation.py web_app.py; do
+    [ -f "$f" ] || cp "../$f" . 2>/dev/null || true
+done
+[ -d templates ] || cp -r ../templates . 2>/dev/null || true
 
 
 # Ensure host VLAN 10, VLAN 20 and VLAN 30 interfaces exist for Docker macvlan
@@ -86,6 +89,12 @@ echo "LINUX_SIM_IP_VLAN30=$(jq -r '.LINUX_SIM_IP_VLAN30' "$CONFIG_FILE")" >> "$E
 echo "LINUX_ATTACKER_IP_VLAN10=10.10.10.217" >> "$ENV_FILE"
 echo "UDP_PORT=$(jq -r '.UDP_PORT' "$CONFIG_FILE")" >> "$ENV_FILE"
 echo "CONTROL_PORT=$(jq -r '.CONTROL_PORT' "$CONFIG_FILE")" >> "$ENV_FILE"
+
+# GOOSE heartbeat period (ms). Must match the value used when the training data
+# was captured, otherwise the live IDS sees a different traffic pattern than the
+# model was trained on. 0 disables heartbeat (legacy behaviour).
+HB="${GOOSE_HEARTBEAT_MS:-1000}"
+echo "GOOSE_HEARTBEAT_MS=$HB" >> "$ENV_FILE"
 
 # Clean up any stale containers that reference deleted network IDs
 echo "Cleaning up stale containers and dangling networks..."

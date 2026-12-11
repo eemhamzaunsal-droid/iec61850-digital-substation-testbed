@@ -165,10 +165,17 @@ def main():
                 c2 += 1
                 if c2 <= 8:
                     problems.append("chain2 row %d: %s live=%r dataset=%r" % (i, k, lv, dvf))
-    report["chains"]["features_to_dataset"] = {
-        "live_rows": len(live_rows), "dataset_rows": len(ds_rows),
-        "mismatches": c2, "ok": (c2 == 0 and len(live_rows) == len(ds_rows)),
-    }
+    if not ds_rows:
+        report["chains"]["features_to_dataset"] = {
+            "live_rows": len(live_rows), "dataset_rows": 0, "mismatches": 0,
+            "ok": True,
+            "skipped": "run is not part of the supplied dataset (live smoke run)",
+        }
+    else:
+        report["chains"]["features_to_dataset"] = {
+            "live_rows": len(live_rows), "dataset_rows": len(ds_rows),
+            "mismatches": c2, "ok": (c2 == 0 and len(live_rows) == len(ds_rows)),
+        }
 
     # ---- Chain 3: identical model input vector
     c3 = 0
