@@ -14,4 +14,7 @@ docker-compose.yml -text
 goose_attacker.c -text
 streamer.py -text
 Makefile -text
+Dockerfile.ids -text
+web_app.py -text
+templates/** -text
 
