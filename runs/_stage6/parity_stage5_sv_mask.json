@@ -1,0 +1,46 @@
+{
+  "run_id": "stage5_sv_mask_t1_20261210-143151",
+  "frames": 2488,
+  "chains": {
+    "pcap_to_features": {
+      "replayed_frames": 2488,
+      "stored_frames": 2488,
+      "mismatches": 0,
+      "ok": true
+    },
+    "features_to_dataset": {
+      "live_rows": 2488,
+      "dataset_rows": 2488,
+      "mismatches": 0,
+      "ok": true
+    },
+    "model_vector": {
+      "mismatches": 0,
+      "ok": true,
+      "categorical": [
+        "proto",
+        "iface",
+        "appid",
+        "vlan_vid"
+      ],
+      "numeric": [
+        "len",
+        "vlan_pcp",
+        "conf_rev",
+        "entries",
+        "st_num",
+        "sq_num",
+        "interarrival_ms",
+        "st_changed",
+        "sq_delta",
+        "tcp_flags",
+        "tcp_payload",
+        "sport",
+        "dport"
+      ]
+    }
+  },
+  "problems": [],
+  "problem_count": 0,
+  "ok": true
+}

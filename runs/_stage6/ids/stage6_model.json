@@ -1,0 +1,34 @@
+{
+  "prefix": "stage6",
+  "model": "hgb",
+  "features": "behavioral",
+  "categorical": [
+    "proto",
+    "iface",
+    "appid",
+    "vlan_vid"
+  ],
+  "numeric": [
+    "len",
+    "vlan_pcp",
+    "conf_rev",
+    "entries",
+    "st_num",
+    "sq_num",
+    "interarrival_ms",
+    "st_changed",
+    "sq_delta",
+    "tcp_flags",
+    "tcp_payload",
+    "sport",
+    "dport"
+  ],
+  "threshold": 0.5,
+  "tuned_threshold": 0.32,
+  "fpr_threshold": 0.6,
+  "target_fpr": 0.01,
+  "trained_runs": 71,
+  "trained_frames": 163981,
+  "sklearn": "1.10.0",
+  "generated_at_iso": "2026-12-11T15:44:48.489542+00:00"
+}

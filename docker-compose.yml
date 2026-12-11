@@ -182,6 +182,7 @@ services:
     ports:
       - "5000:5000"
       - "5006:5006/udp"
+      - "5010:5010/udp"
     networks:
       simulation_net:
         ipv4_address: ${LINUX_SIM_IP_VLAN30}
@@ -195,7 +196,23 @@ services:
       - ./logs:/app/logs
       - ./templates:/app/templates
       - ./streamer.py:/app/streamer.py
+      - ./web_app.py:/app/web_app.py
 
+  # Live intrusion detection sensor (Stage 6 model, passive capture).
+  ids_sensor:
+    build:
+      context: .
+      dockerfile: Dockerfile.ids
+    container_name: ids_sensor
+    network_mode: host
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    restart: unless-stopped
+    volumes:
+      - ./runs/_stage6/ids:/app/models:ro
+    environment:
+      - TZ=Europe/Istanbul
 networks:
   process_bus_net:
     driver: macvlan

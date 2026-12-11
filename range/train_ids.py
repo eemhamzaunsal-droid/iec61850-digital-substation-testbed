@@ -63,11 +63,35 @@ def load(path: str) -> pd.DataFrame:
     return df
 
 
+def canonical_cat(v) -> str:
+    """Canonical string form for a categorical value.
+
+    Training reads the CSV with pandas, so integral columns arrive as floats
+    ("16384.0"), while the live sensor produces ints ("16384"). Without this
+    normalisation the one-hot encoder treats every live value as unknown and
+    the model silently degrades. Keep this function identical in
+    range/ids_sensor.py.
+    """
+    if v is None:
+        return "__NA__"
+    try:
+        if isinstance(v, float) and v != v:
+            return "__NA__"
+        if isinstance(v, float) and float(v).is_integer():
+            return str(int(v))
+        if isinstance(v, (int,)) and not isinstance(v, bool):
+            return str(v)
+    except (TypeError, ValueError):
+        pass
+    s = str(v)
+    return "__NA__" if s == "" or s == "nan" else s
+
+
 def prep_xy(df: pd.DataFrame, cats, nums):
     X = df[cats + nums].copy()
     for c in cats:
         # Keep "missing" as an explicit category; it is informative (e.g. no AppID on MMS).
-        X[c] = X[c].where(X[c].notna(), "__NA__").astype(str)
+        X[c] = X[c].map(canonical_cat)
     return X
 
 
@@ -139,6 +163,25 @@ def pick_threshold(y_true: np.ndarray, prob: np.ndarray) -> float:
     return best_t
 
 
+def pick_threshold_fpr(y_true, prob, target_fpr=0.01):
+    """Smallest threshold whose validation FPR stays at or below target_fpr.
+
+    Maximising F1 ignores the false-alarm budget, which produced a threshold of
+    0.32 on the flood-heavy validation split — unusable live. This selects the
+    most sensitive threshold that respects an explicit FPR budget instead.
+    """
+    best_t = 1.01
+    for t in np.round(np.arange(0.05, 1.0, 0.01), 2):
+        pred = (prob >= t).astype(int)
+        neg = int((y_true == 0).sum())
+        fp = int(((pred == 1) & (y_true == 0)).sum())
+        fpr = fp / neg if neg else 0.0
+        if fpr <= target_fpr:
+            best_t = float(t)
+            break
+    return best_t if best_t <= 1.0 else 0.99
+
+
 def aggregate_grades(rows: list) -> dict:
     """Frame-weighted mean grade over scenarios that contain malicious frames."""
     scored = [r for r in rows if r.get("score_0_100") is not None and r["attack_frames"] > 0]
@@ -204,6 +247,8 @@ def main() -> int:
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--prefix", default="stage4", help="output filename prefix")
+    ap.add_argument("--target-fpr", type=float, default=0.01,
+                    help="validation FPR budget for the live threshold")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -235,7 +280,9 @@ def main() -> int:
 
         val_prob = model.predict_proba(prep_xy(val, cats, nums))[:, 1]
         tuned_t = pick_threshold(val["is_malicious"].to_numpy(), val_prob)
+        fpr_t = pick_threshold_fpr(val["is_malicious"].to_numpy(), val_prob, args.target_fpr)
         trained[-1]["tuned_threshold"] = tuned_t
+        trained[-1]["fpr_threshold"] = fpr_t
 
         for tag, part in (("validation", val), ("test", test)):
             prob = model.predict_proba(prep_xy(part, cats, nums))[:, 1]
@@ -283,6 +330,43 @@ def main() -> int:
          if g["split"] == "test" and g["features"] == "behavioral" and g["operating_point"] == "tuned"),
         key=lambda g: g["weighted_score_0_100"] if g["weighted_score_0_100"] is not None else -1,
     )
+    # Persist the primary model and its metadata so the live sensor can load it.
+    import joblib
+    primary_variant = None
+    for (features, kind, cats, nums) in variants:
+        if features == best["features"] and kind == best["model"]:
+            primary_variant = (features, kind, cats, nums)
+            break
+    if primary_variant:
+        features, kind, cats, nums = primary_variant
+        live_model = build_model(kind, cats, nums)
+        live_model.fit(prep_xy(train, cats, nums), train["is_malicious"].to_numpy())
+        model_path = os.path.join(args.out_dir, args.prefix + "_model.joblib")
+        joblib.dump(live_model, model_path)
+        meta = {
+            "prefix": args.prefix,
+            "model": kind,
+            "features": features,
+            "categorical": cats,
+            "numeric": nums,
+            "threshold": float(args.threshold),
+            "tuned_threshold": float(next(
+                (v["tuned_threshold"] for v in trained
+                 if v["features"] == features and v["model"] == kind), args.threshold)),
+            "fpr_threshold": float(next(
+                (v["fpr_threshold"] for v in trained
+                 if v["features"] == features and v["model"] == kind), args.threshold)),
+            "target_fpr": float(args.target_fpr),
+            "trained_runs": int(train["run_id"].nunique()),
+            "trained_frames": int(len(train)),
+            "sklearn": __import__("sklearn").__version__,
+            "generated_at_iso": datetime.now(timezone.utc).isoformat(),
+        }
+        with open(os.path.join(args.out_dir, args.prefix + "_model.json"), "w",
+                  encoding="utf-8") as fh:
+            json.dump(meta, fh, indent=2)
+        print("model saved:", model_path)
+
     report = {
         "generated_at_iso": datetime.now(timezone.utc).isoformat(),
         "dataset": os.path.abspath(args.dataset),

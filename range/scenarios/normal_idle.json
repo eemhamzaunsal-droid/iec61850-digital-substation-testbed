@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "normal_idle",
+  "description": "Idle baseline: no attack, breaker closed, normal load. Captures the SCADA/MMS polling cadence outside campaign runs so the live IDS does not flag idle traffic.",
+  "ifaces": ["enp0s3.10", "enp0s3.20", "enp0s3.30"],
+  "phases": [
+    {
+      "name": "baseline",
+      "duration_s": 30.0,
+      "label": "NORMAL",
+      "attack": null,
+      "actions": [
+        {
+          "at_s": 0.5,
+          "type": "command",
+          "container": "power_simulator",
+          "cmd": ["python3", "-c", "import socket;s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.sendto(b'CLEAR_FORCE_F1',('127.0.0.1',5006));s.sendto(b'NORMAL_F1',('127.0.0.1',5006));s.sendto(b'CLOSE_F1',('127.0.0.1',5006));s.close()"]
+        }
+      ]
+    }
+  ]
+}

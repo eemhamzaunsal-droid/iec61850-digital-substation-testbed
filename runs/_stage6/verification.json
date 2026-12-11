@@ -1,10 +1,10 @@
 {
-  "dataset": "/media/sf_test1/P1_docker/windows/linux_files/runs/_stage6/dataset.csv",
-  "runs": 111,
-  "frames": 268785,
-  "expected_frames": 268785,
+  "dataset": "C:\\Users\\hamza\\Downloads\\test1\\P1_docker\\windows\\linux_files\\runs\\_stage6\\dataset.csv",
+  "runs": 117,
+  "frames": 277827,
+  "expected_frames": 277827,
   "labels": {
-    "NORMAL": 58545,
+    "NORMAL": 67587,
     "REACTION": 66163,
     "ATTACK": 140324,
     "UNCERTAIN": 599,
@@ -14,83 +14,83 @@
     {
       "split": "test",
       "label": "ATTACK",
-      "count": 30229
+      "count": 29369
     },
     {
       "split": "test",
       "label": "ATTACKER_ACTIVITY",
-      "count": 588
+      "count": 600
     },
     {
       "split": "test",
       "label": "NORMAL",
-      "count": 11592
+      "count": 13067
     },
     {
       "split": "test",
       "label": "REACTION",
-      "count": 13154
+      "count": 13184
     },
     {
       "split": "test",
       "label": "UNCERTAIN",
-      "count": 163
+      "count": 61
     },
     {
       "split": "train",
       "label": "ATTACK",
-      "count": 83643
+      "count": 80887
     },
     {
       "split": "train",
       "label": "ATTACKER_ACTIVITY",
-      "count": 1920
+      "count": 1829
     },
     {
       "split": "train",
       "label": "NORMAL",
-      "count": 35311
+      "count": 41342
     },
     {
       "split": "train",
       "label": "REACTION",
-      "count": 39988
+      "count": 39923
     },
     {
       "split": "train",
       "label": "UNCERTAIN",
-      "count": 307
+      "count": 452
     },
     {
       "split": "validation",
       "label": "ATTACK",
-      "count": 26452
+      "count": 30068
     },
     {
       "split": "validation",
       "label": "ATTACKER_ACTIVITY",
-      "count": 646
+      "count": 725
     },
     {
       "split": "validation",
       "label": "NORMAL",
-      "count": 11642
+      "count": 13178
     },
     {
       "split": "validation",
       "label": "REACTION",
-      "count": 13021
+      "count": 13056
     },
     {
       "split": "validation",
       "label": "UNCERTAIN",
-      "count": 129
+      "count": 86
     }
   ],
   "split_runs": {
-    "train": 67,
-    "validation": 22,
-    "test": 22
+    "train": 71,
+    "validation": 23,
+    "test": 23
   },
   "relabel_scenarios": [
     "stage5_dos_mms",
@@ -100,6 +100,6 @@
   ],
   "problems": [],
   "problem_count": 0,
-  "ids_rows_used": 268186,
-  "ids_rows_expected": 268186
+  "ids_rows_used": 277228,
+  "ids_rows_expected": 277228
 }

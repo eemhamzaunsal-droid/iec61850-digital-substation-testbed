@@ -1,0 +1,46 @@
+{
+  "run_id": "normal_idle_t1_20261211-161810",
+  "frames": 1515,
+  "chains": {
+    "pcap_to_features": {
+      "replayed_frames": 1515,
+      "stored_frames": 1515,
+      "mismatches": 0,
+      "ok": true
+    },
+    "features_to_dataset": {
+      "live_rows": 1515,
+      "dataset_rows": 1515,
+      "mismatches": 0,
+      "ok": true
+    },
+    "model_vector": {
+      "mismatches": 0,
+      "ok": true,
+      "categorical": [
+        "proto",
+        "iface",
+        "appid",
+        "vlan_vid"
+      ],
+      "numeric": [
+        "len",
+        "vlan_pcp",
+        "conf_rev",
+        "entries",
+        "st_num",
+        "sq_num",
+        "interarrival_ms",
+        "st_changed",
+        "sq_delta",
+        "tcp_flags",
+        "tcp_payload",
+        "sport",
+        "dport"
+      ]
+    }
+  },
+  "problems": [],
+  "problem_count": 0,
+  "ok": true
+}

@@ -1,11 +1,11 @@
 {
   "source": "C:\\Users\\hamza\\Downloads\\test1\\P1_docker\\windows\\linux_files\\runs\\_stage6\\ids",
-  "dataset_rows": 268785,
-  "rows_used": 268186,
+  "dataset_rows": 277827,
+  "rows_used": 277228,
   "split_runs": {
-    "train": 67,
-    "validation": 22,
-    "test": 22
+    "train": 71,
+    "validation": 23,
+    "test": 23
   },
   "seed": 42,
   "primary": {

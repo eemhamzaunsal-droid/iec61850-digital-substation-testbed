@@ -1,8 +1,8 @@
 {
-  "generated_at_iso": "2026-12-11T11:31:59.846133+00:00",
+  "generated_at_iso": "2026-12-11T15:44:48.491055+00:00",
   "dataset": "C:\\Users\\hamza\\Downloads\\test1\\P1_docker\\windows\\linux_files\\runs\\_stage6\\dataset.csv",
-  "dataset_rows_total": 268785,
-  "rows_used": 268186,
+  "dataset_rows_total": 277827,
+  "rows_used": 277228,
   "uncertain_excluded": 599,
   "label_definition": {
     "malicious": [
@@ -16,14 +16,14 @@
     "excluded": "UNCERTAIN"
   },
   "split_rows": {
-    "train": 160862,
-    "validation": 51761,
-    "test": 55563
+    "train": 163981,
+    "validation": 57027,
+    "test": 56220
   },
   "split_runs": {
-    "train": 67,
-    "validation": 22,
-    "test": 22
+    "train": 71,
+    "validation": 23,
+    "test": 23
   },
   "seed": 42,
   "threshold": 0.5,
@@ -32,25 +32,29 @@
       "features": "behavioral",
       "model": "rf",
       "n_features_in": 17,
-      "tuned_threshold": 0.48
+      "tuned_threshold": 0.58,
+      "fpr_threshold": 0.62
     },
     {
       "features": "behavioral",
       "model": "hgb",
       "n_features_in": 17,
-      "tuned_threshold": 0.41
+      "tuned_threshold": 0.32,
+      "fpr_threshold": 0.6
     },
     {
       "features": "full",
       "model": "rf",
       "n_features_in": 21,
-      "tuned_threshold": 0.16
+      "tuned_threshold": 0.58,
+      "fpr_threshold": 0.05
     },
     {
       "features": "full",
       "model": "hgb",
       "n_features_in": 21,
-      "tuned_threshold": 0.2
+      "tuned_threshold": 0.48,
+      "fpr_threshold": 0.05
     }
   ],
   "primary_result": {
@@ -58,21 +62,21 @@
     "model": "hgb",
     "split": "test",
     "metrics": {
-      "n": 55563,
-      "positives": 30817,
-      "negatives": 24746,
-      "tn": 24415,
-      "fp": 331,
-      "fn": 787,
-      "tp": 30030,
-      "accuracy": 0.9798786962547019,
-      "precision": 0.9890978558018511,
-      "recall": 0.9744621475159815,
-      "f1": 0.9817254568635784,
-      "mcc": 0.9594768644254733,
-      "fpr": 0.013375899135213773,
-      "roc_auc": 0.9982292775259911,
-      "pr_auc": 0.9986285550001012,
+      "n": 56220,
+      "positives": 29969,
+      "negatives": 26251,
+      "tn": 25892,
+      "fp": 359,
+      "fn": 854,
+      "tp": 29115,
+      "accuracy": 0.978424048381359,
+      "precision": 0.9878197733595712,
+      "recall": 0.9715038873502619,
+      "f1": 0.9795938966741248,
+      "mcc": 0.9568585006160866,
+      "fpr": 0.013675669498304826,
+      "roc_auc": 0.9979254692345423,
+      "pr_auc": 0.9982557543519341,
       "split": "test",
       "threshold": 0.5,
       "features": "behavioral",
@@ -81,21 +85,21 @@
     }
   },
   "primary_grading": {
-    "weighted_score_0_100": 97.5,
-    "detection_rate_weighted": 0.9765,
-    "false_positive_rate_weighted": 0.0266,
+    "weighted_score_0_100": 97.09,
+    "detection_rate_weighted": 0.9614,
+    "false_positive_rate_weighted": 0.0195,
     "scenarios_scored": 14,
     "features": "behavioral",
-    "model": "hgb",
+    "model": "rf",
     "split": "test",
     "operating_point": "tuned",
-    "threshold": 0.41
+    "threshold": 0.58
   },
   "test_grades": [
     {
-      "weighted_score_0_100": 97.52,
-      "detection_rate_weighted": 0.9702,
-      "false_positive_rate_weighted": 0.0199,
+      "weighted_score_0_100": 95.78,
+      "detection_rate_weighted": 0.9673,
+      "false_positive_rate_weighted": 0.0518,
       "scenarios_scored": 14,
       "features": "behavioral",
       "model": "rf",
@@ -104,81 +108,81 @@
       "threshold": 0.5
     },
     {
-      "weighted_score_0_100": 97.42,
-      "detection_rate_weighted": 0.971,
-      "false_positive_rate_weighted": 0.0225,
+      "weighted_score_0_100": 97.09,
+      "detection_rate_weighted": 0.9614,
+      "false_positive_rate_weighted": 0.0195,
       "scenarios_scored": 14,
       "features": "behavioral",
       "model": "rf",
+      "split": "test",
+      "operating_point": "tuned",
+      "threshold": 0.58
+    },
+    {
+      "weighted_score_0_100": 97.39,
+      "detection_rate_weighted": 0.9715,
+      "false_positive_rate_weighted": 0.0237,
+      "scenarios_scored": 14,
+      "features": "behavioral",
+      "model": "hgb",
+      "split": "test",
+      "operating_point": "thr0.5",
+      "threshold": 0.5
+    },
+    {
+      "weighted_score_0_100": 96.83,
+      "detection_rate_weighted": 0.978,
+      "false_positive_rate_weighted": 0.0414,
+      "scenarios_scored": 14,
+      "features": "behavioral",
+      "model": "hgb",
+      "split": "test",
+      "operating_point": "tuned",
+      "threshold": 0.32
+    },
+    {
+      "weighted_score_0_100": 99.26,
+      "detection_rate_weighted": 0.9973,
+      "false_positive_rate_weighted": 0.0121,
+      "scenarios_scored": 14,
+      "features": "full",
+      "model": "rf",
+      "split": "test",
+      "operating_point": "thr0.5",
+      "threshold": 0.5
+    },
+    {
+      "weighted_score_0_100": 99.33,
+      "detection_rate_weighted": 0.9958,
+      "false_positive_rate_weighted": 0.0091,
+      "scenarios_scored": 14,
+      "features": "full",
+      "model": "rf",
+      "split": "test",
+      "operating_point": "tuned",
+      "threshold": 0.58
+    },
+    {
+      "weighted_score_0_100": 99.08,
+      "detection_rate_weighted": 0.9935,
+      "false_positive_rate_weighted": 0.012,
+      "scenarios_scored": 14,
+      "features": "full",
+      "model": "hgb",
+      "split": "test",
+      "operating_point": "thr0.5",
+      "threshold": 0.5
+    },
+    {
+      "weighted_score_0_100": 99.08,
+      "detection_rate_weighted": 0.9937,
+      "false_positive_rate_weighted": 0.0121,
+      "scenarios_scored": 14,
+      "features": "full",
+      "model": "hgb",
       "split": "test",
       "operating_point": "tuned",
       "threshold": 0.48
-    },
-    {
-      "weighted_score_0_100": 97.74,
-      "detection_rate_weighted": 0.9745,
-      "false_positive_rate_weighted": 0.0197,
-      "scenarios_scored": 14,
-      "features": "behavioral",
-      "model": "hgb",
-      "split": "test",
-      "operating_point": "thr0.5",
-      "threshold": 0.5
-    },
-    {
-      "weighted_score_0_100": 97.5,
-      "detection_rate_weighted": 0.9765,
-      "false_positive_rate_weighted": 0.0266,
-      "scenarios_scored": 14,
-      "features": "behavioral",
-      "model": "hgb",
-      "split": "test",
-      "operating_point": "tuned",
-      "threshold": 0.41
-    },
-    {
-      "weighted_score_0_100": 98.89,
-      "detection_rate_weighted": 0.9907,
-      "false_positive_rate_weighted": 0.0128,
-      "scenarios_scored": 14,
-      "features": "full",
-      "model": "rf",
-      "split": "test",
-      "operating_point": "thr0.5",
-      "threshold": 0.5
-    },
-    {
-      "weighted_score_0_100": 98.72,
-      "detection_rate_weighted": 0.9992,
-      "false_positive_rate_weighted": 0.0247,
-      "scenarios_scored": 14,
-      "features": "full",
-      "model": "rf",
-      "split": "test",
-      "operating_point": "tuned",
-      "threshold": 0.16
-    },
-    {
-      "weighted_score_0_100": 99.21,
-      "detection_rate_weighted": 0.9938,
-      "false_positive_rate_weighted": 0.0097,
-      "scenarios_scored": 14,
-      "features": "full",
-      "model": "hgb",
-      "split": "test",
-      "operating_point": "thr0.5",
-      "threshold": 0.5
-    },
-    {
-      "weighted_score_0_100": 98.81,
-      "detection_rate_weighted": 0.9983,
-      "false_positive_rate_weighted": 0.022,
-      "scenarios_scored": 14,
-      "features": "full",
-      "model": "hgb",
-      "split": "test",
-      "operating_point": "tuned",
-      "threshold": 0.2
     }
   ],
   "upper_bound_note": "The 'full' feature set reaches recall=1.0 by keying on lab-specific host identities (MAC/IP); treat it as an upper bound, not a generalisable result.",
@@ -190,7 +194,7 @@
     "pandas": "2.3.3",
     "numpy": "2.4.6"
   },
-  "elapsed_s": 77.98,
+  "elapsed_s": 116.71,
   "caveats": [
     "Frame-level metrics ignore temporal correlation; run-level split prevents run leakage.",
     "The 400 A control run is train-only by design and therefore cannot be graded on test.",

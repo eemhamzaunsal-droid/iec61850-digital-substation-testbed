@@ -349,6 +349,7 @@
         
         <button class="tab-btn active" onclick="openTab('graphs-section')">LIVE CHARTS & TELEMETRY</button>
         <button class="tab-btn" onclick="openTab('ied-section')">IED DEVICE STATUS</button>
+        <button class="tab-btn" onclick="openTab('ids-section')">IDS / LIVE INTRUSION DETECTION</button>
 
         <div class="controls-group">
             <button id="freeze-btn" class="btn" onclick="toggleFreeze()">FREEZE / INSPECT</button>
@@ -553,6 +554,69 @@
                         <tr><td class="label">MMS Control Status</td><td class="value">ACTIVE (Port 102)</td></tr>
                         <tr><td class="label">Hardware UDP Output</td><td class="value" style="color:var(--accent-blue)">ACTIVE (Port 5006)</td></tr>
                     </table>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB: LIVE IDS -->
+        <div id="ids-section" class="tab-content">
+            <div class="graphs-grid">
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">IDS STATUS</span>
+                        <span class="card-value" id="ids_status_val">OFFLINE</span>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <tr><td class="label">Model</td><td class="value" id="ids_model">-</td></tr>
+                            <tr><td class="label">Decision threshold</td><td class="value" id="ids_threshold">-</td></tr>
+                            <tr><td class="label">Processed frames</td><td class="value" id="ids_frames">0</td></tr>
+                            <tr><td class="label">Uptime</td><td class="value" id="ids_uptime">0 s</td></tr>
+                            <tr><td class="label">Total alerts</td><td class="value alert-val" id="ids_total">0</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">LAST ALERT</span>
+                        <span class="card-value" id="ids_last_vec">-</span>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <tr><td class="label">Scenario</td><td class="value" id="ids_last_scen">-</td></tr>
+                            <tr><td class="label">Rule</td><td class="value" id="ids_last_rule">-</td></tr>
+                            <tr><td class="label">Score</td><td class="value" id="ids_last_score">-</td></tr>
+                            <tr><td class="label">Detect latency</td><td class="value alert-val" id="ids_last_latency">-</td></tr>
+                            <tr><td class="label">Interface / source</td><td class="value" id="ids_last_iface">-</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <span class="card-title">ALERTS BY ATTACK VECTOR</span>
+                        <span class="card-value" id="ids_vec_count">0</span>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table" id="ids_vector_table">
+                            <tr><td class="label">No alerts yet</td><td class="value">-</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <span class="card-title">RECENT ALERTS</span>
+                        <span class="card-value" id="ids_recent_count">0</span>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table" id="ids_recent_table">
+                            <tr><td class="label">No alerts yet</td><td class="value">-</td></tr>
+                        </table>
+                    </div>
                 </div>
 
             </div>
@@ -918,6 +982,79 @@
                 }
             }
         });
+
+        // Live IDS alerts and statistics
+        function idsFmt(x, dec) {
+            if (x === null || x === undefined) return "-";
+            const n = Number(x);
+            if (!isFinite(n)) return String(x);
+            return n.toLocaleString('en-US', {minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0});
+        }
+
+        function idsRender(ids) {
+            if (!ids) return;
+            const online = ids.status === "ONLINE";
+            const st = document.getElementById('ids_status_val');
+            st.innerText = ids.status || "OFFLINE";
+            st.style.color = online ? "var(--accent-green)" : "var(--accent-red)";
+
+            document.getElementById('ids_model').innerText = ids.model || "-";
+            document.getElementById('ids_threshold').innerText =
+                (ids.threshold === null || ids.threshold === undefined) ? "-" : Number(ids.threshold).toFixed(2);
+            document.getElementById('ids_frames').innerText = idsFmt(ids.processed_frames, 0);
+            document.getElementById('ids_uptime').innerText = idsFmt(ids.uptime_s, 0) + " s";
+            document.getElementById('ids_total').innerText = idsFmt(ids.alerts_total, 0);
+
+            const a = ids.last_alert;
+            if (a) {
+                document.getElementById('ids_last_vec').innerText = "VECTOR " + (a.vector || "?");
+                document.getElementById('ids_last_scen').innerText = a.scenario || "-";
+                document.getElementById('ids_last_rule').innerText = a.rule || "-";
+                document.getElementById('ids_last_score').innerText =
+                    (a.score === null || a.score === undefined) ? "-" : Number(a.score).toFixed(4);
+                document.getElementById('ids_last_latency').innerText =
+                    (a.detect_latency_ms === null || a.detect_latency_ms === undefined) ? "-" : (Number(a.detect_latency_ms).toFixed(2) + " ms");
+                document.getElementById('ids_last_iface').innerText =
+                    (a.iface || "-") + (a.src ? (" / " + a.src) : "");
+            }
+
+            const byVec = ids.by_vector || {};
+            const vecKeys = Object.keys(byVec).sort();
+            const vt = document.getElementById('ids_vector_table');
+            document.getElementById('ids_vec_count').innerText = idsFmt(vectorTotal(byVec), 0);
+            if (vecKeys.length === 0) {
+                vt.innerHTML = '<tr><td class="label">No alerts yet</td><td class="value">-</td></tr>';
+            } else {
+                vt.innerHTML = vecKeys.map(function (k) {
+                    return '<tr><td class="label">Vector ' + k + '</td><td class="value alert-val">' +
+                        idsFmt(byVec[k], 0) + '</td></tr>';
+                }).join('');
+            }
+
+            const recent = ids.recent || [];
+            document.getElementById('ids_recent_count').innerText = idsFmt(recent.length, 0);
+            const rt = document.getElementById('ids_recent_table');
+            if (recent.length === 0) {
+                rt.innerHTML = '<tr><td class="label">No alerts yet</td><td class="value">-</td></tr>';
+            } else {
+                rt.innerHTML = recent.slice(0, 20).map(function (r) {
+                    const ts = new Date((r.t || 0) * 1000).toLocaleTimeString('en-GB');
+                    const lat = (r.detect_latency_ms === null || r.detect_latency_ms === undefined)
+                        ? "-" : Number(r.detect_latency_ms).toFixed(1) + " ms";
+                    return '<tr><td class="label">' + ts + '</td><td class="value">' +
+                        'V' + (r.vector || '?') + ' &nbsp; ' + (r.scenario || '') +
+                        ' &nbsp; <span class="alert-val">' + lat + '</span></td></tr>';
+                }).join('');
+            }
+        }
+
+        function vectorTotal(byVec) {
+            let t = 0;
+            for (let k in byVec) t += Number(byVec[k]) || 0;
+            return t;
+        }
+
+        socket.on('ids_update', idsRender);
     </script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+{
+  "run_id": "stage2_mms_low_t971_20261211-191731",
+  "frames": 918,
+  "chains": {
+    "pcap_to_features": {
+      "replayed_frames": 918,
+      "stored_frames": 918,
+      "mismatches": 0,
+      "ok": true
+    },
+    "features_to_dataset": {
+      "live_rows": 918,
+      "dataset_rows": 0,
+      "mismatches": 0,
+      "ok": false
+    },
+    "model_vector": {
+      "mismatches": 0,
+      "ok": true,
+      "categorical": [
+        "proto",
+        "iface",
+        "appid",
+        "vlan_vid"
+      ],
+      "numeric": [
+        "len",
+        "vlan_pcp",
+        "conf_rev",
+        "entries",
+        "st_num",
+        "sq_num",
+        "interarrival_ms",
+        "st_changed",
+        "sq_delta",
+        "tcp_flags",
+        "tcp_payload",
+        "sport",
+        "dport"
+      ]
+    }
+  },
+  "problems": [],
+  "problem_count": 0,
+  "ok": false
+}

@@ -1,0 +1,19 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Minimal, pinned inference stack (no pandapower / plotting needed).
+RUN pip install --no-cache-dir --root-user-action=ignore --disable-pip-version-check \
+    numpy==2.4.6 \
+    pandas==2.3.3 \
+    scikit-learn==1.10.0 \
+    joblib==1.6.0
+
+COPY range/sensor.py /app/sensor.py
+COPY range/ids_sensor.py /app/ids_sensor.py
+
+CMD ["python", "-u", "/app/ids_sensor.py", \
+     "--ifaces", "enp0s3.10,enp0s3.20,enp0s3.30", \
+     "--model", "/app/models/stage6_model.joblib", \
+     "--meta", "/app/models/stage6_model.json", \
+     "--alert-host", "127.0.0.1", "--alert-port", "5010"]
