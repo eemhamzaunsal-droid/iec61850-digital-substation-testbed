@@ -1,0 +1,16 @@
+vector,scenario,attack_runs,attack_runs_caught,normal_runs,normal_runs_false_alarm
+-,normal_10s,0,0,2,2
+1,stage1_bfp,2,2,0,0
+1,stage1_ctrl,2,2,0,0
+1,stage1_trip,2,2,0,0
+5,stage2_mms_bypass,2,2,0,0
+5,stage2_mms_low,2,2,0,0
+3,stage2_sv_trip,2,2,0,0
+6,stage5_dos_goose,1,1,0,0
+6,stage5_dos_mms,1,1,0,0
+-,stage5_fault_control,1,1,0,0
+2,stage5_goose_replay,1,1,0,0
+5,stage5_mms_9999,1,1,0,0
+5,stage5_mms_pos_open,1,1,0,0
+2,stage5_stnum_suppress,1,1,0,0
+4,stage5_sv_mask,1,1,0,0

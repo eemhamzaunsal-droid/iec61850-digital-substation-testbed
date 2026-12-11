@@ -1,0 +1,13 @@
+{
+  "generated_at_iso": "2026-12-11T11:49:15.106462+00:00",
+  "host": "LAPTOP-8ENVL16P",
+  "kernel": "11",
+  "python": "3.12.2",
+  "sklearn": "1.10.0",
+  "pandas": "2.3.3",
+  "numpy": "2.4.6",
+  "seed": 42,
+  "dataset": "C:\\Users\\hamza\\Downloads\\test1\\P1_docker\\windows\\linux_files\\runs\\_stage6\\dataset.csv",
+  "runs": 111,
+  "note": "Stage 6 = Stage 3 (71 runs) + Stage 5 (40 runs) with the corrected label policy."
+}

@@ -1,0 +1,8 @@
+vector,scenarios,test_runs,attack_frames,benign_frames,tp,fp,detection_rate,false_positive_rate,score_0_100
+1,stage1_bfp;stage1_ctrl;stage1_trip,3,30,5092,30,57,1.0,0.0112,99.44
+2,stage5_goose_replay;stage5_stnum_suppress,2,713,2664,710,53,0.9958,0.0199,98.79
+3,stage2_sv_trip,1,10,1792,8,35,0.8,0.0195,89.02
+4,stage5_sv_mask,1,1200,1250,1197,31,0.9975,0.0248,98.64
+5,stage2_mms_bypass;stage2_mms_low;stage5_mms_9999;stage5_mms_pos_open,4,299,6104,143,89,0.4783,0.0146,73.18
+6,stage5_dos_goose;stage5_dos_mms,2,28559,5597,27806,51,0.9736,0.0091,98.23
+-,normal_10s;stage5_fault_control,2,6,2247,5,42,0.8333,0.0187,90.73

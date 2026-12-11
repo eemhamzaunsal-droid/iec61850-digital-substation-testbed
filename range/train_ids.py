@@ -203,6 +203,7 @@ def main() -> int:
     ap.add_argument("--dataset", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--threshold", type=float, default=0.5)
+    ap.add_argument("--prefix", default="stage4", help="output filename prefix")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -266,10 +267,10 @@ def main() -> int:
         pd.DataFrame(rows).to_csv(p, index=False)
         return p
 
-    dump(all_metrics, "stage4_metrics.csv")
-    dump(all_scen, "stage4_scenarios.csv")
-    dump(all_runs, "stage4_runs.csv")
-    dump(all_grades, "stage4_grades.csv")
+    dump(all_metrics, args.prefix + "_metrics.csv")
+    dump(all_scen, args.prefix + "_scenarios.csv")
+    dump(all_runs, args.prefix + "_runs.csv")
+    dump(all_grades, args.prefix + "_grades.csv")
 
     # Summary JSON with provenance and the grading explanation.
     best = max(
@@ -325,7 +326,7 @@ def main() -> int:
             "ATTACK frames are rare (~2% of usable frames); PR-AUC and recall are more informative than accuracy.",
         ],
     }
-    with open(os.path.join(args.out_dir, "stage4_report.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(args.out_dir, args.prefix + "_report.json"), "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=2)
 
     print("\nPrimary test result (behavioral):", json.dumps(best, indent=2))

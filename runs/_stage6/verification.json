@@ -1,0 +1,105 @@
+{
+  "dataset": "/media/sf_test1/P1_docker/windows/linux_files/runs/_stage6/dataset.csv",
+  "runs": 111,
+  "frames": 268785,
+  "expected_frames": 268785,
+  "labels": {
+    "NORMAL": 58545,
+    "REACTION": 66163,
+    "ATTACK": 140324,
+    "UNCERTAIN": 599,
+    "ATTACKER_ACTIVITY": 3154
+  },
+  "split_frames": [
+    {
+      "split": "test",
+      "label": "ATTACK",
+      "count": 30229
+    },
+    {
+      "split": "test",
+      "label": "ATTACKER_ACTIVITY",
+      "count": 588
+    },
+    {
+      "split": "test",
+      "label": "NORMAL",
+      "count": 11592
+    },
+    {
+      "split": "test",
+      "label": "REACTION",
+      "count": 13154
+    },
+    {
+      "split": "test",
+      "label": "UNCERTAIN",
+      "count": 163
+    },
+    {
+      "split": "train",
+      "label": "ATTACK",
+      "count": 83643
+    },
+    {
+      "split": "train",
+      "label": "ATTACKER_ACTIVITY",
+      "count": 1920
+    },
+    {
+      "split": "train",
+      "label": "NORMAL",
+      "count": 35311
+    },
+    {
+      "split": "train",
+      "label": "REACTION",
+      "count": 39988
+    },
+    {
+      "split": "train",
+      "label": "UNCERTAIN",
+      "count": 307
+    },
+    {
+      "split": "validation",
+      "label": "ATTACK",
+      "count": 26452
+    },
+    {
+      "split": "validation",
+      "label": "ATTACKER_ACTIVITY",
+      "count": 646
+    },
+    {
+      "split": "validation",
+      "label": "NORMAL",
+      "count": 11642
+    },
+    {
+      "split": "validation",
+      "label": "REACTION",
+      "count": 13021
+    },
+    {
+      "split": "validation",
+      "label": "UNCERTAIN",
+      "count": 129
+    }
+  ],
+  "split_runs": {
+    "train": 67,
+    "validation": 22,
+    "test": 22
+  },
+  "relabel_scenarios": [
+    "stage5_dos_mms",
+    "stage5_goose_replay",
+    "stage5_mms_9999",
+    "stage5_mms_pos_open"
+  ],
+  "problems": [],
+  "problem_count": 0,
+  "ids_rows_used": 268186,
+  "ids_rows_expected": 268186
+}
