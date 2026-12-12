@@ -75,22 +75,33 @@ def load_scenario(run_dir):
 
 
 def frame_matches(rec, atk):
+    """Does this frame originate from the declared attacker?
+
+    MAC and IP are an identity group: a frame matches if it comes from any
+    declared MAC *or* from any declared IP. They are not ANDed, because one
+    scenario can be executed over two interfaces that expose different
+    identities — the GOOSE/SV vectors spoof the protection MAC on the process
+    bus while the MMS vectors arrive on the station bus with a Docker-assigned
+    MAC and the attacker IP. appids/protos stay ANDed as payload filters.
+    """
     if not atk:
         return False
-    ok = True
-    macs = atk.get("src_macs")
-    if macs:
-        ok = ok and (str(rec.get("src", "")).lower() in [m.lower() for m in macs])
-    ips = atk.get("src_ips")
-    if ips:
-        ok = ok and (rec.get("src_ip") in ips)
+    macs = [m.lower() for m in (atk.get("src_macs") or [])]
+    ips = atk.get("src_ips") or []
+    if macs or ips:
+        from_mac = macs and str(rec.get("src", "")).lower() in macs
+        from_ip = ips and rec.get("src_ip") in ips
+        if not (from_mac or from_ip):
+            return False
     appids = atk.get("appids")
-    if appids:
-        ok = ok and (rec.get("appid") in appids)
+    # AppID exists only for GOOSE/SV. MMS runs over TCP and has no AppID, so the
+    # filter is applied only to frames that actually carry one.
+    if appids and rec.get("appid") is not None and rec.get("appid") not in appids:
+        return False
     protos = atk.get("protos")
-    if protos:
-        ok = ok and (rec.get("proto") in protos)
-    return ok
+    if protos and rec.get("proto") not in protos:
+        return False
+    return True
 
 
 def label_frame(t_ns, rec, attack_windows, guard_ns):

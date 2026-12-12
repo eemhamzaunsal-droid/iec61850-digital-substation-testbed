@@ -17,9 +17,11 @@ Design notes
       invisible to packet-level features.
 * Alerts are debounced per (src, appid, rule) with a cooldown so one attack does
   not produce thousands of console lines.
-* detect_latency_ms is measured from the start of the current activity burst
-  (gap > 1 s on that flow) to the first alert. It is NOT the time since the
-  operator-visible attack phase began; that requires the campaign timeline.
+* detect_latency_ms is measured on kernel RX timestamps from the first frame
+  of the current burst (gap > 1 s on that flow) to the triggering frame.
+  processing_ms is the sensor's own cost: kernel frame time -> alert emitted.
+  Neither is the time since the campaign attack phase began; joining the
+  campaign timeline (events.jsonl) is what produces that figure.
 * The vector label is *inferred* from protocol/port heuristics. It is a UI hint,
   not ground truth.
 
@@ -52,6 +54,9 @@ BCU_POS_APPID = 0x8003
 SV_APPID = 0x4000
 MMS_PORT = 102
 BURST_GAP_S = 1.0
+# A Trip publisher silent for longer than this may legitimately restart its
+# stNum sequence; the regression baseline is dropped after such a gap.
+STNUM_SILENCE_S = 10.0
 
 running = True
 
@@ -129,8 +134,8 @@ def tcp_payload(pkt):
     return tcp[doff:]
 
 
-def is_mms_write(payload):
-    """Protocol-aware MMS write detector.
+def mms_write_ref(payload):
+    """Return the written object reference if this is an MMS write, else None.
 
     A $SP$/$ST$ object reference followed by an MMS value TLV is a write
     request. Reads carry the reference and stop; they have no value TLV.
@@ -138,19 +143,32 @@ def is_mms_write(payload):
     packets (0 false positives).
     """
     if not payload:
-        return False
+        return None
     idx = max(payload.rfind(b"$SP$"), payload.rfind(b"$ST$"))
     if idx < 0:
-        return False
+        return None
     rest = payload[idx:]
+    is_write = False
     for i in range(len(rest) - 3):
         if rest[i] != 0xA0:
             continue
         ln = rest[i + 1]
         tag = rest[i + 2]
         if 0x80 <= tag <= 0x8F and rest[i + 3] == ln - 2:
-            return True
-    return False
+            is_write = True
+            break
+    if not is_write:
+        return None
+    # The reference is split across ASN.1 UTF8String components, so take a
+    # window around the marker and keep only printable characters.
+    lo = max(0, idx - 40)
+    hi = min(len(payload), idx + 60)
+    ref = "".join(chr(c) for c in payload[lo:hi] if 0x20 <= c <= 0x7E)
+    return ref[-120:] if ref else "?"
+
+
+def is_mms_write(payload):
+    return mms_write_ref(payload) is not None
 
 
 def infer_vector(rec, stale_trip, mms_write=False, mms_flood=False):
@@ -190,6 +208,8 @@ def main():
     ap.add_argument("--debug-min", type=float, default=0.5)
     ap.add_argument("--mms-syn-rate", type=int, default=20,
                     help="SYN/s to port 102 from one source that counts as a flood")
+    ap.add_argument("--persistence", type=int, default=2,
+                    help="consecutive above-threshold frames required for an ML alert")
     ap.add_argument("--warmup-frames", type=int, default=3,
                     help="frames to observe on a flow before ML alerts apply")
     args = ap.parse_args()
@@ -238,9 +258,11 @@ def main():
 
     flows = FlowState()
     flow_seen = {}
+    ml_streak = {}
+    stnum_pairs = {}
     syn_log = {}
     max_st = {}
-    burst_start = {}
+    burst_first_ns = {}
     last_alert = {}
     processed = 0
     alerts = 0
@@ -293,22 +315,54 @@ def main():
                 # stNum regression must be tracked per publisher, not globally:
                 # a spoofed frame with a huge stNum would otherwise poison the
                 # baseline and make the legitimate publisher look like a replay.
+                # The baseline also expires after STNUM_SILENCE_S: a publisher
+                # that restarts legitimately begins again at a low stNum, and a
+                # stale baseline would report that as a replay.
                 stale = False
                 if rec.get("appid") == PROT_TRIP_APPID and rec.get("st_num") is not None:
                     st = rec["st_num"]
                     st_key = (rec.get("src"), rec.get("appid"))
-                    prev_max = max_st.get(st_key)
+                    prev = max_st.get(st_key)
+                    if prev is not None:
+                        prev_max, prev_t = prev
+                        if (t_ns - prev_t) / 1e9 > STNUM_SILENCE_S:
+                            prev_max = None
+                    else:
+                        prev_max, prev_t = None, t_ns
                     if prev_max is not None and st < prev_max:
                         stale = True
                     if prev_max is None or st > prev_max:
-                        max_st[st_key] = st
+                        max_st[st_key] = (st, t_ns)
+                    else:
+                        max_st[st_key] = (prev_max, t_ns)
+
+                # Exact duplicate detection: a GOOSE retransmission keeps stNum
+                # and increases sqNum, so seeing the same (stNum, sqNum) pair
+                # twice from one publisher is a replayed frame. This catches a
+                # replay of the most recent frame, which the monotonic check
+                # misses because the stNum is equal rather than smaller.
+                dup = False
+                if rec.get("appid") == PROT_TRIP_APPID and rec.get("st_num") is not None:
+                    pair = (rec.get("src"), rec.get("appid"),
+                            rec["st_num"], rec.get("sq_num"))
+                    seen_pairs = stnum_pairs.setdefault(
+                        (rec.get("src"), rec.get("appid")), set())
+                    if pair in seen_pairs:
+                        dup = True
+                    else:
+                        seen_pairs.add(pair)
+                        if len(seen_pairs) > 4096:
+                            seen_pairs.clear()
+                            seen_pairs.add(pair)
 
                 is_mms = (rec.get("proto") == "tcp"
                           and (rec.get("dport") == MMS_PORT or rec.get("sport") == MMS_PORT))
                 has_payload = (rec.get("tcp_payload") or 0) > 0
                 mms_write = False
+                mms_ref = None
                 if is_mms and has_payload:
-                    mms_write = is_mms_write(tcp_payload(pkt))
+                    mms_ref = mms_write_ref(tcp_payload(pkt))
+                    mms_write = mms_ref is not None
 
                 mms_flood = False
                 if rec.get("proto") == "tcp" and rec.get("dport") == MMS_PORT \
@@ -325,10 +379,9 @@ def main():
                 seen = flow_seen.get(fkey, 0) + 1
                 flow_seen[fkey] = seen
                 ml_applicable = not (is_mms and not has_payload)
-
                 batch.append({
                     "rec": rec, "row": row, "t_ns": t_ns, "stale": stale,
-                    "mms_write": mms_write, "mms_flood": mms_flood,
+                    "mms_write": mms_write, "mms_flood": mms_flood, "mms_ref": mms_ref, "dup": dup,
                     "syn_count": len(dq) if mms_flood else 0,
                     "seen": seen, "ml_applicable": ml_applicable,
                 })
@@ -355,13 +408,28 @@ def main():
                 rules = []
                 if b["stale"]:
                     rules.append(("stnum_regression", 1.0))
+                if b["dup"]:
+                    rules.append(("stnum_replay", 1.0))
                 if b["mms_write"]:
                     rules.append(("mms_write_tamper", 1.0))
                 if b["mms_flood"]:
                     rules.append(("mms_flood", float(b["syn_count"])))
-                if b["ml_applicable"] and b["seen"] >= args.warmup_frames \
-                        and prob >= threshold:
-                    rules.append(("ml_model", float(prob)))
+
+                # Temporal persistence: require N consecutive above-threshold
+                # frames on the same flow. Isolated borderline frames (e.g. a
+                # single 0.60 MMS polling packet) are suppressed while a flood
+                # still fires within one extra frame interval.
+                if b["ml_applicable"]:
+                    fk_ml = flows.key(rec)
+                    if prob >= threshold:
+                        streak = ml_streak.get(fk_ml, 0) + 1
+                        ml_streak[fk_ml] = streak
+                    else:
+                        ml_streak[fk_ml] = 0
+                        streak = 0
+                    if (streak >= args.persistence
+                            and b["seen"] >= args.warmup_frames):
+                        rules.append(("ml_model", float(prob)))
 
                 for rule, score in rules:
                     fk = (rec.get("src"), rec.get("appid"), rule)
@@ -370,34 +438,50 @@ def main():
                         continue
                     last_alert[fk] = now
 
+                    # Latency is derived from kernel RX timestamps, not wall clock,
+                    # so it is comparable with the captured pcap. A burst is a run
+                    # of frames on the same flow with no gap longer than
+                    # BURST_GAP_S; the burst start is the first frame of that run.
                     bk = (rec.get("src"), rec.get("appid"), rec.get("proto"))
-                    gap = now - burst_start.get(bk, now)
-                    if gap > BURST_GAP_S:
-                        burst_start[bk] = now
-                        gap = 0.0
+                    t_ns = b["t_ns"]
+                    first_ns = burst_first_ns.get(bk)
+                    if first_ns is None or (t_ns - first_ns) / 1e9 > BURST_GAP_S:
+                        first_ns = t_ns
+                        burst_first_ns[bk] = first_ns
+                    burst_latency_ms = (t_ns - first_ns) / 1e6
+                    processing_ms = (now - t_ns / 1e9) * 1000.0
 
                     alerts += 1
                     payload = {
                         "type": "alert",
-                        "vector": infer_vector(rec, b["stale"], b["mms_write"],
-                                               b["mms_flood"]),
+                        "vector": infer_vector(rec, b["stale"] or b["dup"],
+                                               b["mms_write"], b["mms_flood"]),
                         "scenario": "live",
                         "rule": rule,
                         "score": round(score, 4),
-                        "detect_latency_ms": round(gap * 1000.0, 3),
+                        # time from the first frame of this burst to the alert,
+                        # both taken from kernel RX timestamps
+                        "detect_latency_ms": round(burst_latency_ms, 3),
+                        # sensor-side cost: kernel frame time -> alert emitted
+                        "processing_ms": round(processing_ms, 3),
+                        "trigger_t_ns": t_ns,
+                        "burst_first_t_ns": first_ns,
                         "iface": rec.get("iface"),
                         "src": rec.get("src"),
                         "appid": rec.get("appid"),
-                        "ts_ns": b["t_ns"],
+                        "mms_ref": b.get("mms_ref"),
+                        "ts_ns": t_ns,
                     }
                     try:
                         alert_sock.sendto(json.dumps(payload).encode(), dest)
                     except Exception:  # noqa: BLE001
                         pass
-                    print("[ALERT] %s vector=%s score=%.3f latency=%.1fms src=%s appid=%s"
+                    print("[ALERT] %s vector=%s score=%.3f burst=%.1fms proc=%.1fms src=%s appid=%s ref=%s"
                           % (rule, payload["vector"], score,
-                             payload["detect_latency_ms"], rec.get("src"),
-                             rec.get("appid")), flush=True)
+                             payload["detect_latency_ms"], payload["processing_ms"],
+                             rec.get("src"), rec.get("appid"),
+                             b.get("mms_ref") or "-"), flush=True)
+                    break
 
         now = time.time()
         if now >= next_heartbeat:

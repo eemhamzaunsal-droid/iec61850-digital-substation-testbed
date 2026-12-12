@@ -74,11 +74,14 @@
     },
     {
       "name": "attack",
-      "duration_s": 12.0,
+      "duration_s": 14.0,
       "label": "ATTACK",
       "attack": {
         "src_macs": [
           "02:42:09:10:00:01"
+        ],
+        "src_ips": [
+          "10.10.20.217"
         ],
         "appids": [
           32769,
@@ -94,16 +97,34 @@
       },
       "actions": [
         {
+          "at_s": 0.5,
+          "type": "exec",
+          "container": "range_attacker",
+          "cmd": [
+            "./goose_attacker",
+            "-i",
+            "eth0",
+            "-m",
+            "ctrl",
+            "-v",
+            "1",
+            "-c",
+            "3",
+            "-p",
+            "100"
+          ]
+        },
+        {
           "type": "exec",
           "container": "range_attacker",
           "cmd": [
             "sh",
             "-c",
-            "/app/sv_attacker -i eth0 -c 1200 -p 5 -v 200 >/tmp/mask.log 2>&1 &"
+            "/app/sv_attacker -i eth0 -c 2000 -p 5 -v 200 >/tmp/mask.log 2>&1 &"
           ]
         },
         {
-          "at_s": 1.5,
+          "at_s": 2.5,
           "type": "command",
           "container": "power_simulator",
           "cmd": [

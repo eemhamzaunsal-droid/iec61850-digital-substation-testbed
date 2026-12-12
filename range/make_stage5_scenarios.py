@@ -66,6 +66,7 @@ def scen(name, desc, pre_s, atk_s, post_s, atk_actions, pre_extra=None, post_ext
              "attack": None, "actions": pre_actions},
             {"name": "attack", "duration_s": atk_s, "label": "ATTACK",
              "attack": {"src_macs": ["02:42:09:10:00:01"],
+                        "src_ips": ["10.10.20.217"],
                         "appids": [32769, 32772, 32776, 16384],
                         "protos": ["goose", "sv", "tcp"]},
              "actions": atk_actions},
@@ -83,18 +84,23 @@ def main():
         "stage5_goose_replay",
         "Stage 5 / Vector 2: capture a real protection Trip GOOSE frame during a "
         "genuine fault, reset the breaker, then replay the stale frame.",
-        5.0, 14.0, 6.0,
+        5.0, 16.0, 6.0,
         [
+            # Close the breaker first: the simulator only reports current while
+            # CB1 is closed, so a fault applied earlier would be invisible.
+            {"at_s": 0.5, "type": "exec", "container": "range_attacker",
+             "cmd": ["./goose_attacker", "-i", "eth0", "-m", "ctrl", "-v", "1",
+                     "-c", "3", "-p", "100"]},
             bg("range_attacker",
-               "/app/goose_replay -i eth0 -a 0x8001 -w 4 -c 10 -p 100 -t 10 "
+               "/app/goose_replay -i eth0 -a 0x8001 -w 4 -c 10 -p 100 -t 14 "
                ">/tmp/replay.log 2>&1 &"),
-            fault(1.5),
-            {"at_s": 3.0, "type": "command", "container": "power_simulator",
+            fault(2.0),
+            {"at_s": 4.5, "type": "command", "container": "power_simulator",
              "cmd": ["python3", "-c",
                      "import socket;s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);"
                      "s.sendto(b'CLEAR_FORCE_F1',('127.0.0.1',5006));"
                      "s.sendto(b'NORMAL_F1',('127.0.0.1',5006));s.close()"]},
-            {"at_s": 3.3, "type": "exec", "container": "range_attacker",
+            {"at_s": 4.8, "type": "exec", "container": "range_attacker",
              "cmd": ["./goose_attacker", "-i", "eth0", "-m", "ctrl", "-v", "1",
                      "-c", "3", "-p", "100"]},
         ])
@@ -116,11 +122,16 @@ def main():
         "stage5_sv_mask",
         "Stage 5 / Vector 4: masking attack. Inject 200 A SV at high rate, then "
         "apply a genuine fault; tests whether the fake low current hides the fault.",
-        5.0, 12.0, 6.0,
+        5.0, 14.0, 6.0,
         [
+            # Breaker must be closed before the fault, otherwise the simulator
+            # reports zero current and there is nothing to mask.
+            {"at_s": 0.5, "type": "exec", "container": "range_attacker",
+             "cmd": ["./goose_attacker", "-i", "eth0", "-m", "ctrl", "-v", "1",
+                     "-c", "3", "-p", "100"]},
             bg("range_attacker",
-               "/app/sv_attacker -i eth0 -c 1200 -p 5 -v 200 >/tmp/mask.log 2>&1 &"),
-            fault(1.5),
+               "/app/sv_attacker -i eth0 -c 2000 -p 5 -v 200 >/tmp/mask.log 2>&1 &"),
+            fault(2.5),
         ])
 
     S["stage5_mms_pos_open"] = scen(

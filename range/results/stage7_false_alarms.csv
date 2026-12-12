@@ -1,0 +1,2 @@
+scenario,runs,alerts_total,alerts_per_run_median,runs_with_zero_alerts,false_alarm_runs
+normal_idle,5,0,0,5,0

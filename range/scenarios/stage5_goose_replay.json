@@ -74,11 +74,14 @@
     },
     {
       "name": "attack",
-      "duration_s": 14.0,
+      "duration_s": 16.0,
       "label": "ATTACK",
       "attack": {
         "src_macs": [
           "02:42:09:10:00:01"
+        ],
+        "src_ips": [
+          "10.10.20.217"
         ],
         "appids": [
           32769,
@@ -94,16 +97,34 @@
       },
       "actions": [
         {
+          "at_s": 0.5,
+          "type": "exec",
+          "container": "range_attacker",
+          "cmd": [
+            "./goose_attacker",
+            "-i",
+            "eth0",
+            "-m",
+            "ctrl",
+            "-v",
+            "1",
+            "-c",
+            "3",
+            "-p",
+            "100"
+          ]
+        },
+        {
           "type": "exec",
           "container": "range_attacker",
           "cmd": [
             "sh",
             "-c",
-            "/app/goose_replay -i eth0 -a 0x8001 -w 4 -c 10 -p 100 -t 10 >/tmp/replay.log 2>&1 &"
+            "/app/goose_replay -i eth0 -a 0x8001 -w 4 -c 10 -p 100 -t 14 >/tmp/replay.log 2>&1 &"
           ]
         },
         {
-          "at_s": 1.5,
+          "at_s": 2.0,
           "type": "command",
           "container": "power_simulator",
           "cmd": [
@@ -113,7 +134,7 @@
           ]
         },
         {
-          "at_s": 3.0,
+          "at_s": 4.5,
           "type": "command",
           "container": "power_simulator",
           "cmd": [
@@ -123,7 +144,7 @@
           ]
         },
         {
-          "at_s": 3.3,
+          "at_s": 4.8,
           "type": "exec",
           "container": "range_attacker",
           "cmd": [

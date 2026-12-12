@@ -1,0 +1,15 @@
+scenario,trials,attack_trials,attack_executed,detected,detection_rate,correct_rule,frame_to_alert_median_ms,frame_to_alert_p95_ms,alerts_in_attack_median,alerts_outside_attack_median,first_rule
+normal_idle,5,0,0,0,,,,,0,0,
+stage1_bfp,5,5,5,5,1.0,1.0,178.38,560.988,1,0,ml_model
+stage1_ctrl,5,5,5,5,1.0,1.0,499.773,902.656,1,0,ml_model
+stage1_trip,5,5,5,5,1.0,1.0,99.065,156.203,2,0,stnum_replay
+stage2_mms_bypass,5,5,5,5,1.0,1.0,147.118,311.794,3,2,mms_write_tamper
+stage2_mms_low,5,5,5,5,1.0,1.0,132.816,231.406,2,2,mms_write_tamper;stnum_replay
+stage2_sv_trip,5,5,5,5,1.0,1.0,166.795,254.118,2,2,stnum_replay
+stage5_dos_goose,5,5,5,5,1.0,0.0,5509.194,8237.791,3,2,ml_model
+stage5_dos_mms,5,5,5,5,1.0,1.0,125.64,309.785,22,2,ml_model
+stage5_goose_replay,5,5,5,5,1.0,1.0,1705.809,1820.268,5,2,stnum_replay
+stage5_mms_9999,5,5,5,5,1.0,1.0,227.83,308.198,1,2,mms_write_tamper
+stage5_mms_pos_open,5,5,5,5,1.0,1.0,132.876,297.54,1,3,mms_write_tamper
+stage5_stnum_suppress,5,5,5,5,1.0,0.0,171.548,187.218,23,13,ml_model;stnum_replay
+stage5_sv_mask,5,5,5,5,1.0,0.0,286.032,686.204,14,9,ml_model
